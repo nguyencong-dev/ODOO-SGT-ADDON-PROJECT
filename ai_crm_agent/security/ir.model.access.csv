@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ai_extraction_template_user,ai.extraction.template.user,model_ai_extraction_template,ai_crm_agent.group_ai_crm_user,1,0,0,0
+access_ai_extraction_template_manager,ai.extraction.template.manager,model_ai_extraction_template,ai_crm_agent.group_ai_crm_manager,1,1,1,1
+access_ai_extraction_field_user,ai.extraction.field.user,model_ai_extraction_field,ai_crm_agent.group_ai_crm_user,1,0,0,0
+access_ai_extraction_field_manager,ai.extraction.field.manager,model_ai_extraction_field,ai_crm_agent.group_ai_crm_manager,1,1,1,1
+access_ai_extraction_job_user,ai.extraction.job.user,model_ai_extraction_job,ai_crm_agent.group_ai_crm_user,1,1,1,0
+access_ai_extraction_job_manager,ai.extraction.job.manager,model_ai_extraction_job,ai_crm_agent.group_ai_crm_manager,1,1,1,1
+access_ai_extraction_page_user,ai.extraction.page.user,model_ai_extraction_page,ai_crm_agent.group_ai_crm_user,1,0,0,0
+access_ai_extraction_page_manager,ai.extraction.page.manager,model_ai_extraction_page,ai_crm_agent.group_ai_crm_manager,1,0,0,1
+access_ai_extraction_source_user,ai.extraction.source.user,model_ai_extraction_source,ai_crm_agent.group_ai_crm_user,1,0,0,0
+access_ai_extraction_source_manager,ai.extraction.source.manager,model_ai_extraction_source,ai_crm_agent.group_ai_crm_manager,1,0,0,1
+access_ai_extraction_tool_call_user,ai.extraction.tool.call.user,model_ai_extraction_tool_call,ai_crm_agent.group_ai_crm_user,1,0,0,0
+access_ai_extraction_tool_call_manager,ai.extraction.tool.call.manager,model_ai_extraction_tool_call,ai_crm_agent.group_ai_crm_manager,1,0,0,1

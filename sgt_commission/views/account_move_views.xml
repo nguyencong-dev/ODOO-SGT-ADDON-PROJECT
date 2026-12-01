@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_move_commission_form_inherit" model="ir.ui.view">
+        <field name="name">account.move.form.commission.inherit</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <!-- Smart Button xem hoa hồng -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_commissions" type="object" class="oe_stat_button" icon="fa-money"
+                        invisible="commission_count == 0">
+                    <field name="commission_total" widget="statinfo" string="Hoa hồng"/>
+                </button>
+            </xpath>
+
+            <!-- Tab Hoa hồng trong Notebook -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Hoa hồng Sales" name="commission_page" invisible="move_type not in ('out_invoice', 'out_refund')">
+                    <div class="mb-3">
+                        <button name="action_generate_commission_manual" type="object"
+                                string="⚡ Tính lại hoa hồng" class="btn btn-secondary"
+                                icon="fa-calculator"
+                                invisible="payment_state not in ('paid', 'in_payment')"/>
+                    </div>
+                    <group>
+                        <group string="Chính sách hoa hồng">
+                            <field name="commission_plan_id"/>
+                        </group>
+                        <group string="Tổng hợp hoa hồng">
+                            <field name="commission_total" widget="monetary" class="fs-4 fw-bold text-success"/>
+                            <field name="commission_count" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="commission_record_ids">
+                        <list string="Bản ghi hoa hồng phát sinh">
+                            <field name="name"/>
+                            <field name="date"/>
+                            <field name="salesperson_id"/>
+                            <field name="product_id" optional="show"/>
+                            <field name="amount" widget="monetary" sum="Tổng doanh số"/>
+                            <field name="commission_rate"/>
+                            <field name="commission_value" widget="monetary" sum="Tổng hoa hồng"/>
+                            <field name="state" widget="badge"
+                                   decoration-warning="state == 'draft'"
+                                   decoration-info="state == 'approved'"
+                                   decoration-success="state == 'paid'"
+                                   decoration-danger="state == 'cancel'"/>
+                            <field name="currency_id" column_invisible="True"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+

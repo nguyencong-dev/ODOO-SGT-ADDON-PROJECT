@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="sgt_crm_analytics.CrmDashboard">
+        <div class="sgt-crm-dashboard">
+            <div class="sgt-crm-header">
+                <div>
+                    <h1>CRM Sales Dashboard</h1>
+                    <p>Sales performance and CRM analytics</p>
+                </div>
+                <div class="d-flex gap-2 flex-wrap">
+                    <button
+                        class="btn btn-outline-success"
+                        t-att-disabled="state.loading || !state.data"
+                        t-on-click="exportCsv"
+                    >
+                        <i class="fa fa-file-excel-o me-2"/>
+                        Export CSV
+                    </button>
+                    <button
+                        class="btn btn-outline-danger"
+                        t-att-disabled="state.loading || !state.data"
+                        t-on-click="exportPdf"
+                    >
+                        <i class="fa fa-file-pdf-o me-2"/>
+                        Export PDF
+                    </button>
+                    <button
+                        class="btn btn-outline-primary"
+                        t-att-disabled="state.loading"
+                        t-on-click="applyFilters"
+                    >
+                        <i class="fa fa-refresh me-2"/>
+                        Refresh
+                    </button>
+                </div>
+            </div>
+
+            <div class="sgt-crm-filters">
+                <div class="sgt-filter">
+                    <label>Date From</label>
+                    <input
+                        type="date"
+                        name="date_from"
+                        class="form-control"
+                        t-att-value="state.filters.date_from"
+                        t-on-change="onFilterChange"
+                    />
+                </div>
+                <div class="sgt-filter">
+                    <label>Date To</label>
+                    <input
+                        type="date"
+                        name="date_to"
+                        class="form-control"
+                        t-att-value="state.filters.date_to"
+                        t-on-change="onFilterChange"
+                    />
+                </div>
+                <div class="sgt-filter">
+                    <label>Salesperson</label>
+                    <select
+                        name="salesperson_id"
+                        class="form-select"
+                        t-on-change="onFilterChange"
+                    >
+                        <option value="" t-att-selected="!state.filters.salesperson_id">
+                            All Salespeople
+                        </option>
+                        <t
+                            t-foreach="state.options.salespeople"
+                            t-as="opt"
+                            t-key="opt.value"
+                        >
+                            <option
+                                t-att-value="opt.value"
+                                t-att-selected="state.filters.salesperson_id === opt.value"
+                            >
+                                <t t-esc="opt.label"/>
+                            </option>
+                        </t>
+                    </select>
+                </div>
+                <div class="sgt-filter">
+                    <label>Event</label>
+                    <select
+                        name="event"
+                        class="form-select"
+                        t-on-change="onFilterChange"
+                    >
+                        <option value="" t-att-selected="!state.filters.event">
+                            All Events
+                        </option>
+                        <t
+                            t-foreach="state.options.events"
+                            t-as="opt"
+                            t-key="opt.value"
+                        >
+                            <option
+                                t-att-value="opt.value"
+                                t-att-selected="state.filters.event === opt.value"
+                            >
+                                <t t-esc="opt.label"/>
+                            </option>
+                        </t>
+                    </select>
+                </div>
+                <div class="sgt-filter">
+                    <label>Country</label>
+                    <select
+                        name="country_id"
+                        class="form-select"
+                        t-on-change="onFilterChange"
+                    >
+                        <option value="" t-att-selected="!state.filters.country_id">
+                            All Countries
+                        </option>
+                        <t
+                            t-foreach="state.options.countries"
+                            t-as="opt"
+                            t-key="opt.value"
+                        >
+                            <option
+                                t-att-value="opt.value"
+                                t-att-selected="state.filters.country_id === opt.value"
+                            >
+                                <t t-esc="opt.label"/>
+                            </option>
+                        </t>
+                    </select>
+                </div>
+                <div class="sgt-filter">
+                    <label>Source</label>
+                    <select
+                        name="source_id"
+                        class="form-select"
+                        t-on-change="onFilterChange"
+                    >
+                        <option value="" t-att-selected="!state.filters.source_id">
+                            All Sources
+                        </option>
+                        <t
+                            t-foreach="state.options.sources"
+                            t-as="opt"
+                            t-key="opt.value"
+                        >
+                            <option
+                                t-att-value="opt.value"
+                                t-att-selected="state.filters.source_id === opt.value"
+                            >
+                                <t t-esc="opt.label"/>
+                            </option>
+                        </t>
+                    </select>
+                </div>
+                <div class="sgt-filter-actions">
+                    <button
+                        class="btn btn-primary"
+                        t-att-disabled="state.loading"
+                        t-on-click="applyFilters"
+                    >
+                        Apply Filters
+                    </button>
+                    <button
+                        class="btn btn-light"
+                        t-att-disabled="state.loading"
+                        t-on-click="resetFilters"
+                    >
+                        Reset
+                    </button>
+                </div>
+            </div>
+
+            <div t-if="state.loading" class="alert alert-info mt-3">
+                Loading CRM Analytics...
+            </div>
+            <div t-if="state.error" class="alert alert-danger mt-3">
+                <t t-esc="state.error"/>
+            </div>
+
+            <t t-if="state.data">
+                <div class="sgt-kpi-grid">
+                    <t t-foreach="kpiCards" t-as="card" t-key="card.label">
+                        <div class="sgt-kpi-card">
+                            <div class="sgt-kpi-label">
+                                <t t-esc="card.label"/>
+                            </div>
+                            <div class="sgt-kpi-value">
+                                <t t-esc="card.value"/>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+
+                <div class="sgt-chart-legend">
+                    <span>
+                        <i class="sgt-legend-leads"/>
+                        Leads
+                    </span>
+                    <span>
+                        <i class="sgt-legend-deals"/>
+                        Deals
+                    </span>
+                </div>
+
+                <div class="sgt-chart-grid">
+                    <t t-foreach="chartDefs" t-as="chart" t-key="chart.key">
+                        <section class="sgt-chart-card">
+                            <h3>
+                                <t t-esc="chart.title"/>
+                            </h3>
+                            <div
+                                t-if="!getRows(chart.key).length"
+                                class="sgt-empty-chart"
+                            >
+                                No data available
+                            </div>
+                            <div class="sgt-chart-body">
+                                <t
+                                    t-foreach="getRows(chart.key)"
+                                    t-as="row"
+                                    t-key="row.label"
+                                >
+                                    <div class="sgt-chart-row">
+                                        <div
+                                            class="sgt-chart-label"
+                                            t-att-title="row.label"
+                                        >
+                                            <t t-esc="row.label"/>
+                                        </div>
+                                        <div class="sgt-chart-track">
+                                            <div
+                                                class="sgt-chart-bar"
+                                                t-att-style="'width:' + barWidth(row, chart.key) + '%;'"
+                                            >
+                                                <t t-if="chart.key === 'by_stage'">
+                                                    <div
+                                                        class="sgt-bar-deals"
+                                                        style="width:100%;"
+                                                    />
+                                                </t>
+                                                <t t-else="">
+                                                    <div
+                                                        class="sgt-bar-leads"
+                                                        t-att-style="'width:' + segmentWidth(row, 'leads') + '%;'"
+                                                    />
+                                                    <div
+                                                        class="sgt-bar-deals"
+                                                        t-att-style="'width:' + segmentWidth(row, 'deals') + '%;'"
+                                                    />
+                                                </t>
+                                            </div>
+                                        </div>
+                                        <div class="sgt-chart-count">
+                                            <t t-esc="getRowValue(row, chart.key)"/>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </section>
+                    </t>
+                </div>
+
+                <div class="sgt-dashboard-footer">
+                    <span>
+                        Records:
+                        <t t-esc="state.data.meta.record_count"/>
+                    </span>
+                    <span>
+                        Timezone:
+                        <t t-esc="state.data.meta.timezone"/>
+                    </span>
+                    <span>Revenue = Expected Revenue of Won Deals</span>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

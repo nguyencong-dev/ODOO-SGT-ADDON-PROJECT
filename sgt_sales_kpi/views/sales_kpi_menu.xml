@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Window Actions -->
+
+    <!-- 1. Tất cả KPI -->
+    <record id="action_sales_kpi_all" model="ir.actions.act_window">
+        <field name="name">Quản lý KPI Sales</field>
+        <field name="res_model">sales.kpi</field>
+        <field name="view_mode">list,kanban,form,pivot,graph</field>
+        <field name="search_view_id" ref="view_sales_kpi_search"/>
+        <field name="context">{'search_default_group_month': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo bản ghi KPI đầu tiên!
+            </p>
+            <p>
+                Thiết lập mục tiêu doanh số và số lượng deal theo tháng cho từng nhân viên kinh doanh.
+            </p>
+        </field>
+    </record>
+
+    <!-- 2. KPI của tôi (Cho Salesperson) -->
+    <record id="action_sales_kpi_my" model="ir.actions.act_window">
+        <field name="name">KPI của tôi</field>
+        <field name="res_model">sales.kpi</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('user_id', '=', uid)]</field>
+        <field name="search_view_id" ref="view_sales_kpi_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Chưa có chỉ tiêu KPI nào được phân bổ cho bạn trong kỳ này!
+            </p>
+        </field>
+    </record>
+
+    <!-- 3. Bảng xếp hạng (Leaderboard) -->
+    <!-- 3.1 Theo Phòng ban (Mode 1) -->
+    <record id="action_sales_kpi_leaderboard_team" model="ir.actions.act_window">
+        <field name="name">Bảng xếp hạng theo Phòng ban</field>
+        <field name="res_model">sales.kpi</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_sales_kpi_search"/>
+        <field name="context">{'search_default_group_month': 1, 'search_default_group_team': 1}</field>
+    </record>
+
+    <!-- 3.2 Theo Khung mức độ Tier (Mode 2) -->
+    <record id="action_sales_kpi_leaderboard_tier" model="ir.actions.act_window">
+        <field name="name">Bảng xếp hạng theo Khung Doanh thu (Tier)</field>
+        <field name="res_model">sales.kpi</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_sales_kpi_search"/>
+        <field name="context">{'search_default_group_month': 1, 'search_default_group_tier': 1}</field>
+    </record>
+
+    <!-- 3.3 Toàn công ty -->
+    <record id="action_sales_kpi_leaderboard" model="ir.actions.act_window">
+        <field name="name">Bảng xếp hạng Toàn công ty</field>
+        <field name="res_model">sales.kpi</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_sales_kpi_search"/>
+        <field name="context">{'search_default_group_month': 1}</field>
+    </record>
+
+    <!-- 4. Báo cáo & Phân tích -->
+    <!-- 4.1 Tổng quan Doanh số theo Chu kỳ & Phòng ban (Biểu đồ Cột chồng Đa màu + Đường Xu hướng) -->
+    <record id="action_sales_kpi_report" model="ir.actions.act_window">
+        <field name="name">Tổng quan Doanh số theo Chu kỳ &amp; Phòng ban</field>
+        <field name="res_model">sales.kpi</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="view_id" ref="view_sales_kpi_graph_stacked"/>
+        <field name="search_view_id" ref="view_sales_kpi_search"/>
+    </record>
+
+    <!-- 4.2 So sánh Mục tiêu vs Thực tế (Target vs Actual) - Xếp hạng từ cao xuống thấp -->
+    <record id="action_sales_kpi_report_bar" model="ir.actions.act_window">
+        <field name="name">So sánh Mục tiêu vs Thực tế (Target vs Actual)</field>
+        <field name="res_model">sales.kpi</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="view_id" ref="view_sales_kpi_graph_bar"/>
+        <field name="search_view_id" ref="view_sales_kpi_search"/>
+    </record>
+
+    <!-- 4.3 Xu hướng Tăng trưởng & Dự báo (Line Chart) -->
+    <record id="action_sales_kpi_report_trend" model="ir.actions.act_window">
+        <field name="name">Xu hướng Doanh thu &amp; Dự báo qua các Chu kỳ</field>
+        <field name="res_model">sales.kpi</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="view_id" ref="view_sales_kpi_graph_trend"/>
+        <field name="search_view_id" ref="view_sales_kpi_search"/>
+    </record>
+
+    <!-- 4.4 Tỷ trọng Doanh thu theo Phòng ban (Pie Chart) -->
+    <record id="action_sales_kpi_report_pie" model="ir.actions.act_window">
+        <field name="name">Tỷ trọng Doanh thu theo Phòng ban</field>
+        <field name="res_model">sales.kpi</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="view_id" ref="view_sales_kpi_graph_pie"/>
+        <field name="search_view_id" ref="view_sales_kpi_search"/>
+    </record>
+
+    <!-- 4.5 Tỷ trọng theo Khung mức độ Tier (Pie Chart) -->
+    <record id="action_sales_kpi_report_tier_pie" model="ir.actions.act_window">
+        <field name="name">Tỷ trọng Doanh thu theo Khung Tier</field>
+        <field name="res_model">sales.kpi</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="view_id" ref="view_sales_kpi_graph_tier_pie"/>
+        <field name="search_view_id" ref="view_sales_kpi_search"/>
+    </record>
+
+    <!-- 4.6 Ma trận Phân tích Đa chiều (Pivot Table) -->
+    <record id="action_sales_kpi_report_pivot" model="ir.actions.act_window">
+        <field name="name">Ma trận Phân tích Đa chiều</field>
+        <field name="res_model">sales.kpi</field>
+        <field name="view_mode">pivot,graph</field>
+        <field name="view_id" ref="view_sales_kpi_pivot"/>
+        <field name="search_view_id" ref="view_sales_kpi_search"/>
+    </record>
+
+    <!-- Menus Structure -->
+
+    <!-- Menu Gốc: KPI Sales -->
+    <menuitem id="menu_sales_kpi_root"
+              name="KPI Sales"
+              web_icon="sgt_sales_kpi,static/description/icon.png"
+              sequence="25"/>
+
+    <!-- Submenu Trong KPI Sales Root -->
+    <menuitem id="menu_sales_kpi_my"
+              name="KPI của tôi"
+              parent="menu_sales_kpi_root"
+              action="action_sales_kpi_my"
+              sequence="10"/>
+
+    <menuitem id="menu_sales_kpi_all"
+              name="Quản lý KPI Đội ngũ"
+              parent="menu_sales_kpi_root"
+              action="action_sales_kpi_all"
+              groups="sgt_sales_kpi.group_sales_kpi_manager"
+              sequence="20"/>
+
+    <menuitem id="menu_sales_kpi_leaderboard"
+              name="🏆 Bảng xếp hạng"
+              parent="menu_sales_kpi_root"
+              sequence="30"/>
+
+    <menuitem id="menu_sales_kpi_leaderboard_team"
+              name="🏢 Theo Phòng ban"
+              parent="menu_sales_kpi_leaderboard"
+              action="action_sales_kpi_leaderboard_team"
+              sequence="10"/>
+
+    <menuitem id="menu_sales_kpi_leaderboard_tier"
+              name="🎯 Theo Khung mức độ Tier"
+              parent="menu_sales_kpi_leaderboard"
+              action="action_sales_kpi_leaderboard_tier"
+              sequence="20"/>
+
+    <menuitem id="menu_sales_kpi_leaderboard_company"
+              name="🌐 Toàn công ty"
+              parent="menu_sales_kpi_leaderboard"
+              action="action_sales_kpi_leaderboard"
+              sequence="30"/>
+
+    <!-- 4. Menu Báo cáo & Phân tích -->
+    <menuitem id="menu_sales_kpi_reporting"
+              name="📊 Báo cáo &amp; Phân tích"
+              parent="menu_sales_kpi_root"
+              groups="sgt_sales_kpi.group_sales_kpi_manager"
+              sequence="40"/>
+
+    <menuitem id="menu_sales_kpi_report_stacked"
+              name="📊 Tổng quan Chu kỳ &amp; Phòng ban"
+              parent="menu_sales_kpi_reporting"
+              action="action_sales_kpi_report"
+              sequence="10"/>
+
+    <menuitem id="menu_sales_kpi_report_bar"
+              name="🎯 So sánh Mục tiêu vs Thực tế"
+              parent="menu_sales_kpi_reporting"
+              action="action_sales_kpi_report_bar"
+              sequence="20"/>
+
+    <menuitem id="menu_sales_kpi_report_trend"
+              name="📈 Xu hướng Tăng trưởng &amp; Dự báo"
+              parent="menu_sales_kpi_reporting"
+              action="action_sales_kpi_report_trend"
+              sequence="30"/>
+
+    <menuitem id="menu_sales_kpi_report_pie"
+              name="🥧 Tỷ trọng Doanh thu Phòng ban"
+              parent="menu_sales_kpi_reporting"
+              action="action_sales_kpi_report_pie"
+              sequence="40"/>
+
+    <menuitem id="menu_sales_kpi_report_tier_pie"
+              name="🎯 Tỷ trọng theo Khung Tier"
+              parent="menu_sales_kpi_reporting"
+              action="action_sales_kpi_report_tier_pie"
+              sequence="50"/>
+
+    <menuitem id="menu_sales_kpi_report_pivot"
+              name="📋 Ma trận Phân tích Đa chiều (Pivot)"
+              parent="menu_sales_kpi_reporting"
+              action="action_sales_kpi_report_pivot"
+              sequence="60"/>
+
+    <!-- Tích hợp thêm menu vào ứng dụng CRM -->
+    <menuitem id="menu_crm_sales_kpi"
+              name="Chỉ tiêu KPI"
+              parent="crm.crm_menu_root"
+              sequence="15"/>
+
+    <menuitem id="menu_crm_sales_kpi_my"
+              name="KPI của tôi"
+              parent="menu_crm_sales_kpi"
+              action="action_sales_kpi_my"
+              sequence="10"/>
+
+    <menuitem id="menu_crm_sales_kpi_all"
+              name="Quản lý KPI Đội ngũ"
+              parent="menu_crm_sales_kpi"
+              action="action_sales_kpi_all"
+              groups="sgt_sales_kpi.group_sales_kpi_manager"
+              sequence="20"/>
+
+    <menuitem id="menu_crm_sales_kpi_leaderboard"
+              name="🏆 Bảng xếp hạng"
+              parent="menu_crm_sales_kpi"
+              sequence="30"/>
+
+    <menuitem id="menu_crm_sales_kpi_leaderboard_team"
+              name="🏢 Theo Phòng ban"
+              parent="menu_crm_sales_kpi_leaderboard"
+              action="action_sales_kpi_leaderboard_team"
+              sequence="10"/>
+
+    <menuitem id="menu_crm_sales_kpi_leaderboard_tier"
+              name="🎯 Theo Khung mức độ Tier"
+              parent="menu_crm_sales_kpi_leaderboard"
+              action="action_sales_kpi_leaderboard_tier"
+              sequence="20"/>
+
+    <menuitem id="menu_crm_sales_kpi_leaderboard_company"
+              name="🌐 Toàn công ty"
+              parent="menu_crm_sales_kpi_leaderboard"
+              action="action_sales_kpi_leaderboard"
+              sequence="30"/>
+
+    <!-- Báo cáo trong CRM -->
+    <menuitem id="menu_crm_sales_kpi_reporting"
+              name="📊 Báo cáo &amp; Phân tích KPI"
+              parent="menu_crm_sales_kpi"
+              groups="sgt_sales_kpi.group_sales_kpi_manager"
+              sequence="40"/>
+
+    <menuitem id="menu_crm_sales_kpi_report_stacked"
+              name="📊 Tổng quan Chu kỳ &amp; Phòng ban"
+              parent="menu_crm_sales_kpi_reporting"
+              action="action_sales_kpi_report"
+              sequence="10"/>
+
+    <menuitem id="menu_crm_sales_kpi_report_bar"
+              name="🎯 So sánh Mục tiêu vs Thực tế"
+              parent="menu_crm_sales_kpi_reporting"
+              action="action_sales_kpi_report_bar"
+              sequence="20"/>
+
+    <menuitem id="menu_crm_sales_kpi_report_trend"
+              name="📈 Xu hướng Tăng trưởng &amp; Dự báo"
+              parent="menu_crm_sales_kpi_reporting"
+              action="action_sales_kpi_report_trend"
+              sequence="30"/>
+
+    <menuitem id="menu_crm_sales_kpi_report_pie"
+              name="🥧 Tỷ trọng Doanh thu Phòng ban"
+              parent="menu_crm_sales_kpi_reporting"
+              action="action_sales_kpi_report_pie"
+              sequence="40"/>
+
+    <menuitem id="menu_crm_sales_kpi_report_tier_pie"
+              name="🎯 Tỷ trọng theo Khung Tier"
+              parent="menu_crm_sales_kpi_reporting"
+              action="action_sales_kpi_report_tier_pie"
+              sequence="50"/>
+
+    <menuitem id="menu_crm_sales_kpi_report_pivot"
+              name="📋 Ma trận Phân tích Đa chiều (Pivot)"
+              parent="menu_crm_sales_kpi_reporting"
+              action="action_sales_kpi_report_pivot"
+              sequence="60"/>
+</odoo>
+

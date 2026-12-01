@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_competitor_view_list" model="ir.ui.view">
+        <field name="name">crm.competitor.list</field>
+        <field name="model">crm.competitor</field>
+        <field name="arch" type="xml">
+            <list string="Competitors">
+                <field name="name"/>
+                <field name="website" widget="url"/>
+                <field name="contact_info"/>
+                <field name="lost_lead_count" string="Lost Deals"/>
+                <field name="lost_amount" string="Lost Revenue" widget="monetary"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="crm_competitor_view_form" model="ir.ui.view">
+        <field name="name">crm.competitor.form</field>
+        <field name="model">crm.competitor</field>
+        <field name="arch" type="xml">
+            <form string="Competitor">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_lost_deals" type="object"
+                                class="oe_stat_button" icon="fa-thumbs-down">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="lost_lead_count"/>
+                                </span>
+                                <span class="o_stat_text">Lost Deals</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name" string="Competitor Name"/>
+                        <h1>
+                            <field name="name" placeholder="VD: Công ty ABC / Đối thủ XYZ"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="website" widget="url" placeholder="https://example.com"/>
+                            <field name="contact_info" placeholder="Người liên hệ / Sales đối thủ"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="lost_amount" widget="monetary" readonly="1"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Phân tích Điểm mạnh / Điểm yếu" name="strengths_weaknesses">
+                            <group>
+                                <field name="strengths" placeholder="Sản phẩm giá rẻ hơn, giao diện đẹp hơn, thương hiệu lâu năm..."/>
+                                <field name="weaknesses" placeholder="Hỗ trợ chậm, thiếu tính năng chuyên sâu, khó tùy biến..."/>
+                            </group>
+                        </page>
+                        <page string="Ghi chú thêm" name="notes">
+                            <field name="notes" placeholder="Ghi chú thêm về chiến lược đối phó, bảng giá đối thủ..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="crm_competitor_action" model="ir.actions.act_window">
+        <field name="name">Competitors / Đối thủ cạnh tranh</field>
+        <field name="res_model">crm.competitor</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo đối thủ cạnh tranh mới!
+            </p>
+            <p>
+                Quản lý danh sách các đối thủ trên thị trường để theo dõi các deal bị mất vào tay họ.
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_crm_competitors"
+        name="Đối thủ cạnh tranh (Competitors)"
+        parent="crm.crm_menu_config"
+        action="crm_competitor_action"
+        sequence="25"
+    />
+</odoo>

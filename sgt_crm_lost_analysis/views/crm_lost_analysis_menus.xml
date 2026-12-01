@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Client action for OWL Dashboard -->
+    <record id="action_crm_lost_analysis_dashboard" model="ir.actions.client">
+        <field name="name">Dashboard Lost Reasons</field>
+        <field name="tag">sgt_crm_lost_analysis.Dashboard</field>
+    </record>
+
+    <!-- Menu 1: Interactive Dashboard in CRM Reporting -->
+    <menuitem
+        id="menu_crm_lost_reasons_dashboard"
+        name="Dashboard Lost Reasons"
+        parent="crm.crm_menu_report"
+        action="action_crm_lost_analysis_dashboard"
+        sequence="5"
+        groups="sales_team.group_sale_salesman"
+    />
+
+    <!-- Menu 2: Pivot & Graph Detailed Analysis -->
+    <menuitem
+        id="menu_crm_lost_deal_pivot_report"
+        name="Phân tích Deal Lost (Pivot &amp; List)"
+        parent="crm.crm_menu_report"
+        action="action_crm_lost_deal_pivot_report"
+        sequence="6"
+        groups="sales_team.group_sale_salesman"
+    />
+</odoo>

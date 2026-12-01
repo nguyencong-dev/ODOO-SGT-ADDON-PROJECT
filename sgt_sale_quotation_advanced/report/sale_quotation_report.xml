@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Main Dynamic Action: Auto selects style based on sale order's quotation_template_style -->
+    <record id="action_report_sale_quotation_advanced" model="ir.actions.report">
+        <field name="name">Báo giá SaigonTrade (Nâng cao)</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sgt_sale_quotation_advanced.report_sale_quotation_advanced_document</field>
+        <field name="report_file">sgt_sale_quotation_advanced.report_sale_quotation_advanced_document</field>
+        <field name="paperformat_id" ref="paperformat_saigontrade_quotation"/>
+        <field name="print_report_name">'Bao_Gia_%s_%s' % (object.name, (object.partner_id.name or '').replace(' ', '_'))</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Preset Style 1: Corporate Blue -->
+    <record id="action_report_sale_quotation_corporate" model="ir.actions.report">
+        <field name="name">Báo giá SGT (Corporate Blue)</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sgt_sale_quotation_advanced.report_sale_quotation_corporate_document</field>
+        <field name="report_file">sgt_sale_quotation_advanced.report_sale_quotation_corporate_document</field>
+        <field name="paperformat_id" ref="paperformat_saigontrade_quotation"/>
+        <field name="print_report_name">'Bao_Gia_Corporate_%s' % (object.name)</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Preset Style 2: Modern Teal -->
+    <record id="action_report_sale_quotation_modern" model="ir.actions.report">
+        <field name="name">Báo giá SGT (Modern Teal)</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sgt_sale_quotation_advanced.report_sale_quotation_modern_document</field>
+        <field name="report_file">sgt_sale_quotation_advanced.report_sale_quotation_modern_document</field>
+        <field name="paperformat_id" ref="paperformat_saigontrade_quotation"/>
+        <field name="print_report_name">'Bao_Gia_Modern_%s' % (object.name)</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Preset Style 3: VIP Luxury Gold -->
+    <record id="action_report_sale_quotation_luxury" model="ir.actions.report">
+        <field name="name">Báo giá SGT (VIP Luxury Gold)</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sgt_sale_quotation_advanced.report_sale_quotation_luxury_document</field>
+        <field name="report_file">sgt_sale_quotation_advanced.report_sale_quotation_luxury_document</field>
+        <field name="paperformat_id" ref="paperformat_saigontrade_quotation"/>
+        <field name="print_report_name">'Bao_Gia_VIP_Gold_%s' % (object.name)</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

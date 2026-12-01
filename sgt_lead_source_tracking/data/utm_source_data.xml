@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="utm_source_facebook_ads" model="utm.source">
+            <field name="name">Facebook Ads &amp; Page</field>
+        </record>
+        <record id="utm_source_tiktok_ads" model="utm.source">
+            <field name="name">TikTok Ads &amp; Channel</field>
+        </record>
+        <record id="utm_source_website_lp" model="utm.source">
+            <field name="name">Website Landing Page</field>
+        </record>
+        <record id="utm_source_event_workshop" model="utm.source">
+            <field name="name">Event &amp; Workshop</field>
+        </record>
+        <record id="utm_source_hubspot_inbound" model="utm.source">
+            <field name="name">HubSpot Inbound</field>
+        </record>
+        <record id="utm_source_referral_partner" model="utm.source">
+            <field name="name">Referral / Giới thiệu</field>
+        </record>
+    </data>
+</odoo>
+

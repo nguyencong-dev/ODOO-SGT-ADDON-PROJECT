@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_lost_category_view_list" model="ir.ui.view">
+        <field name="name">crm.lost.category.list</field>
+        <field name="model">crm.lost.category</field>
+        <field name="arch" type="xml">
+            <list string="Lost Categories">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="keywords"/>
+                <field name="lost_lead_count" string="Lost Deals"/>
+                <field name="lost_amount" string="Lost Revenue" widget="monetary"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="crm_lost_category_view_form" model="ir.ui.view">
+        <field name="name">crm.lost.category.form</field>
+        <field name="model">crm.lost.category</field>
+        <field name="arch" type="xml">
+            <form string="Lost Category">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_lost_deals" type="object"
+                                class="oe_stat_button" icon="fa-filter">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="lost_lead_count"/>
+                                </span>
+                                <span class="o_stat_text">Lost Deals</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name" string="Category Name"/>
+                        <h1>
+                            <field name="name" placeholder="VD: Giá / Ngân sách, Năng lực sản phẩm..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code" placeholder="VD: price, product, competitor"/>
+                            <field name="sequence"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="color" widget="color_picker"/>
+                            <field name="lost_amount" widget="monetary" readonly="1"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    <group string="Cấu hình Từ khóa nhận diện (Keyword Matching)">
+                        <field name="keywords" placeholder="Các từ khóa ngăn cách bằng dấu phẩy. VD: đắt, giá cao, budget, discount, expensive"/>
+                    </group>
+                    <group string="Mô tả nhóm">
+                        <field name="description" placeholder="Mô tả chi tiết tiêu chí của nhóm nguyên nhân này..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="crm_lost_category_action" model="ir.actions.act_window">
+        <field name="name">Lost Categories (Nhóm nguyên nhân)</field>
+        <field name="res_model">crm.lost.category</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo nhóm nguyên nhân Lost Deal mới!
+            </p>
+            <p>
+                Định nghĩa các nhóm lý do và từ khóa tương ứng để AI hoặc bộ lọc Keyword tự động phân loại ghi chú của Sales.
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_crm_lost_categories"
+        name="Nhóm nguyên nhân Lost (Categories &amp; Keywords)"
+        parent="crm.crm_menu_config"
+        action="crm_lost_category_action"
+        sequence="26"
+    />
+</odoo>

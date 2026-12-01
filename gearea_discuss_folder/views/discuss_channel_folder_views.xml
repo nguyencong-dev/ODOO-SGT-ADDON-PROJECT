@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Search View Thư mục có Searchpanel cây phân cấp -->
+    <record id="view_discuss_channel_folder_search" model="ir.ui.view">
+        <field name="name">discuss.channel.folder.search</field>
+        <field name="model">discuss.channel.folder</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm thư mục">
+                <field name="name" string="Tên thư mục"/>
+                <field name="channel_id" string="Kênh thảo luận"/>
+                <field name="folder_type" string="Phân loại"/>
+                <field name="user_id" string="Người tạo"/>
+                <filter name="my_folders" string="Thư mục của tôi" domain="[('user_id', '=', uid)]"/>
+                <group>
+                    <filter name="group_by_channel" string="Kênh thảo luận" domain="[]" context="{'group_by': 'channel_id'}"/>
+                    <filter name="group_by_parent" string="Thư mục cha" domain="[]" context="{'group_by': 'parent_id'}"/>
+                    <filter name="group_by_type" string="Phân loại" domain="[]" context="{'group_by': 'folder_type'}"/>
+                </group>
+                <searchpanel>
+                    <field name="channel_id" icon="fa-comments" enable_counters="1"/>
+                    <field name="parent_id" icon="fa-folder" enable_counters="1"/>
+                    <field name="folder_type" icon="fa-tags" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <!-- 2. Kanban View Thư mục dạng Thẻ Card Desktop Explorer -->
+    <record id="view_discuss_channel_folder_kanban" model="ir.ui.view">
+        <field name="name">discuss.channel.folder.kanban</field>
+        <field name="model">discuss.channel.folder</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+                <field name="id"/>
+                <field name="name"/>
+                <field name="complete_name"/>
+                <field name="channel_id"/>
+                <field name="folder_type"/>
+                <field name="item_count"/>
+                <field name="child_count"/>
+                <field name="user_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click p-3 d-flex flex-column justify-content-between h-100 border rounded shadow-sm">
+                            <div class="d-flex align-items-center mb-2">
+                                <div class="me-3">
+                                    <i class="fa fa-folder text-warning fa-3x" title="Thư mục"/>
+                                </div>
+                                <div class="overflow-hidden">
+                                    <h5 class="fw-bold mb-1 text-truncate" t-att-title="record.complete_name.value">
+                                        <field name="name"/>
+                                    </h5>
+                                    <div class="small text-muted text-truncate">
+                                        <i class="fa fa-comments-o me-1" title="Kênh"/> <field name="channel_id"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                                <div class="d-flex gap-2">
+                                    <span class="badge text-bg-light border text-dark">
+                                        <i class="fa fa-file-text-o me-1 text-primary" title="Tài liệu"/> <t t-esc="record.item_count.value"/> file
+                                    </span>
+                                    <span t-if="record.child_count.raw_value &gt; 0" class="badge text-bg-warning-subtle text-warning-emphasis border border-warning">
+                                        <i class="fa fa-folder-open-o me-1" title="Thư mục con"/> <t t-esc="record.child_count.value"/> mục con
+                                    </span>
+                                </div>
+                                <field name="user_id" widget="many2one_avatar_user"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- 3. List View Thư mục -->
+    <record id="view_discuss_channel_folder_list" model="ir.ui.view">
+        <field name="name">discuss.channel.folder.list</field>
+        <field name="model">discuss.channel.folder</field>
+        <field name="arch" type="xml">
+            <list string="Danh sách thư mục">
+                <field name="sequence" widget="handle"/>
+                <field name="complete_name" string="Đường dẫn thư mục"/>
+                <field name="channel_id"/>
+                <field name="folder_type" widget="badge" decoration-info="folder_type == 'general'" decoration-warning="folder_type == 'catalogue'" decoration-success="folder_type == 'media'"/>
+                <field name="child_count" string="Số mục con"/>
+                <field name="item_count" string="Số tài liệu"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="create_date" string="Ngày tạo" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- 4. Form View Thư mục (Tương tác như mở Folder trên máy tính) -->
+    <record id="view_discuss_channel_folder_form" model="ir.ui.view">
+        <field name="name">discuss.channel.folder.form</field>
+        <field name="model">discuss.channel.folder</field>
+        <field name="arch" type="xml">
+            <form string="Thư mục kênh">
+                <header>
+                    <button name="action_create_subfolder" string="📁 Tạo thư mục con" type="object" class="btn-primary" icon="fa-folder" groups="gearea_discuss_folder.group_discuss_folder_manager"/>
+                    <button name="action_upload_item" string="⬆️ Tải file / Tạo tài liệu vào đây" type="object" class="btn-success" icon="fa-upload"/>
+                    <button name="action_view_items" string="👁️ Mở toàn bộ file" type="object" class="btn-secondary" icon="fa-files-o"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_items" type="object" class="oe_stat_button" icon="fa-files-o">
+                            <field name="item_count" widget="statinfo" string="Tài liệu"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name" string="Tên thư mục"/>
+                        <h1>
+                            <field name="name" placeholder="VD: Catalogue 2026, Tài liệu bán hàng..."/>
+                        </h1>
+                        <div class="text-muted small" invisible="not complete_name">
+                            <i class="fa fa-folder-open-o me-1" title="Đường dẫn"/> Đường dẫn: <field name="complete_name" readonly="1" class="fw-bold"/>
+                        </div>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="channel_id" options="{'no_create': True}"/>
+                            <field name="parent_id" domain="[('channel_id', '=', channel_id), ('id', '!=', id)]" placeholder="Để trống nếu là thư mục gốc"/>
+                        </group>
+                        <group>
+                            <field name="folder_type"/>
+                            <field name="sequence"/>
+                            <field name="user_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="📁 Thư mục con" name="child_folders">
+                            <field name="child_ids" context="{'default_parent_id': id, 'default_channel_id': channel_id}">
+                                <list editable="bottom">
+                                    <field name="name" string="Tên thư mục con"/>
+                                    <field name="folder_type" widget="badge"/>
+                                    <field name="child_count" string="Mục con"/>
+                                    <field name="item_count" string="Tài liệu"/>
+                                    <field name="user_id" widget="many2one_avatar_user"/>
+                                    <button name="action_view_items" type="object" icon="fa-arrow-right" title="Mở thư mục này"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="📂 Tài liệu trong thư mục" name="items">
+                            <field name="item_ids" context="{'default_folder_id': id, 'default_channel_id': channel_id}">
+                                <list>
+                                    <field name="name" string="Tên tài liệu / Tiêu đề"/>
+                                    <field name="item_type" widget="badge"/>
+                                    <field name="file_size_human" string="Dung lượng"/>
+                                    <field name="user_id" widget="many2one_avatar_user"/>
+                                    <field name="create_date" string="Thời gian tạo"/>
+                                    <button name="action_download_file" type="object" icon="fa-download" title="Tải về" invisible="item_type == 'content'"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="📝 Mô tả / Ghi chú" name="description">
+                            <field name="description" placeholder="Nhập mô tả mục đích sử dụng thư mục này..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- 5. Action Kho Thư mục (Mở dạng Kanban Thẻ Card trước) -->
+    <record id="action_discuss_channel_folder" model="ir.actions.act_window">
+        <field name="name">Kho Thư mục kênh</field>
+        <field name="res_model">discuss.channel.folder</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_discuss_channel_folder_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Bấm "Mới" để tạo thư mục đầu tiên cho kênh thảo luận của bạn!
+            </p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,644 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_style_corporate_content">
+        <t t-call="web.basic_layout">
+            <div class="page sgt-quote-corporate">
+                <style type="text/css">
+                    .sgt-quote-corporate {
+                        font-family: 'Roboto', 'DejaVu Sans', Arial, sans-serif;
+                        color: #0f172a;
+                        font-size: 11px;
+                        line-height: 1.45;
+                    }
+                    /* Header and Logo */
+                    .sgt-quote-corporate .header-table {
+                        width: 100%;
+                        border-collapse: collapse;
+                        margin-bottom: 12px;
+                        border-bottom: 2px solid #1e3a8a;
+                        padding-bottom: 8px;
+                    }
+                    .sgt-quote-corporate .header-logo {
+                        width: 45%;
+                        vertical-align: middle;
+                    }
+                    .sgt-quote-corporate .brand-logo-img {
+                        max-height: 65px;
+                        max-width: 230px;
+                        display: block;
+                    }
+                    .sgt-quote-corporate .company-legal-info {
+                        width: 55%;
+                        vertical-align: middle;
+                        text-align: right;
+                        font-size: 10.5px;
+                        color: #334155;
+                        line-height: 1.35;
+                    }
+                    .sgt-quote-corporate .company-name-bold {
+                        font-size: 13px;
+                        font-weight: 700;
+                        color: #1e3a8a;
+                        margin-bottom: 2px;
+                        text-transform: uppercase;
+                    }
+                    /* Title Banner */
+                    .sgt-quote-corporate .title-banner {
+                        width: 100%;
+                        border-collapse: collapse;
+                        margin-bottom: 12px;
+                        background: #f1f5f9;
+                        border-left: 5px solid #1e3a8a;
+                    }
+                    .sgt-quote-corporate .title-banner td {
+                        padding: 8px 12px;
+                    }
+                    .sgt-quote-corporate .quote-main-title {
+                        font-size: 18px;
+                        font-weight: 800;
+                        color: #1e3a8a;
+                        letter-spacing: 0.5px;
+                        margin: 0;
+                    }
+                    .sgt-quote-corporate .quote-sub-title {
+                        font-size: 10px;
+                        font-weight: 600;
+                        color: #ea580c;
+                        text-transform: uppercase;
+                        letter-spacing: 1px;
+                        margin-top: 2px;
+                    }
+                    .sgt-quote-corporate .quote-meta-right {
+                        text-align: right;
+                        font-size: 11px;
+                    }
+                    .sgt-quote-corporate .badge-quote-no {
+                        display: inline-block;
+                        background: #1e3a8a;
+                        color: #ffffff;
+                        font-size: 12px;
+                        font-weight: 700;
+                        padding: 3px 10px;
+                        border-radius: 4px;
+                    }
+                    /* Customer and Order 2-Col Card */
+                    .sgt-quote-corporate .info-grid-table {
+                        width: 100%;
+                        border-collapse: collapse;
+                        margin-bottom: 14px;
+                        table-layout: fixed;
+                    }
+                    .sgt-quote-corporate .info-card-left {
+                        width: 53%;
+                        border: 1px solid #cbd5e1;
+                        background: #ffffff;
+                        padding: 8px 10px;
+                        vertical-align: top;
+                        border-radius: 4px;
+                    }
+                    .sgt-quote-corporate .info-card-spacer {
+                        width: 2%;
+                    }
+                    .sgt-quote-corporate .info-card-right {
+                        width: 45%;
+                        border: 1px solid #cbd5e1;
+                        background: #ffffff;
+                        padding: 8px 10px;
+                        vertical-align: top;
+                        border-radius: 4px;
+                    }
+                    .sgt-quote-corporate .card-section-title {
+                        font-size: 11px;
+                        font-weight: 700;
+                        color: #1e3a8a;
+                        text-transform: uppercase;
+                        border-bottom: 1px solid #e2e8f0;
+                        padding-bottom: 4px;
+                        margin-bottom: 6px;
+                    }
+                    .sgt-quote-corporate .card-row {
+                        margin-bottom: 3px;
+                        line-height: 1.4;
+                    }
+                    .sgt-quote-corporate .badge-segment {
+                        display: inline-block;
+                        background: #e0f2fe;
+                        color: #0369a1;
+                        font-size: 9.5px;
+                        font-weight: 600;
+                        padding: 1px 6px;
+                        border-radius: 3px;
+                    }
+                    /* Products Table */
+                    .sgt-quote-corporate .products-table {
+                        width: 100%;
+                        border-collapse: collapse;
+                        margin-bottom: 12px;
+                        table-layout: fixed;
+                    }
+                    .sgt-quote-corporate .products-table th {
+                        background: #1e3a8a;
+                        color: #ffffff;
+                        font-size: 10.5px;
+                        font-weight: 700;
+                        text-align: center;
+                        padding: 7px 6px;
+                        border: 1px solid #1e3a8a;
+                    }
+                    .sgt-quote-corporate .products-table td {
+                        border: 1px solid #cbd5e1;
+                        padding: 6px 7px;
+                        vertical-align: middle;
+                        font-size: 10.5px;
+                    }
+                    .sgt-quote-corporate .products-table tr:nth-child(even) {
+                        background: #f8fafc;
+                    }
+                    .sgt-quote-corporate .products-table tr {
+                        page-break-inside: avoid;
+                    }
+                    .sgt-quote-corporate .text-center { text-align: center; }
+                    .sgt-quote-corporate .text-right { text-align: right; }
+                    .sgt-quote-corporate .text-left { text-align: left; }
+                    .sgt-quote-corporate .font-bold { font-weight: 700; }
+                    .sgt-quote-corporate .thumb-img {
+                        max-width: 38px;
+                        max-height: 38px;
+                        border-radius: 3px;
+                        border: 1px solid #e2e8f0;
+                        display: block;
+                        margin: 0 auto;
+                    }
+                    .sgt-quote-corporate .sku-tag {
+                        display: inline-block;
+                        background: #f1f5f9;
+                        color: #475569;
+                        font-size: 9px;
+                        font-weight: 600;
+                        padding: 1px 4px;
+                        border-radius: 2px;
+                        margin-top: 2px;
+                    }
+                    .sgt-quote-corporate .product-tech-spec {
+                        font-size: 9.5px;
+                        color: #64748b;
+                        margin-top: 2px;
+                        line-height: 1.3;
+                    }
+                    .sgt-quote-corporate .section-tr td {
+                        background: #eff6ff !important;
+                        color: #1e3a8a;
+                        font-weight: 700;
+                        font-size: 11px;
+                        padding: 6px 10px;
+                        border: 1px solid #bfdbfe;
+                    }
+                    .sgt-quote-corporate .note-tr td {
+                        background: #fdfdfd !important;
+                        color: #64748b;
+                        font-style: italic;
+                        padding: 5px 10px;
+                    }
+                    /* Financial Summary and QR Box */
+                    .sgt-quote-corporate .summary-grid {
+                        width: 100%;
+                        border-collapse: collapse;
+                        margin-bottom: 12px;
+                        table-layout: fixed;
+                        page-break-inside: avoid;
+                    }
+                    .sgt-quote-corporate .qr-amount-words-cell {
+                        width: 55%;
+                        vertical-align: top;
+                        padding-right: 12px;
+                    }
+                    .sgt-quote-corporate .totals-table-cell {
+                        width: 45%;
+                        vertical-align: top;
+                    }
+                    .sgt-quote-corporate .qr-card-box {
+                        border: 1px solid #cbd5e1;
+                        background: #f8fafc;
+                        border-radius: 4px;
+                        padding: 8px 10px;
+                        margin-bottom: 8px;
+                    }
+                    .sgt-quote-corporate .qr-img-tag {
+                        width: 75px;
+                        height: 75px;
+                        display: block;
+                    }
+                    .sgt-quote-corporate .words-box {
+                        border: 1px dashed #93c5fd;
+                        background: #eff6ff;
+                        border-radius: 4px;
+                        padding: 7px 10px;
+                        color: #1e3a8a;
+                        font-size: 10.5px;
+                        line-height: 1.4;
+                    }
+                    .sgt-quote-corporate .totals-table {
+                        width: 100%;
+                        border-collapse: collapse;
+                    }
+                    .sgt-quote-corporate .totals-table td {
+                        padding: 5px 8px;
+                        font-size: 11px;
+                        border-bottom: 1px solid #e2e8f0;
+                    }
+                    .sgt-quote-corporate .totals-grand-row td {
+                        background: #1e3a8a !important;
+                        color: #ffffff !important;
+                        font-size: 13px !important;
+                        font-weight: 800 !important;
+                        border-bottom: none;
+                        padding: 8px 10px;
+                    }
+                    /* Commercial Terms */
+                    .sgt-quote-corporate .terms-card {
+                        border: 1px solid #cbd5e1;
+                        background: #ffffff;
+                        border-radius: 4px;
+                        padding: 9px 12px;
+                        margin-bottom: 14px;
+                        page-break-inside: avoid;
+                    }
+                    .sgt-quote-corporate .terms-title {
+                        font-size: 11px;
+                        font-weight: 700;
+                        color: #1e3a8a;
+                        text-transform: uppercase;
+                        margin-bottom: 6px;
+                        border-bottom: 1px solid #e2e8f0;
+                        padding-bottom: 3px;
+                    }
+                    .sgt-quote-corporate .term-item {
+                        margin-bottom: 4px;
+                        line-height: 1.38;
+                        font-size: 10px;
+                        color: #334155;
+                    }
+                    /* Signatures Block */
+                    .sgt-quote-corporate .sign-grid {
+                        width: 100%;
+                        border-collapse: collapse;
+                        table-layout: fixed;
+                        page-break-inside: avoid;
+                        margin-top: 8px;
+                    }
+                    .sgt-quote-corporate .sign-box {
+                        width: 50%;
+                        vertical-align: top;
+                        text-align: center;
+                        padding: 0 15px;
+                    }
+                    .sgt-quote-corporate .sign-title {
+                        font-size: 11.5px;
+                        font-weight: 700;
+                        color: #1e3a8a;
+                        text-transform: uppercase;
+                    }
+                    .sgt-quote-corporate .sign-subtitle {
+                        font-size: 9.5px;
+                        color: #64748b;
+                        font-style: italic;
+                        margin-bottom: 50px;
+                    }
+                    .sgt-quote-corporate .sign-name {
+                        font-size: 11px;
+                        font-weight: 700;
+                        color: #0f172a;
+                    }
+                    .sgt-quote-corporate .sign-post {
+                        font-size: 9.5px;
+                        color: #475569;
+                    }
+                    .sgt-quote-corporate .stamp-img {
+                        max-height: 55px;
+                        max-width: 110px;
+                        display: block;
+                        margin: -40px auto 10px auto;
+                    }
+                    /* Footer running */
+                    .sgt-quote-corporate .footer-note {
+                        border-top: 1px solid #cbd5e1;
+                        padding-top: 6px;
+                        margin-top: 12px;
+                        font-size: 9px;
+                        color: #94a3b8;
+                        text-align: center;
+                    }
+                </style>
+
+                <!-- TOP HEADER -->
+                <table class="header-table">
+                    <tr>
+                        <td class="header-logo">
+                            <t t-if="o.company_id.sgt_quotation_logo">
+                                <img class="brand-logo-img" t-att-src="image_data_uri(o.company_id.sgt_quotation_logo)" alt="SaigonTrade Logo"/>
+                            </t>
+                            <t t-else="">
+                                <img class="brand-logo-img" src="/sgt_sale_quotation_advanced/static/src/img/saigon_trade_logo.png" alt="SaigonTrade Logo"/>
+                            </t>
+                        </td>
+                        <td class="company-legal-info">
+                            <div class="company-name-bold">CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ SAIGONTRADE</div>
+                            <div>MST: <strong t-esc="o.company_id.sgt_tax_id or '0316889988'"/> | Hotline: <strong t-esc="o.company_id.sgt_hotline or '028.3910.8888'"/></div>
+                            <div>Địa chỉ: <span t-esc="o.company_id.sgt_address or '37 Tôn Đức Thắng, P. Bến Nghé, Quận 1, TP.HCM'"/></div>
+                            <div>Email: <span t-esc="o.company_id.sgt_email or 'sales@saigontrade.vn'"/> | Website: <span t-esc="o.company_id.sgt_website or 'https://saigontrade.vn'"/></div>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- TITLE and QUOTATION NUMBER BANNER -->
+                <table class="title-banner">
+                    <tr>
+                        <td>
+                            <h1 class="quote-main-title" t-esc="o.quotation_title or 'BẢNG BÁO GIÁ DỊCH VỤ &amp; THIẾT BỊ'"/>
+                            <div class="quote-sub-title" t-esc="o.quotation_subtitle or 'SALES QUOTATION'"/>
+                        </td>
+                        <td class="quote-meta-right">
+                            <div style="margin-bottom: 4px;">
+                                <span class="badge-quote-no">Số: <t t-esc="o.name"/></span>
+                            </div>
+                            <div style="color: #64748b; font-size: 9.5px;">
+                                Ngày lập: <strong style="color:#0f172a;" t-esc="o.date_order.strftime('%d/%m/%Y') if o.date_order else ''"/>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- CUSTOMER and ORDER 2-COLUMN METADATA GRID -->
+                <table class="info-grid-table">
+                    <tr>
+                        <!-- Left: Customer Information -->
+                        <td class="info-card-left">
+                            <div class="card-section-title">
+                                🏢 Khách hàng / Đơn vị nhận báo giá
+                            </div>
+                            <div class="card-row">
+                                <strong>Đơn vị: </strong>
+                                <span style="font-size: 11.5px; font-weight: 700; color: #1e3a8a;" t-esc="o.partner_id.name"/>
+                                <t t-if="o.partner_id.customer_segment">
+                                    <span class="badge-segment" t-esc="dict(o.partner_id._fields['customer_segment'].selection).get(o.partner_id.customer_segment)"/>
+                                </t>
+                            </div>
+                            <div class="card-row" t-if="o.partner_id.vat">
+                                <strong>Mã số thuế: </strong><span t-esc="o.partner_id.vat"/>
+                            </div>
+                            <div class="card-row" t-if="o.partner_id.contact_address">
+                                <strong>Địa chỉ: </strong><span t-esc="o.partner_id.contact_address"/>
+                            </div>
+                            <div class="card-row">
+                                <t t-if="o.partner_id.phone">
+                                    <strong>Điện thoại: </strong><span t-esc="o.partner_id.phone"/>
+                                </t>
+                                <t t-if="o.partner_id.email">
+                                    <span style="margin-left: 8px;"><strong>Email: </strong><span t-esc="o.partner_id.email"/></span>
+                                </t>
+                            </div>
+                            <div class="card-row" t-if="o.partner_id.contact_position">
+                                <strong>Người liên hệ: </strong><span t-esc="o.partner_id.contact_position"/>
+                            </div>
+                        </td>
+                        <td class="info-card-spacer"></td>
+                        <!-- Right: Quotation and Salesperson Information -->
+                        <td class="info-card-right">
+                            <div class="card-section-title">
+                                📋 Chi tiết báo giá &amp; Phụ trách
+                            </div>
+                            <div class="card-row">
+                                <strong>Hiệu lực báo giá: </strong>
+                                <span style="color: #b91c1c; font-weight: 700;" t-esc="o.validity_date.strftime('%d/%m/%Y') if o.validity_date else '30 ngày kể từ ngày lập'"/>
+                            </div>
+                            <div class="card-row">
+                                <strong>Phụ trách kinh doanh: </strong>
+                                <span style="font-weight: 600;" t-esc="o.user_id.name or 'Phòng Kinh Doanh'"/>
+                            </div>
+                            <div class="card-row" t-if="o.salesperson_phone">
+                                <strong>Hotline Sales: </strong><span t-esc="o.salesperson_phone"/>
+                            </div>
+                            <div class="card-row" t-if="o.salesperson_email">
+                                <strong>Email Sales: </strong><span t-esc="o.salesperson_email"/>
+                            </div>
+                            <div class="card-row" t-if="o.payment_term_id">
+                                <strong>Điều khoản TT: </strong><span t-esc="o.payment_term_id.name"/>
+                            </div>
+                            <div class="card-row">
+                                <strong>Tiền tệ: </strong><span t-esc="o.currency_id.name or 'VND'"/> (<t t-esc="o.currency_id.symbol or '₫'"/>)
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- PRODUCT ORDER LINES TABLE -->
+                <table class="products-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 5%;">STT</th>
+                            <t t-if="o.show_product_image">
+                                <th style="width: 8%;">Hình ảnh</th>
+                            </t>
+                            <th style="width: 35%;">Tên hàng hóa, dịch vụ &amp; Quy cách kỹ thuật</th>
+                            <th style="width: 8%;">ĐVT</th>
+                            <th style="width: 8%;">Số lượng</th>
+                            <th style="width: 13%;">Đơn giá (<t t-esc="o.currency_id.symbol or '₫'"/>)</th>
+                            <t t-if="o.show_discount_column">
+                                <th style="width: 7%;">CK (%)</th>
+                            </t>
+                            <t t-if="o.show_tax_column">
+                                <th style="width: 6%;">VAT</th>
+                            </t>
+                            <th style="width: 14%;">Thành tiền (<t t-esc="o.currency_id.symbol or '₫'"/>)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-set="idx" t-value="1"/>
+                        <t t-foreach="o.order_line" t-as="line">
+                            <!-- Section Title -->
+                            <t t-if="line.display_type == 'line_section'">
+                                <tr class="section-tr">
+                                    <t t-set="colspan_val" t-value="5 + (1 if o.show_product_image else 0) + (1 if o.show_discount_column else 0) + (1 if o.show_tax_column else 0)"/>
+                                    <td t-att-colspan="colspan_val">
+                                        <span t-esc="line.name"/>
+                                    </td>
+                                </tr>
+                            </t>
+                            <!-- Note Line -->
+                            <t t-elif="line.display_type == 'line_note'">
+                                <tr class="note-tr">
+                                    <t t-set="colspan_val" t-value="5 + (1 if o.show_product_image else 0) + (1 if o.show_discount_column else 0) + (1 if o.show_tax_column else 0)"/>
+                                    <td t-att-colspan="colspan_val">
+                                        <span t-esc="line.name"/>
+                                    </td>
+                                </tr>
+                            </t>
+                            <!-- Normal Product Line -->
+                            <t t-else="">
+                                <tr>
+                                    <td class="text-center">
+                                        <span t-esc="idx"/>
+                                        <t t-set="idx" t-value="idx + 1"/>
+                                    </td>
+                                    <t t-if="o.show_product_image">
+                                        <td class="text-center">
+                                            <t t-if="line.product_id and line.product_id.image_128">
+                                                <img class="thumb-img" t-att-src="image_data_uri(line.product_id.image_128)" alt="Ảnh"/>
+                                            </t>
+                                            <t t-elif="line.product_template_id and line.product_template_id.image_128">
+                                                <img class="thumb-img" t-att-src="image_data_uri(line.product_template_id.image_128)" alt="Ảnh"/>
+                                            </t>
+                                            <t t-else="">
+                                                <span style="color:#cbd5e1; font-size:9px;">-</span>
+                                            </t>
+                                        </td>
+                                    </t>
+                                    <td class="text-left">
+                                        <div class="font-bold" style="color: #0f172a;" t-esc="line.product_id.name if line.product_id else line.name"/>
+                                        <t t-if="o.show_product_code and line.product_id and line.product_id.default_code">
+                                            <span class="sku-tag">SKU: <t t-esc="line.product_id.default_code"/></span>
+                                        </t>
+                                        <t t-if="line.product_id and line.product_id.product_tmpl_id.quotation_description">
+                                            <div class="product-tech-spec" t-esc="line.product_id.product_tmpl_id.quotation_description"/>
+                                        </t>
+                                        <t t-elif="line.name and line.product_id and line.name != line.product_id.name">
+                                            <div class="product-tech-spec" t-esc="line.name"/>
+                                        </t>
+                                    </td>
+                                    <td class="text-center">
+                                        <span t-esc="line.product_uom_id.name if line.product_uom_id else ''"/>
+                                    </td>
+                                    <td class="text-center font-bold">
+                                        <span t-esc="int(line.product_uom_qty) if line.product_uom_qty.is_integer() else line.product_uom_qty"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-esc="'{0:,.0f}'.format(line.price_unit) if o.currency_id.name == 'VND' else '{0:,.2f}'.format(line.price_unit)"/>
+                                    </td>
+                                    <t t-if="o.show_discount_column">
+                                        <td class="text-center">
+                                            <t t-if="line.discount">
+                                                <span style="color: #ea580c; font-weight: 700;" t-esc="str(int(line.discount) if line.discount.is_integer() else line.discount) + '%'"/>
+                                            </t>
+                                            <t t-else="">
+                                                <span style="color: #94a3b8;">-</span>
+                                            </t>
+                                        </td>
+                                    </t>
+                                    <t t-if="o.show_tax_column">
+                                        <td class="text-center">
+                                            <span t-esc="line.tax_display_text or '0%'"/>
+                                        </td>
+                                    </t>
+                                    <td class="text-right font-bold" style="color: #1e3a8a;">
+                                        <span t-esc="'{0:,.0f}'.format(line.price_subtotal) if o.currency_id.name == 'VND' else '{0:,.2f}'.format(line.price_subtotal)"/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </t>
+                    </tbody>
+                </table>
+
+                <!-- FINANCIAL SUMMARY and QR CODE -->
+                <table class="summary-grid">
+                    <tr>
+                        <!-- QR Code and Amount in Vietnamese Words -->
+                        <td class="qr-amount-words-cell">
+                            <div class="qr-card-box">
+                                <table style="width: 100%; border-collapse: collapse;">
+                                    <tr>
+                                        <td style="width: 85px; vertical-align: middle;">
+                                            <t t-if="o.qr_code_image">
+                                                <img class="qr-img-tag" t-att-src="image_data_uri(o.qr_code_image)" alt="QR Code"/>
+                                            </t>
+                                        </td>
+                                        <td style="vertical-align: middle; padding-left: 8px;">
+                                            <div style="font-weight: 700; color: #1e3a8a; font-size: 10.5px;">
+                                                📱 Quét mã QR Tra cứu / Thanh toán
+                                            </div>
+                                            <div style="font-size: 9.5px; color: #64748b; margin-top: 2px;">
+                                                <t t-if="o.qr_code_type == 'portal'">Quét mã bằng Camera/Zalo để xem chi tiết báo giá và xác nhận trực tuyến trên Portal SaigonTrade.</t>
+                                                <t t-elif="o.qr_code_type == 'vietqr'">Quét mã VietQR trên App Ngân hàng để thanh toán nhanh chóng và chính xác.</t>
+                                                <t t-else="">Mã xác thực điện tử chống giả mạo chứng từ của SaigonTrade Corp.</t>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="words-box">
+                                <strong>Số tiền viết bằng chữ: </strong>
+                                <span style="font-style: italic; font-weight: 700;" t-esc="o.amount_to_words or ''"/>
+                            </div>
+                        </td>
+
+                        <!-- Totals Calculation Table -->
+                        <td class="totals-table-cell">
+                            <table class="totals-table">
+                                <tr>
+                                    <td>Cộng tiền hàng (chưa thuế):</td>
+                                    <td class="text-right font-bold">
+                                        <span t-esc="'{0:,.0f}'.format(o.amount_untaxed) if o.currency_id.name == 'VND' else '{0:,.2f}'.format(o.amount_untaxed)"/> <t t-esc="o.currency_id.symbol or '₫'"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Tiền thuế GTGT (VAT):</td>
+                                    <td class="text-right font-bold">
+                                        <span t-esc="'{0:,.0f}'.format(o.amount_tax) if o.currency_id.name == 'VND' else '{0:,.2f}'.format(o.amount_tax)"/> <t t-esc="o.currency_id.symbol or '₫'"/>
+                                    </td>
+                                </tr>
+                                <tr class="totals-grand-row">
+                                    <td>TỔNG CỘNG THANH TOÁN:</td>
+                                    <td class="text-right">
+                                        <span t-esc="'{0:,.0f}'.format(o.amount_total) if o.currency_id.name == 'VND' else '{0:,.2f}'.format(o.amount_total)"/> <t t-esc="o.currency_id.symbol or '₫'"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- COMMERCIAL TERMS and CONDITIONS -->
+                <div class="terms-card">
+                    <div class="terms-title">📝 ĐIỀU KHOẢN THƯƠNG MẠI &amp; BÀN GIAO (TERMS &amp; CONDITIONS)</div>
+                    <div class="term-item"><strong>1. Hiệu lực báo giá: </strong> Báo giá có giá trị đến ngày <strong style="color: #b91c1c;" t-esc="o.validity_date.strftime('%d/%m/%Y') if o.validity_date else '30 ngày'"/>. Sau thời gian này giá có thể thay đổi tùy biến động thị trường.</div>
+                    <div class="term-item"><strong>2. Thời gian giao hàng: </strong> <span t-esc="o.delivery_lead_time or '03 - 07 ngày làm việc kể từ ngày nhận tạm ứng'"/>.</div>
+                    <div class="term-item"><strong>3. Địa điểm giao hàng: </strong> <span t-esc="o.delivery_location or 'Bàn giao và lắp đặt tận nơi theo yêu cầu của Khách hàng'"/>.</div>
+                    <div class="term-item"><strong>4. Phương thức thanh toán: </strong> <span t-esc="o.payment_schedule or 'Tạm ứng 50% khi xác nhận đơn, 50% còn lại trong vòng 05 ngày sau nghiệm thu'"/>.</div>
+                    <div class="term-item">
+                        <strong>5. Tài khoản thụ hưởng: </strong>
+                        Ngân hàng <strong t-esc="o.bank_name or 'Vietcombank'"/> | Số TK: <strong style="color: #1e3a8a; font-size: 11px;" t-esc="o.bank_account_number or '0071009988999'"/> | Chủ TK: <strong t-esc="o.bank_account_holder or 'CONG TY TNHH TMDV SAIGONTRADE'"/>.
+                    </div>
+                    <div class="term-item"><strong>6. Chính sách bảo hành: </strong> <span t-esc="o.warranty_policy or 'Bảo hành chính hãng 12 - 24 tháng. Hỗ trợ kỹ thuật 24/7'"/>.</div>
+                    <t t-if="o.custom_terms">
+                        <div style="margin-top: 4px; font-size: 9.5px; color: #475569;" t-out="o.custom_terms"/>
+                    </t>
+                </div>
+
+                <!-- DUAL SIGNATURE BOX -->
+                <table class="sign-grid">
+                    <tr>
+                        <td class="sign-box">
+                            <div class="sign-title">ĐẠI DIỆN KHÁCH HÀNG</div>
+                            <div class="sign-subtitle">(Ký, ghi rõ họ tên và đóng dấu)</div>
+                            <div class="sign-name"><t t-esc="o.partner_id.name"/></div>
+                            <div class="sign-post"><t t-esc="o.partner_id.contact_position or 'Đại diện hợp pháp'"/></div>
+                        </td>
+                        <td class="sign-box">
+                            <div class="sign-title">ĐẠI DIỆN SAIGONTRADE CORP</div>
+                            <div class="sign-subtitle">(Ký, ghi rõ họ tên và đóng dấu)</div>
+                            <t t-if="o.company_id.sgt_stamp_signature_image">
+                                <img class="stamp-img" t-att-src="image_data_uri(o.company_id.sgt_stamp_signature_image)" alt="Dấu mộc"/>
+                            </t>
+                            <div class="sign-name"><t t-esc="o.company_representative_name or 'Nguyễn Tấn Nghĩa'"/></div>
+                            <div class="sign-post"><t t-esc="o.company_representative_title or 'Tổng Giám Đốc'"/></div>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- FOOTER RUNNING SLOGAN -->
+                <div class="footer-note">
+                    SaigonTrade Corp • Trụ sở: Tòa nhà Saigon Trade Center, 37 Tôn Đức Thắng, Quận 1, TP.HCM • Hotline: 028.3910.8888 • Email: sales@saigontrade.vn
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

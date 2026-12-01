@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Nhóm quyền: Quản lý Thư mục & Tài liệu Discuss (Admin & Người được phân quyền) -->
+    <record id="group_discuss_folder_manager" model="res.groups">
+        <field name="name">Quản lý Thư mục &amp; Tài liệu Discuss</field>
+        <field name="sequence">20</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        <field name="comment">Có quyền tạo, sửa, xóa thư mục và upload tài liệu.</field>
+    </record>
+
+    <!-- Quản trị viên hệ thống (base.group_system) tự động thuộc nhóm Quản lý -->
+    <record id="base.group_system" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('gearea_discuss_folder.group_discuss_folder_manager'))]"/>
+    </record>
+
+    <!-- 1. Record Rules cho Thư mục (discuss.channel.folder) -->
+    <!-- Thành viên kênh hoặc người tạo kênh được truy cập thư mục của kênh đó -->
+    <record id="rule_discuss_channel_folder_member" model="ir.rule">
+        <field name="name">Discuss Folder: Truy cập theo thành viên kênh</field>
+        <field name="model_id" ref="model_discuss_channel_folder"/>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="domain_force">['|', ('channel_id.channel_member_ids.partner_id', '=', user.partner_id.id), ('channel_id.create_uid', '=', user.id)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <!-- Quản trị viên hệ thống có toàn quyền trên mọi thư mục -->
+    <record id="rule_discuss_channel_folder_admin" model="ir.rule">
+        <field name="name">Discuss Folder: Admin toàn quyền</field>
+        <field name="model_id" ref="model_discuss_channel_folder"/>
+        <field name="groups" eval="[(4, ref('base.group_system'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <!-- 2. Record Rules cho Tài liệu / Content (discuss.folder.item) -->
+    <!-- Thành viên kênh hoặc người tạo kênh được xem tài liệu trong kênh -->
+    <record id="rule_discuss_folder_item_member" model="ir.rule">
+        <field name="name">Discuss Item: Thành viên kênh xem tài liệu</field>
+        <field name="model_id" ref="model_discuss_folder_item"/>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="domain_force">['|', ('channel_id.channel_member_ids.partner_id', '=', user.partner_id.id), ('channel_id.create_uid', '=', user.id)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <!-- Quản trị viên hệ thống xem và quản lý toàn bộ tài liệu -->
+    <record id="rule_discuss_folder_item_admin" model="ir.rule">
+        <field name="name">Discuss Item: Admin toàn quyền</field>
+        <field name="model_id" ref="model_discuss_folder_item"/>
+        <field name="groups" eval="[(4, ref('base.group_system'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+</odoo>

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Bảng danh sách chi tiết (List View) cho Báo cáo Aging -->
+    <record id="crm_lead_view_list_pipeline_aging" model="ir.ui.view">
+        <field name="name">crm.lead.list.pipeline.aging</field>
+        <field name="model">crm.lead</field>
+        <field name="arch" type="xml">
+            <list string="Báo cáo Sales Pipeline Aging" default_order="age_days desc" sample="1"
+                  decoration-danger="is_stage_exceeded == True"
+                  decoration-warning="aging_status == 'warning'">
+                <field name="name" string="Tên Deal / Cơ hội"/>
+                <field name="partner_id" string="Khách hàng"/>
+                <field name="stage_id" string="Giai đoạn"/>
+                <field name="user_id" string="Người phụ trách" widget="many2one_avatar_user"/>
+                <field name="team_id" string="Đội ngũ" optional="show"/>
+                <field name="entered_stage_date" string="Ngày vào Stage"/>
+                <field name="age_days" string="Aging (Ngày)" decoration-bf="1"/>
+                <field name="stage_max_days" string="Ngưỡng tối đa" optional="show"/>
+                <field name="aging_status" widget="badge"
+                       decoration-success="aging_status == 'normal'"
+                       decoration-warning="aging_status == 'warning'"
+                       decoration-danger="aging_status == 'danger'"/>
+                <field name="expected_revenue" string="Doanh thu kỳ vọng" sum="Tổng doanh thu" widget="monetary"/>
+                <field name="date_deadline" string="Hạn chót" optional="hide"/>
+                <field name="is_stage_exceeded" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- 2. Báo cáo phân tích Pivot đa chiều -->
+    <record id="crm_lead_view_pivot_pipeline_aging" model="ir.ui.view">
+        <field name="name">crm.lead.pivot.pipeline.aging</field>
+        <field name="model">crm.lead</field>
+        <field name="arch" type="xml">
+            <pivot string="Phân tích Pipeline Aging đa chiều" sample="1">
+                <field name="stage_id" type="row"/>
+                <field name="user_id" type="row"/>
+                <field name="age_days" type="measure"/>
+                <field name="expected_revenue" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- 3. Biểu đồ Graph View -->
+    <record id="crm_lead_view_graph_pipeline_aging" model="ir.ui.view">
+        <field name="name">crm.lead.graph.pipeline.aging</field>
+        <field name="model">crm.lead</field>
+        <field name="arch" type="xml">
+            <graph string="Biểu đồ Aging trung bình theo Stage" type="bar" sample="1">
+                <field name="stage_id"/>
+                <field name="age_days" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- 4. Bộ tìm kiếm và lọc Search View chuyên dụng -->
+    <record id="crm_lead_view_search_pipeline_aging" model="ir.ui.view">
+        <field name="name">crm.lead.search.pipeline.aging</field>
+        <field name="model">crm.lead</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm Pipeline Aging">
+                <field name="name" string="Deal" filter_domain="['|', ('name', 'ilike', self), ('partner_id', 'ilike', self)]"/>
+                <field name="user_id" string="Người phụ trách"/>
+                <field name="stage_id" string="Giai đoạn"/>
+                <field name="team_id" string="Đội ngũ bán hàng"/>
+
+                <!-- Bộ lọc trạng thái Deal -->
+                <filter string="Đang mở (Chưa Won/Lost)" name="filter_open"
+                        domain="[('active', '=', True), ('won_status', 'not in', ['won', 'lost']), ('stage_id.is_won', '=', False)]"/>
+                <separator/>
+                <filter string="⚠️ Deal quá hạn (Stale Bottleneck)" name="filter_stale"
+                        domain="[('is_stage_exceeded', '=', True)]"/>
+                <filter string="⚡ Deal sắp quá hạn" name="filter_warning"
+                        domain="[('aging_status', '=', 'warning')]"/>
+                <filter string="✅ Deal bình thường" name="filter_normal"
+                        domain="[('aging_status', '=', 'normal')]"/>
+                <separator/>
+                <filter string="Có doanh thu dự kiến" name="filter_has_revenue"
+                        domain="[('expected_revenue', '>', 0)]"/>
+
+                <!-- Nhóm dữ liệu (Group By) -->
+                <group>
+                    <filter string="Giai đoạn (Stage)" name="group_by_stage" context="{'group_by': 'stage_id'}"/>
+                    <filter string="Người phụ trách (Owner)" name="group_by_user" context="{'group_by': 'user_id'}"/>
+                    <filter string="Đội ngũ bán hàng (Team)" name="group_by_team" context="{'group_by': 'team_id'}"/>
+                    <filter string="Trạng thái Aging" name="group_by_status" context="{'group_by': 'aging_status'}"/>
+                    <filter string="Tháng vào Stage" name="group_by_month" context="{'group_by': 'entered_stage_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- 5. Window Action mở Báo cáo Aging -->
+    <record id="action_crm_pipeline_aging_report" model="ir.actions.act_window">
+        <field name="name">Báo cáo Pipeline Aging (Deal quá hạn)</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">list,pivot,graph,form</field>
+        <field name="domain">[('type', '=', 'opportunity')]</field>
+        <field name="context">{
+            'search_default_filter_open': 1,
+            'search_default_group_by_stage': 1,
+        }</field>
+        <field name="search_view_id" ref="crm_lead_view_search_pipeline_aging"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tuyệt vời! Hiện không có Deal nào bị nghẽn hoặc quá hạn stage!
+            </p>
+            <p>
+                Báo cáo này giúp Sales Manager và Sales Rep theo dõi thời gian Deal lưu lại tại từng giai đoạn, nhận diện các điểm nghẽn (bottlenecks) và thúc đẩy xử lý các cơ hội bị trì hoãn.
+            </p>
+        </field>
+    </record>
+
+    <!-- 6. Gán các View chuyên dụng vào Action theo thứ tự ưu tiên -->
+    <record id="action_crm_pipeline_aging_report_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="crm_lead_view_list_pipeline_aging"/>
+        <field name="act_window_id" ref="action_crm_pipeline_aging_report"/>
+    </record>
+
+    <record id="action_crm_pipeline_aging_report_pivot" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">pivot</field>
+        <field name="view_id" ref="crm_lead_view_pivot_pipeline_aging"/>
+        <field name="act_window_id" ref="action_crm_pipeline_aging_report"/>
+    </record>
+
+    <record id="action_crm_pipeline_aging_report_graph" model="ir.actions.act_window.view">
+        <field name="sequence" eval="3"/>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="crm_lead_view_graph_pipeline_aging"/>
+        <field name="act_window_id" ref="action_crm_pipeline_aging_report"/>
+    </record>
+
+    <!-- 7. Menu Item đặt dưới CRM > Báo cáo (crm_menu_report) -->
+    <menuitem id="menu_crm_pipeline_aging_report"
+              name="Pipeline Aging Report"
+              parent="crm.crm_menu_report"
+              action="action_crm_pipeline_aging_report"
+              sequence="22"/>
+</odoo>

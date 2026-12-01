@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_pipeline_aging" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.pipeline.aging</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='integration']" position="after">
+                <block title="Pipeline Aging &amp; Cấu hình Email SMTP (Gửi cảnh báo)" id="pipeline_aging_smtp_settings">
+                    <setting string="Bật tự động gửi Email cảnh báo" help="Tự động gửi email tổng kết các deal bị kẹt cho Sales Manager khi chạy Scheduled Action hàng ngày">
+                        <field name="aging_alert_enable_email"/>
+                    </setting>
+                    <setting string="Máy chủ SMTP &amp; Cổng kết nối" help="Cấu hình thông số máy chủ gửi thư (ví dụ Gmail: smtp.gmail.com, port 465 SSL hoặc 587 TLS)">
+                        <div class="content-group">
+                            <div class="row mt16">
+                                <label for="aging_smtp_host" class="col-lg-3 o_light_label" string="SMTP Server"/>
+                                <field name="aging_smtp_host" placeholder="smtp.gmail.com" class="col-lg-8"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="aging_smtp_port" class="col-lg-3 o_light_label" string="SMTP Port"/>
+                                <field name="aging_smtp_port" class="col-lg-3"/>
+                                <label for="aging_smtp_encryption" class="col-lg-2 o_light_label" string="Mã hóa"/>
+                                <field name="aging_smtp_encryption" class="col-lg-3"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting string="Tài khoản &amp; Mật khẩu SMTP" help="Email đăng nhập và Mật khẩu ứng dụng (Google App Password 16 ký tự)">
+                        <div class="content-group">
+                            <div class="row mt16">
+                                <label for="aging_smtp_user" class="col-lg-3 o_light_label" string="Email gửi (User)"/>
+                                <field name="aging_smtp_user" placeholder="email_cua_ban@gmail.com" class="col-lg-8"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="aging_smtp_pass" class="col-lg-3 o_light_label" string="Mật khẩu (App Pass)"/>
+                                <field name="aging_smtp_pass" password="True" placeholder="xxxx xxxx xxxx xxxx" class="col-lg-8"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting string="Email nhận cảnh báo thử nghiệm (Fallback)" help="Địa chỉ email nhận thư test hoặc nhận cảnh báo nếu tài khoản Trưởng phòng chưa có email thật">
+                        <field name="aging_alert_recipient_email" placeholder="email_nhan_test@gmail.com"/>
+                    </setting>
+                    <setting string="Thao tác kiểm tra SMTP" help="Bấm để kiểm tra kết nối với máy chủ SMTP hoặc gửi thử ngay một email cảnh báo thật">
+                        <div class="mt8 d-flex gap-2">
+                            <button name="action_test_aging_smtp_connection" type="object" string="Kiểm tra kết nối SMTP" class="btn btn-secondary"/>
+                            <button name="action_send_test_aging_email" type="object" string="Gửi thử Email cảnh báo ngay" class="btn btn-primary"/>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

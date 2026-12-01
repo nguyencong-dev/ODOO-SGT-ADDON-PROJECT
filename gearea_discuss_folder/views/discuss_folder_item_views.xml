@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Search View cho Tài liệu / Content với Searchpanel Cây thư mục -->
+    <record id="view_discuss_folder_item_search" model="ir.ui.view">
+        <field name="name">discuss.folder.item.search</field>
+        <field name="model">discuss.folder.item</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm tài liệu">
+                <field name="name" string="Tên tài liệu / Tiêu đề"/>
+                <field name="folder_id" string="Thư mục"/>
+                <field name="channel_id" string="Kênh thảo luận"/>
+                <field name="user_id" string="Người tải lên"/>
+                <separator/>
+                <filter name="filter_file" string="Tài liệu &amp; Catalogue" domain="[('item_type', '=', 'file')]"/>
+                <filter name="filter_image" string="Hình ảnh" domain="[('item_type', '=', 'image')]"/>
+                <filter name="filter_content" string="Bài viết &amp; Ghi chú" domain="[('item_type', '=', 'content')]"/>
+                <filter name="filter_drive" string="Liên kết Google Drive" domain="[('item_type', '=', 'drive_link')]"/>
+                <separator/>
+                <filter name="filter_my_items" string="Tài liệu của tôi" domain="[('user_id', '=', uid)]"/>
+                <group>
+                    <filter name="group_by_folder" string="Thư mục" domain="[]" context="{'group_by': 'folder_id'}"/>
+                    <filter name="group_by_channel" string="Kênh thảo luận" domain="[]" context="{'group_by': 'channel_id'}"/>
+                    <filter name="group_by_type" string="Loại tài liệu" domain="[]" context="{'group_by': 'item_type'}"/>
+                    <filter name="group_by_user" string="Người tải lên" domain="[]" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_by_date" string="Thời gian tạo" domain="[]" context="{'group_by': 'create_date:month'}"/>
+                </group>
+                <searchpanel>
+                    <field name="channel_id" icon="fa-comments" enable_counters="1"/>
+                    <field name="folder_id" icon="fa-folder" enable_counters="1"/>
+                    <field name="item_type" icon="fa-filter" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <!-- 2. Kanban View hiển thị thẻ tài liệu trực quan (Preview ảnh, icon file, snippet ghi chú) -->
+    <record id="view_discuss_folder_item_kanban" model="ir.ui.view">
+        <field name="name">discuss.folder.item.kanban</field>
+        <field name="model">discuss.folder.item</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+                <field name="id"/>
+                <field name="name"/>
+                <field name="folder_id"/>
+                <field name="channel_id"/>
+                <field name="item_type"/>
+                <field name="file_size_human"/>
+                <field name="attachment_id"/>
+                <field name="user_id"/>
+                <field name="create_date"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click p-2 d-flex flex-column justify-content-between h-100">
+                            <!-- Header thẻ -->
+                            <div>
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span t-if="record.item_type.raw_value == 'file'" class="badge text-bg-primary">
+                                        <i class="fa fa-file-text-o me-1"/> File / Catalogue
+                                    </span>
+                                    <span t-elif="record.item_type.raw_value == 'image'" class="badge text-bg-success">
+                                        <i class="fa fa-file-image-o me-1"/> Hình ảnh
+                                    </span>
+                                    <span t-elif="record.item_type.raw_value == 'drive_link'" class="badge text-bg-secondary">
+                                        <i class="fa fa-link me-1"/> Google Drive
+                                    </span>
+                                    <span t-else="" class="badge text-bg-info">
+                                        <i class="fa fa-align-left me-1"/> Ghi chú
+                                    </span>
+                                    <small class="text-muted"><t t-esc="record.file_size_human.value"/></small>
+                                </div>
+
+                                <!-- Hình ảnh Preview nếu là Image -->
+                                <div t-if="record.item_type.raw_value == 'image' and record.attachment_id.raw_value" class="text-center my-2">
+                                    <img t-att-src="'/web/image/' + record.attachment_id.raw_value" style="max-height: 110px; max-width: 100%; object-fit: contain; border-radius: 4px;" alt="Hình ảnh"/>
+                                </div>
+
+                                <!-- Icon lớn nếu là File/Catalogue -->
+                                <div t-elif="record.item_type.raw_value == 'file'" class="text-center my-3">
+                                    <i class="fa fa-file-pdf-o text-danger fa-3x" title="PDF Document" t-if="record.name.value.toLowerCase().endsWith('.pdf')"/>
+                                    <i class="fa fa-file-excel-o text-success fa-3x" title="Excel Spreadsheet" t-elif="record.name.value.toLowerCase().endsWith('.xlsx') or record.name.value.toLowerCase().endsWith('.xls')"/>
+                                    <i class="fa fa-file-word-o text-primary fa-3x" title="Word Document" t-elif="record.name.value.toLowerCase().endsWith('.docx') or record.name.value.toLowerCase().endsWith('.doc')"/>
+                                    <i class="fa fa-file-text-o text-secondary fa-3x" title="Document" t-else=""/>
+                                </div>
+
+                                <!-- Icon văn bản nếu là Content -->
+                                <div t-else="" class="text-center my-3">
+                                    <i t-if="record.item_type.raw_value == 'drive_link'" class="fa fa-link text-primary fa-3x" title="Liên kết Google Drive"/>
+                                    <i t-else="" class="fa fa-book text-warning fa-3x" title="Bài viết / Ghi chú"/>
+                                </div>
+
+                                <h6 class="fw-bold mb-1 text-truncate" t-att-title="record.name.value">
+                                    <field name="name"/>
+                                </h6>
+                                <div class="text-muted small text-truncate">
+                                    <i class="fa fa-folder-o me-1" title="Thư mục"/> <field name="folder_id"/>
+                                </div>
+                            </div>
+
+                            <!-- Footer thẻ -->
+                            <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                                <div class="d-flex align-items-center">
+                                    <field name="user_id" widget="many2one_avatar_user"/>
+                                    <span class="small text-muted ms-1"><field name="create_date" widget="date"/></span>
+                                </div>
+                                <button name="action_download_file" type="object" class="btn btn-sm btn-outline-secondary" invisible="item_type in ('content', 'drive_link')" title="Tải xuống">
+                                    <i class="fa fa-download"/>
+                                </button>
+                                <button name="action_open_drive_link" type="object" class="btn btn-sm btn-outline-primary" invisible="item_type != 'drive_link'" title="Mở Google Drive"><i class="fa fa-external-link"/></button>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- 3. List View Tài liệu -->
+    <record id="view_discuss_folder_item_list" model="ir.ui.view">
+        <field name="name">discuss.folder.item.list</field>
+        <field name="model">discuss.folder.item</field>
+        <field name="arch" type="xml">
+            <list string="Tài liệu &amp; Nội dung">
+                <field name="name" string="Tiêu đề / Tên file"/>
+                <field name="folder_id" string="Thư mục"/>
+                <field name="channel_id" string="Kênh"/>
+                <field name="item_type" widget="badge" decoration-primary="item_type == 'file'" decoration-success="item_type == 'image'" decoration-info="item_type == 'content'" decoration-muted="item_type == 'drive_link'"/>
+                <field name="file_size_human" string="Dung lượng"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="create_date" string="Thời gian tạo"/>
+                <button name="action_download_file" type="object" icon="fa-download" string="Tải về" invisible="item_type in ('content', 'drive_link')"/>
+                <button name="action_open_drive_link" type="object" icon="fa-external-link" string="Mở Drive" invisible="item_type != 'drive_link'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- 4. Form View để Upload File hoặc Soạn thảo Bài viết -->
+    <record id="view_discuss_folder_item_form" model="ir.ui.view">
+        <field name="name">discuss.folder.item.form</field>
+        <field name="model">discuss.folder.item</field>
+        <field name="arch" type="xml">
+            <form string="Tài liệu lưu trữ">
+                <header>
+                    <button name="action_download_file" string="Tải file về máy" type="object" class="btn-primary" icon="fa-download" invisible="item_type in ('content', 'drive_link')"/>
+                    <button name="action_open_drive_link" string="Mở trên Google Drive" type="object" class="btn-primary" icon="fa-external-link" invisible="item_type != 'drive_link'"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Tiêu đề / Tên tài liệu"/>
+                        <h1>
+                            <field name="name" placeholder="VD: Bảng giá Q4 2026, Catalogue Model Pro..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="folder_id" domain="[('channel_id', '=', context.get('default_channel_id'))]" placeholder="Chọn thư mục lưu trữ..."/>
+                            <field name="channel_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="item_type" widget="radio" options="{'horizontal': true}"/>
+                            <field name="user_id" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <!-- Khung tải File hoặc Ảnh -->
+                    <group invisible="item_type in ('content', 'drive_link')">
+                        <group string="File đính kèm / Catalogue / Ảnh">
+                            <field name="file_name" invisible="1"/>
+                            <field name="file_data" filename="file_name" widget="binary" string="Chọn file tải lên"/>
+                            <div class="text-muted">Tối đa 25 MB cho mỗi file. Với file lớn hơn, chọn loại Liên kết Google Drive.</div>
+                        </group>
+                        <group string="Thông tin tệp">
+                            <field name="file_size_human" string="Dung lượng"/>
+                            <field name="mimetype" string="Loại định dạng"/>
+                        </group>
+                    </group>
+
+                    <group invisible="item_type != 'drive_link'">
+                        <group string="Liên kết Google Drive">
+                            <field name="drive_url" widget="url" placeholder="https://drive.google.com/file/d/..." required="item_type == 'drive_link'"/>
+                            <div class="text-muted">Dán liên kết của file trên Google Drive và cấp quyền xem cho người cần truy cập.</div>
+                        </group>
+                    </group>
+
+                    <!-- Khung soạn thảo Bài viết / Ghi chú HTML -->
+                    <notebook invisible="item_type != 'content'">
+                        <page string="📝 Nội dung bài viết / Ghi chú" name="content_page">
+                            <field name="content" widget="html" options="{'collaborative': true}" placeholder="Nhập nội dung tài liệu, quy trình, thông số catalogue hoặc ghi chú..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- 5. Action mở Kho tài liệu -->
+    <record id="action_discuss_folder_item" model="ir.actions.act_window">
+        <field name="name">Kho tài liệu kênh thảo luận</field>
+        <field name="res_model">discuss.folder.item</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_discuss_folder_item_search"/>
+        <field name="context">{'search_default_group_by_folder': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tải lên file, catalogue, hình ảnh, thêm liên kết Google Drive hoặc tạo bài viết đầu tiên!
+            </p>
+        </field>
+    </record>
+</odoo>

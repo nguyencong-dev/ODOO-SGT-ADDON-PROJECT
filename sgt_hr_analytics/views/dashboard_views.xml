@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="action_hr_analytics_dashboard" model="ir.actions.client">
+        <field name="name">HR Attendance Dashboard</field>
+        <field name="tag">sgt_hr_analytics.Dashboard</field>
+    </record>
+
+    <menuitem
+        id="menu_hr_analytics_root"
+        name="HR Analytics"
+        sequence="50"
+        groups="hr_attendance.group_hr_attendance_user"
+    />
+    <menuitem
+        id="menu_hr_analytics_dashboard"
+        name="Attendance Dashboard"
+        parent="menu_hr_analytics_root"
+        action="action_hr_analytics_dashboard"
+        sequence="10"
+        groups="hr_attendance.group_hr_attendance_user"
+    />
+</odoo>

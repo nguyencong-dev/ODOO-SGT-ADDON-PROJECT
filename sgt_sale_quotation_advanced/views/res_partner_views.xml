@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit Partner Form View -->
+    <record id="view_partner_form_inherit_sgt_quotation" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.sgt.quotation</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='function']" position="after">
+                <field name="contact_position" placeholder="Chức vụ người liên hệ (VD: Trưởng phòng Mua hàng)"/>
+                <field name="customer_segment" widget="badge" decoration-info="customer_segment == 'corporate'" decoration-warning="customer_segment == 'vip'" decoration-success="customer_segment == 'sme'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit Partner Tree / List View -->
+    <record id="view_partner_tree_inherit_sgt_quotation" model="ir.ui.view">
+        <field name="name">res.partner.tree.inherit.sgt.quotation</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='display_name']" position="after">
+                <field name="customer_segment" optional="show" widget="badge" decoration-info="customer_segment == 'corporate'" decoration-warning="customer_segment == 'vip'" decoration-success="customer_segment == 'sme'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

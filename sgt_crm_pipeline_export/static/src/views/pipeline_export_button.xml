@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="web.ListView" t-inherit-mode="extension">
+        <xpath expr="//t[@t-set-slot='control-panel-always-buttons']" position="inside">
+            <button
+                t-if="canExportCrmPipeline"
+                type="button"
+                class="btn btn-secondary sgt_crm_pipeline_export_btn"
+                t-on-click="onClickExportPipelineXlsx"
+            >
+                <i class="fa fa-file-excel-o me-1 text-success" aria-hidden="true"/>Export Excel
+            </button>
+        </xpath>
+    </t>
+
+    <t t-inherit="web.KanbanView" t-inherit-mode="extension">
+        <xpath expr="//t[@t-set-slot='control-panel-always-buttons']" position="inside">
+            <button
+                t-if="canExportCrmPipeline"
+                type="button"
+                class="btn btn-secondary sgt_crm_pipeline_export_btn"
+                t-on-click="onClickExportPipelineXlsx"
+            >
+                <i class="fa fa-file-excel-o me-1 text-success" aria-hidden="true"/>Export Excel
+            </button>
+        </xpath>
+    </t>
+</templates>

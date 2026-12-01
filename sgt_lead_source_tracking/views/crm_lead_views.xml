@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Kế thừa Form View crm.lead -->
+    <record id="view_crm_lead_source_tracking_form" model="ir.ui.view">
+        <field name="name">crm.lead.form.source.tracking</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Tracking Nguồn và Tiếp thị" name="lead_source_tracking_page">
+                    <group>
+                        <group string="Phân loại Kênh và Chiến dịch">
+                            <field name="source_channel" widget="badge" string="Kênh cốt lõi"
+                                   decoration-primary="source_channel == 'facebook'"
+                                   decoration-danger="source_channel == 'tiktok'"
+                                   decoration-info="source_channel == 'website'"
+                                   decoration-warning="source_channel == 'event'"
+                                   decoration-success="source_channel == 'referral'"/>
+                            <field name="source_id" string="Nguồn chi tiết"/>
+                            <field name="medium_id" string="Phương thức (Medium)"/>
+                            <field name="campaign_id" string="Chiến dịch (Campaign)"/>
+                        </group>
+                        <group string="Sự kiện và Hiệu quả Bán hàng">
+                            <field name="x_event" string="Tên sự kiện / Event"/>
+                            <field name="x_event_location" string="Địa điểm sự kiện"/>
+                            <field name="is_won_deal" string="Trạng thái Won" widget="boolean_toggle"/>
+                            <field name="won_revenue" widget="monetary" string="Doanh thu Won" class="fs-5 fw-bold text-success"/>
+                            <field name="date_won_custom" string="Ngày chốt Won"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Kế thừa List/Tree View crm.lead (Opportunities) -->
+    <record id="view_crm_case_tree_view_oppor_source_tracking" model="ir.ui.view">
+        <field name="name">crm.lead.tree.oppor.source.tracking</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_oppor"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='source_id']" position="after">
+                <field name="source_channel" optional="show" widget="badge" string="Kênh nguồn"
+                       decoration-primary="source_channel == 'facebook'"
+                       decoration-danger="source_channel == 'tiktok'"
+                       decoration-info="source_channel == 'website'"
+                       decoration-warning="source_channel == 'event'"
+                       decoration-success="source_channel == 'referral'"/>
+                <field name="x_event" optional="show" string="Sự kiện"/>
+                <field name="won_revenue" optional="hide" widget="monetary" string="Doanh thu Won"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Kế thừa Search View crm.lead -->
+    <record id="view_crm_case_opportunities_filter_source_tracking" model="ir.ui.view">
+        <field name="name">crm.lead.search.oppor.source.tracking</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.view_crm_case_opportunities_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='filter_won_status_won']" position="after">
+                <separator/>
+                <filter string="Kênh: Facebook" name="filter_source_facebook" domain="[('source_channel', '=', 'facebook')]"/>
+                <filter string="Kênh: TikTok" name="filter_source_tiktok" domain="[('source_channel', '=', 'tiktok')]"/>
+                <filter string="Kênh: Website" name="filter_source_website" domain="[('source_channel', '=', 'website')]"/>
+                <filter string="Kênh: Event" name="filter_source_event" domain="[('source_channel', '=', 'event')]"/>
+                <filter string="Kênh: HubSpot" name="filter_hubspot" domain="[('source_channel', '=', 'hubspot')]"/>
+                <filter string="Kênh: Referral" name="filter_referral" domain="[('source_channel', '=', 'referral')]"/>
+            </xpath>
+            <xpath expr="//group" position="inside">
+                <filter string="Kênh nguồn" name="groupby_source_channel" domain="[]" context="{'group_by': 'source_channel'}"/>
+                <filter string="Sự kiện (Event)" name="groupby_event" domain="[]" context="{'group_by': 'x_event'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

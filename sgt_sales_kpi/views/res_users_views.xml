@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Thêm Smart button xem KPI vào form Người dùng -->
+    <record id="view_users_form_inherit_kpi" model="ir.ui.view">
+        <field name="name">res.users.form.inherit.kpi</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_user_kpis" type="object" class="oe_stat_button" icon="fa-line-chart">
+                    <field name="kpi_count" widget="statinfo" string="Chỉ tiêu KPI"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+

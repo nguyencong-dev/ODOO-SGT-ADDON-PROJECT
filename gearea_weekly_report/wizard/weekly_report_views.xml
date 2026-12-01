@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_gearea_weekly_report_wizard_form" model="ir.ui.view">
+        <field name="name">gearea.weekly.report.wizard.form</field>
+        <field name="model">gearea.weekly.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="GEAREA Weekly Report">
+                <group>
+                    <field name="name" invisible="1"/>
+                    <field name="start_date"/>
+                    <field name="end_date"/>
+                </group>
+                <footer>
+                    <button name="action_generate_pdf" type="object" string="Generate PDF" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_gearea_weekly_report_wizard" model="ir.actions.act_window">
+        <field name="name">Weekly Reports</field>
+        <field name="res_model">gearea.weekly.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_gearea_weekly_report_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_gearea_reports_root" name="GEAREA Reports" sequence="60" groups="sales_team.group_sale_salesman"/>
+    <menuitem id="menu_gearea_weekly_reports" name="Weekly Reports" parent="menu_gearea_reports_root"
+              action="action_gearea_weekly_report_wizard" sequence="10" groups="sales_team.group_sale_salesman"/>
+</odoo>

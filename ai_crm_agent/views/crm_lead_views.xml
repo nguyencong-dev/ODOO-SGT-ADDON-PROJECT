@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_crm_lead_form_ai_crm" model="ir.ui.view">
+        <field name="name">crm.lead.form.ai.crm.agent</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_ai_extraction_job"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-magic"
+                        invisible="not ai_extraction_job_id"
+                        groups="ai_crm_agent.group_ai_crm_user">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">AI Extraction</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="AI Lead Source" name="ai_lead_source"
+                      invisible="not ai_generated"
+                      groups="ai_crm_agent.group_ai_crm_user">
+                    <group>
+                        <group string="AI Provenance">
+                            <field name="ai_generated" readonly="1"/>
+                            <field name="ai_source_website" widget="url" readonly="1"/>
+                            <field name="ai_extraction_job_id" readonly="1"/>
+                            <field name="source_id" id="ai_lead_source_id" readonly="1"/>
+                            <field name="tag_ids" id="ai_lead_tag_ids" widget="many2many_tags" readonly="1"/>
+                        </group>
+                        <group string="Extracted Company &amp; Contact Summary">
+                            <field name="partner_name" id="ai_lead_partner_name" readonly="1"/>
+                            <field name="website" id="ai_lead_website" widget="url" readonly="1"/>
+                            <field name="contact_name" id="ai_lead_contact_name" readonly="1"/>
+                            <field name="function" id="ai_lead_function" readonly="1"/>
+                            <field name="email_from" id="ai_lead_email_from" widget="email" readonly="1"/>
+                            <field name="phone" id="ai_lead_phone" widget="phone" readonly="1"/>
+                            <field name="street" id="ai_lead_street" readonly="1"/>
+                            <field name="city" id="ai_lead_city" readonly="1"/>
+                            <field name="zip" id="ai_lead_zip" readonly="1"/>
+                            <field name="country_id" id="ai_lead_country_id" readonly="1"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

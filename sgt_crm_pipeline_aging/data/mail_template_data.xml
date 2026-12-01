@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="email_template_stale_deals_manager" model="mail.template">
+            <field name="name">CRM: Cảnh báo Deal quá hạn gửi Sales Manager</field>
+            <field name="model_id" ref="sales_team.model_crm_team"/>
+            <field name="subject">⚠️ Cảnh báo: Có {{ ctx.get('stale_count', 0) }} Deal đang bị quá hạn tại Pipeline - Đội ngũ {{ object.name }}</field>
+            <field name="email_from">{{ (object.company_id.email or user.email_formatted) }}</field>
+            <field name="email_to">{{ object.user_id.email }}</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px; font-family: Arial, Helvetica, sans-serif; font-size: 14px;">
+    <p>Kính gửi <strong><t t-out="ctx.get('manager_name') or 'Sales Manager'"/></strong>,</p>
+    <p>Hệ thống CRM phát hiện đội ngũ <strong><t t-out="object.name"/></strong> hiện có 
+       <strong style="color: #dc3545;"><t t-out="ctx.get('stale_count', 0)"/> cơ hội (Deal)</strong> 
+       đang nằm quá lâu tại các giai đoạn (vượt ngưỡng quy định) với tổng doanh thu dự kiến là 
+       <strong style="color: #198754;"><t t-out="'{:,.0f}'.format(ctx.get('total_revenue', 0))"/> VNĐ</strong>.
+    </p>
+
+    <table style="width: 100%; border-collapse: collapse; margin-top: 15px; margin-bottom: 20px;">
+        <thead>
+            <tr style="background-color: #f8f9fa; border-bottom: 2px solid #dee2e6; text-align: left;">
+                <th style="padding: 10px; border: 1px solid #dee2e6;">Tên Deal</th>
+                <th style="padding: 10px; border: 1px solid #dee2e6;">Giai đoạn</th>
+                <th style="padding: 10px; border: 1px solid #dee2e6;">Số ngày lưu</th>
+                <th style="padding: 10px; border: 1px solid #dee2e6;">Người phụ trách</th>
+                <th style="padding: 10px; border: 1px solid #dee2e6;">Doanh thu kỳ vọng</th>
+            </tr>
+        </thead>
+        <tbody>
+            <t t-foreach="ctx.get('team_leads', [])" t-as="lead">
+                <tr style="border-bottom: 1px solid #dee2e6;">
+                    <td style="padding: 8px; border: 1px solid #dee2e6;">
+                        <strong><t t-out="lead.name"/></strong>
+                    </td>
+                    <td style="padding: 8px; border: 1px solid #dee2e6;">
+                        <t t-out="lead.stage_id.name"/>
+                    </td>
+                    <td style="padding: 8px; border: 1px solid #dee2e6; color: #dc3545; font-weight: bold;">
+                        <t t-out="lead.age_days"/> ngày (Ngưỡng: <t t-out="lead.stage_max_days"/>)
+                    </td>
+                    <td style="padding: 8px; border: 1px solid #dee2e6;">
+                        <t t-out="lead.user_id.name or 'Chưa phân công'"/>
+                    </td>
+                    <td style="padding: 8px; border: 1px solid #dee2e6; text-align: right;">
+                        <t t-out="'{:,.0f}'.format(lead.expected_revenue)"/>
+                    </td>
+                </tr>
+            </t>
+        </tbody>
+    </table>
+
+    <p style="margin-top: 20px;">
+        Vui lòng truy cập hệ thống để rà soát chi tiết và đôn đốc nhân viên đẩy nhanh tiến độ xử lý.
+    </p>
+    <p style="color: #6c757d; font-size: 12px; margin-top: 30px;">
+        Thông báo tự động từ hệ thống Quản lý Bán hàng Odoo CRM.
+    </p>
+</div>
+            </field>
+            <field name="auto_delete" eval="False"/>
+        </record>
+    </data>
+</odoo>
+

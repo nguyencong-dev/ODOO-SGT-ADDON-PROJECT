@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="mail.DiscussContent" t-inherit-mode="extension">
+        <xpath expr="//*[@name='thread']" position="before">
+            <div t-if="thread.model === 'discuss.channel' and ['channel', 'group'].includes(thread.channel_type)" class="flex-shrink-0">
+                <ChannelFolderLauncher thread="thread" t-key="thread.localId"/>
+            </div>
+        </xpath>
+    </t>
+</templates>

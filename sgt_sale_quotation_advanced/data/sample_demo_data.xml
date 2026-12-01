@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Demo Partners -->
+    <record id="partner_demo_nam_a" model="res.partner">
+        <field name="name">Công ty Cổ phần Thương mại Nam Á (Nam A Trading Corp)</field>
+        <field name="customer_segment">corporate</field>
+        <field name="vat">0312456789</field>
+        <field name="street">120 Hai Bà Trưng, Phường Đa Kao, Quận 1</field>
+        <field name="city">TP. Hồ Chí Minh</field>
+        <field name="phone">028.3822.9999</field>
+        <field name="email">procurement@namatrading.vn</field>
+        <field name="website">https://namatrading.vn</field>
+        <field name="contact_position">Bà Đặng Thu Hương - Trưởng phòng Thu Mua</field>
+        <field name="is_company">True</field>
+    </record>
+
+    <record id="partner_demo_greentech" model="res.partner">
+        <field name="name">Công ty TNHH Giải pháp Phần mềm GreenTech (GreenTech Solutions)</field>
+        <field name="customer_segment">sme</field>
+        <field name="vat">0315789123</field>
+        <field name="street">Tầng 5, Tòa nhà Innovation, CVPM Quang Trung, Quận 12</field>
+        <field name="city">TP. Hồ Chí Minh</field>
+        <field name="phone">028.3715.6666</field>
+        <field name="email">contact@greentech.vn</field>
+        <field name="website">https://greentech.vn</field>
+        <field name="contact_position">Ông Hoàng Minh Khang - Giám đốc Công nghệ</field>
+        <field name="is_company">True</field>
+    </record>
+
+    <record id="partner_demo_saigon_telecom" model="res.partner">
+        <field name="name">Tập đoàn Viễn thông &amp; Công nghệ Sài Gòn (Saigon Telecom Group)</field>
+        <field name="customer_segment">vip</field>
+        <field name="vat">0309998888</field>
+        <field name="street">Tòa nhà Saigon Telecom Tower, 68 Lê Duẩn, Phường Bến Nghé, Quận 1</field>
+        <field name="city">TP. Hồ Chí Minh</field>
+        <field name="phone">028.3999.8888</field>
+        <field name="email">board@saigontelecom.vn</field>
+        <field name="website">https://saigontelecom.vn</field>
+        <field name="contact_position">Ông Trần Đăng Khoa - Tổng Giám Đốc</field>
+        <field name="is_company">True</field>
+    </record>
+
+    <!-- Update existing product templates with specs and sku codes -->
+    <record id="product_template_robot_demo" model="product.template">
+        <field name="name">Robot đóng gói tự động SGT-R500</field>
+        <field name="default_code">ROBOT-SGT-R500</field>
+        <field name="list_price">45000000.0</field>
+        <field name="quotation_description">Robot cánh tay 6 bậc tự do, tải trọng 20kg, tích hợp camera AI nhận diện kiện hàng tự động tốc độ cao.</field>
+        <field name="brand_origin">SaigonTrade Robotics / Nhật Bản</field>
+    </record>
+
+    <record id="product_template_erp_demo" model="product.template">
+        <field name="name">Gói giải pháp Cloud ERP Doanh nghiệp</field>
+        <field name="default_code">ERP-CLOUD-ENT</field>
+        <field name="list_price">70000000.0</field>
+        <field name="quotation_description">Hệ thống quản trị doanh nghiệp toàn diện tích hợp CRM, Bán hàng, Kho vận, Kế toán và Báo cáo Dashboard AI đa chiều.</field>
+        <field name="brand_origin">SaigonTrade Software</field>
+    </record>
+
+    <record id="product_template_consult_demo" model="product.template">
+        <field name="name">Dịch vụ tư vấn chuyển đổi số &amp; Chuyển giao</field>
+        <field name="default_code">CONSULT-DX-SGT</field>
+        <field name="list_price">15000000.0</field>
+        <field name="quotation_description">Khảo sát quy trình nghiệp vụ, tư vấn chiến lược số hóa 4.0 và đào tạo chuyển giao trực tiếp cho đội ngũ nhân sự.</field>
+        <field name="brand_origin">SaigonTrade Consulting</field>
+    </record>
+</odoo>

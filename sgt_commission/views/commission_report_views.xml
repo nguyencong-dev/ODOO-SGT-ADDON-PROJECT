@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Pivot View: Phân tích hoa hồng đa chiều -->
+    <record id="view_commission_record_pivot" model="ir.ui.view">
+        <field name="name">commission.record.pivot</field>
+        <field name="model">commission.record</field>
+        <field name="arch" type="xml">
+            <pivot string="Phân tích hoa hồng Sales" sample="1">
+                <field name="team_id" type="row"/>
+                <field name="salesperson_id" type="row"/>
+                <field name="date" interval="month" type="col"/>
+                <field name="amount" type="measure"/>
+                <field name="commission_value" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- 2. Graph View: Biểu đồ cột theo Nhân viên -->
+    <record id="view_commission_record_graph_bar" model="ir.ui.view">
+        <field name="name">commission.record.graph.bar</field>
+        <field name="model">commission.record</field>
+        <field name="arch" type="xml">
+            <graph string="Hoa hồng theo Nhân viên" type="bar" sample="1">
+                <field name="salesperson_id"/>
+                <field name="commission_value" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- 3. Graph View: Xu hướng hoa hồng theo tháng -->
+    <record id="view_commission_record_graph_trend" model="ir.ui.view">
+        <field name="name">commission.record.graph.trend</field>
+        <field name="model">commission.record</field>
+        <field name="arch" type="xml">
+            <graph string="Xu hướng hoa hồng theo Tháng" type="line" sample="1">
+                <field name="date" interval="month"/>
+                <field name="commission_value" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- 4. Action Báo cáo & Phân tích hoa hồng -->
+    <record id="action_commission_report" model="ir.actions.act_window">
+        <field name="name">Báo cáo &amp; Phân tích Hoa hồng</field>
+        <field name="res_model">commission.record</field>
+        <field name="view_mode">pivot,graph</field>
+        <field name="search_view_id" ref="view_commission_record_search"/>
+        <field name="context">{'search_default_group_salesperson': 1}</field>
+    </record>
+</odoo>
+

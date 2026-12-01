@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- TOP-LEVEL ROOT MENU -->
+    <menuitem id="menu_commission_root"
+              name="Hoa hồng Sales"
+              sequence="28"
+              web_icon="sgt_commission,static/description/icon.png"/>
+
+    <!-- 1. Menu Bản ghi hoa hồng -->
+    <menuitem id="menu_commission_records_category"
+              name="Hoa hồng"
+              parent="menu_commission_root"
+              sequence="10"/>
+
+    <menuitem id="menu_commission_record_my"
+              name="Hoa hồng của tôi"
+              parent="menu_commission_records_category"
+              action="action_commission_record_my"
+              sequence="10"/>
+
+    <menuitem id="menu_commission_record_all"
+              name="Tất cả hoa hồng"
+              parent="menu_commission_records_category"
+              action="action_commission_record_all"
+              groups="sgt_commission.group_commission_manager"
+              sequence="20"/>
+
+    <!-- 2. Menu Đợt chi trả hoa hồng -->
+    <menuitem id="menu_commission_settlement_root"
+              name="Đợt chi trả"
+              parent="menu_commission_root"
+              action="action_commission_settlement"
+              groups="sgt_commission.group_commission_manager"
+              sequence="20"/>
+
+    <!-- 3. Menu Báo cáo & Phân tích -->
+    <menuitem id="menu_commission_reporting_root"
+              name="Báo cáo"
+              parent="menu_commission_root"
+              sequence="30"/>
+
+    <menuitem id="menu_commission_analysis"
+              name="Phân tích hoa hồng"
+              parent="menu_commission_reporting_root"
+              action="action_commission_report"
+              groups="sgt_commission.group_commission_manager"
+              sequence="10"/>
+
+    <!-- 4. Menu Cấu hình -->
+    <menuitem id="menu_commission_configuration_root"
+              name="Cấu hình"
+              parent="menu_commission_root"
+              groups="sgt_commission.group_commission_admin"
+              sequence="40"/>
+
+    <menuitem id="menu_commission_plan_act"
+              name="Chính sách hoa hồng"
+              parent="menu_commission_configuration_root"
+              action="action_commission_plan"
+              sequence="10"/>
+
+    <!-- TÍCH HỢP VÀO ỨNG DỤNG CRM -->
+    <menuitem id="menu_crm_commission_root"
+              name="Hoa hồng Sales"
+              parent="crm.crm_menu_root"
+              sequence="16"/>
+
+    <menuitem id="menu_crm_commission_my"
+              name="Hoa hồng của tôi"
+              parent="menu_crm_commission_root"
+              action="action_commission_record_my"
+              sequence="10"/>
+
+    <menuitem id="menu_crm_commission_all"
+              name="Quản lý hoa hồng CRM"
+              parent="menu_crm_commission_root"
+              action="action_commission_record_all"
+              groups="sgt_commission.group_commission_manager"
+              sequence="20"/>
+
+    <!-- TÍCH HỢP VÀO ỨNG DỤNG SALE -->
+    <menuitem id="menu_sale_commission_root"
+              name="Hoa hồng"
+              parent="sale.sale_menu_root"
+              sequence="16"/>
+
+    <menuitem id="menu_sale_commission_my"
+              name="Hoa hồng của tôi"
+              parent="menu_sale_commission_root"
+              action="action_commission_record_my"
+              sequence="10"/>
+
+    <menuitem id="menu_sale_commission_all"
+              name="Quản lý hoa hồng Đơn hàng"
+              parent="menu_sale_commission_root"
+              action="action_commission_record_all"
+              groups="sgt_commission.group_commission_manager"
+              sequence="20"/>
+</odoo>
+

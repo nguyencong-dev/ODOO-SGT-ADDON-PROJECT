@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="sgt_crm_lost_analysis.LostAnalysisDashboard">
+        <div class="sgt-lost-dashboard">
+            <!-- Header -->
+            <div class="sgt-lost-header d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h2 class="fw-bold mb-0">
+                        <i class="fa fa-line-chart text-danger me-2"/>
+                        Dashboard Lost Reasons
+                    </h2>
+                </div>
+                <div class="d-flex gap-2 flex-wrap">
+                    <button class="btn btn-outline-primary" t-on-click="openPivotView">
+                        <i class="fa fa-table me-1"/> Xem Pivot
+                    </button>
+                    <button class="btn btn-outline-info" t-on-click="openGraphView">
+                        <i class="fa fa-bar-chart me-1"/> Xem Biểu đồ
+                    </button>
+                    <button class="btn btn-outline-secondary" t-on-click="openListView">
+                        <i class="fa fa-list me-1"/> Danh sách
+                    </button>
+                    <button class="btn btn-outline-success" t-att-disabled="state.loading || !state.data" t-on-click="exportCsv">
+                        <i class="fa fa-file-excel-o me-1"/> Xuất CSV
+                    </button>
+                    <button class="btn btn-primary" t-att-disabled="state.loading" t-on-click="applyFilters">
+                        <i class="fa fa-refresh me-1" t-att-class="{'fa-spin': state.loading}"/> Làm mới
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filters Bar -->
+            <div class="card shadow-sm mb-4 border-0">
+                <div class="card-body bg-light rounded">
+                    <div class="row g-2 align-items-end">
+                        <div class="col-md-2 col-sm-6">
+                            <label class="form-label small fw-bold">Từ ngày</label>
+                            <input type="date" class="form-control form-control-sm" name="date_from"
+                                   t-att-value="state.filters.date_from" t-on-change="onFilterChange"/>
+                        </div>
+                        <div class="col-md-2 col-sm-6">
+                            <label class="form-label small fw-bold">Đến ngày</label>
+                            <input type="date" class="form-control form-control-sm" name="date_to"
+                                   t-att-value="state.filters.date_to" t-on-change="onFilterChange"/>
+                        </div>
+                        <div class="col-md-2 col-sm-6">
+                            <label class="form-label small fw-bold">Nhân viên Sales</label>
+                            <select class="form-select form-select-sm" name="salesperson_id"
+                                    t-att-value="state.filters.salesperson_id" t-on-change="onFilterChange">
+                                <option value="">Tất cả Sales</option>
+                                <t t-foreach="state.options.salespeople" t-as="u" t-key="u.id">
+                                    <option t-att-value="u.id" t-esc="u.name"/>
+                                </t>
+                            </select>
+                        </div>
+                        <div class="col-md-2 col-sm-6">
+                            <label class="form-label small fw-bold">Lý do Lost</label>
+                            <select class="form-select form-select-sm" name="lost_reason_id"
+                                    t-att-value="state.filters.lost_reason_id" t-on-change="onFilterChange">
+                                <option value="">Tất cả Lý do</option>
+                                <t t-foreach="state.options.reasons" t-as="r" t-key="r.id">
+                                    <option t-att-value="r.id" t-esc="r.name"/>
+                                </t>
+                            </select>
+                        </div>
+                        <div class="col-md-2 col-sm-6">
+                            <label class="form-label small fw-bold">Đối thủ cạnh tranh</label>
+                            <select class="form-select form-select-sm" name="competitor_id"
+                                    t-att-value="state.filters.competitor_id" t-on-change="onFilterChange">
+                                <option value="">Tất cả Đối thủ</option>
+                                <t t-foreach="state.options.competitors" t-as="c" t-key="c.id">
+                                    <option t-att-value="c.id" t-esc="c.name"/>
+                                </t>
+                            </select>
+                        </div>
+                        <div class="col-md-2 col-sm-6 d-flex gap-2">
+                            <button class="btn btn-sm btn-primary w-50" t-on-click="applyFilters">
+                                <i class="fa fa-filter me-1"/> Lọc
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary w-50" t-on-click="resetFilters">
+                                Đặt lại
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div t-if="state.loading" class="text-center py-5">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Đang tải...</span>
+                </div>
+                <div class="text-muted mt-2">Đang tải dữ liệu...</div>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div t-else="">
+                <!-- KPI Cards -->
+                <div class="row g-3 mb-4">
+                    <t t-foreach="kpiCards" t-as="kpi" t-key="kpi.label">
+                        <div class="col-md">
+                            <div class="card h-100 shadow-sm border-0 sgt-kpi-card">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="text-muted small fw-bold" t-esc="kpi.label"/>
+                                        <i class="fa" t-att-class="kpi.icon + ' ' + kpi.color"/>
+                                    </div>
+                                    <h4 class="fw-bold mb-1" t-att-class="kpi.color" t-esc="kpi.value"/>
+                                    <div t-if="kpi.desc" class="text-muted small" t-esc="kpi.desc"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+
+                <!-- Charts & Breakdown Section -->
+                <div class="row g-4 mb-4">
+                    <!-- Breakdown By Reason -->
+                    <div class="col-lg-6">
+                        <div class="card shadow-sm border-0 h-100">
+                            <div class="card-header bg-white fw-bold py-3 border-bottom d-flex justify-content-between align-items-center">
+                                <span><i class="fa fa-list-ol text-danger me-2"/>Theo Lý Do Thất Bại</span>
+                            </div>
+                            <div class="card-body">
+                                <div t-if="!state.data.charts.by_reason.length" class="text-muted text-center py-4">
+                                    Không có dữ liệu.
+                                </div>
+                                <div t-else="" class="sgt-progress-list">
+                                    <t t-foreach="state.data.charts.by_reason" t-as="item" t-key="item.id">
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between small mb-1">
+                                                <span class="fw-semibold" t-esc="item.label"/>
+                                                <span>
+                                                    <b t-esc="item.count"/> deals (<span t-esc="item.percent"/>%) | 
+                                                    <span class="text-danger fw-bold" t-esc="formatCurrency(item.revenue)"/>
+                                                </span>
+                                            </div>
+                                            <div class="progress" style="height: 8px;">
+                                                <div class="progress-bar bg-danger" role="progressbar"
+                                                     t-att-style="'width: ' + item.percent + '%'"/>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Breakdown By Category (AI / Keyword) -->
+                    <div class="col-lg-6">
+                        <div class="card shadow-sm border-0 h-100">
+                            <div class="card-header bg-white fw-bold py-3 border-bottom d-flex justify-content-between align-items-center">
+                                <span><i class="fa fa-tags text-primary me-2"/>Theo Nhóm Nguyên Nhân</span>
+                            </div>
+                            <div class="card-body">
+                                <div t-if="!state.data.charts.by_category.length" class="text-muted text-center py-4">
+                                    Không có dữ liệu.
+                                </div>
+                                <div t-else="" class="sgt-progress-list">
+                                    <t t-foreach="state.data.charts.by_category" t-as="item" t-key="item.id">
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between small mb-1">
+                                                <span class="fw-semibold" t-esc="item.label"/>
+                                                <span>
+                                                    <b t-esc="item.count"/> deals (<span t-esc="item.percent"/>%) | 
+                                                    <span class="text-primary fw-bold" t-esc="formatCurrency(item.revenue)"/>
+                                                </span>
+                                            </div>
+                                            <div class="progress" style="height: 8px;">
+                                                <div class="progress-bar bg-primary" role="progressbar"
+                                                     t-att-style="'width: ' + item.percent + '%'"/>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Breakdown By Competitor -->
+                    <div class="col-lg-4">
+                        <div class="card shadow-sm border-0 h-100">
+                            <div class="card-header bg-white fw-bold py-3 border-bottom">
+                                <i class="fa fa-shield text-info me-2"/>Thua Đối Thủ Cạnh Tranh
+                            </div>
+                            <div class="card-body">
+                                <div t-if="!state.data.charts.by_competitor.length" class="text-muted text-center py-4">
+                                    Không có dữ liệu.
+                                </div>
+                                <div t-else="" class="sgt-progress-list">
+                                    <t t-foreach="state.data.charts.by_competitor" t-as="item" t-key="item.id">
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between small mb-1">
+                                                <span class="fw-semibold" t-esc="item.label"/>
+                                                <span><b t-esc="item.count"/> deals (<span t-esc="item.percent"/>%)</span>
+                                            </div>
+                                            <div class="progress" style="height: 6px;">
+                                                <div class="progress-bar bg-info" role="progressbar"
+                                                     t-att-style="'width: ' + item.percent + '%'"/>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Breakdown By Salesperson -->
+                    <div class="col-lg-4">
+                        <div class="card shadow-sm border-0 h-100">
+                            <div class="card-header bg-white fw-bold py-3 border-bottom">
+                                <i class="fa fa-user text-warning me-2"/>Theo Nhân Viên Sales
+                            </div>
+                            <div class="card-body">
+                                <div t-if="!state.data.charts.by_salesperson.length" class="text-muted text-center py-4">
+                                    Không có dữ liệu.
+                                </div>
+                                <div t-else="" class="sgt-progress-list">
+                                    <t t-foreach="state.data.charts.by_salesperson" t-as="item" t-key="item.id">
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between small mb-1">
+                                                <span class="fw-semibold" t-esc="item.label"/>
+                                                <span><b t-esc="item.count"/> deals | <span class="text-warning fw-bold" t-esc="formatCurrency(item.revenue)"/></span>
+                                            </div>
+                                            <div class="progress" style="height: 6px;">
+                                                <div class="progress-bar bg-warning" role="progressbar"
+                                                     t-att-style="'width: ' + item.percent + '%'"/>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Breakdown By Source -->
+                    <div class="col-lg-4">
+                        <div class="card shadow-sm border-0 h-100">
+                            <div class="card-header bg-white fw-bold py-3 border-bottom">
+                                <i class="fa fa-bullhorn text-success me-2"/>Theo Nguồn Lead
+                            </div>
+                            <div class="card-body">
+                                <div t-if="!state.data.charts.by_source.length" class="text-muted text-center py-4">
+                                    Không có dữ liệu.
+                                </div>
+                                <div t-else="" class="sgt-progress-list">
+                                    <t t-foreach="state.data.charts.by_source" t-as="item" t-key="item.id">
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between small mb-1">
+                                                <span class="fw-semibold" t-esc="item.label"/>
+                                                <span><b t-esc="item.count"/> deals (<span t-esc="item.percent"/>%)</span>
+                                            </div>
+                                            <div class="progress" style="height: 6px;">
+                                                <div class="progress-bar bg-success" role="progressbar"
+                                                     t-att-style="'width: ' + item.percent + '%'"/>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Monthly Trend Table -->
+                    <div class="col-12">
+                        <div class="card shadow-sm border-0">
+                            <div class="card-header bg-white fw-bold py-3 border-bottom">
+                                <i class="fa fa-calendar text-secondary me-2"/>Xu Hướng Lost Theo Tháng
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Tháng</th>
+                                            <th class="text-center">Số Deal Thất Bại</th>
+                                            <th class="text-end">Doanh Thu Mất (VND)</th>
+                                            <th style="width: 40%;">Tỷ trọng</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-if="!state.data.charts.by_month.length">
+                                            <td colspan="4" class="text-center text-muted py-3">Không có dữ liệu.</td>
+                                        </tr>
+                                        <t t-foreach="state.data.charts.by_month" t-as="m" t-key="m.month_key">
+                                            <tr>
+                                                <td class="fw-bold" t-esc="m.label"/>
+                                                <td class="text-center"><span class="badge bg-danger text-white" t-esc="m.count"/></td>
+                                                <td class="text-end fw-bold text-danger" t-esc="formatCurrency(m.revenue)"/>
+                                                <td>
+                                                    <div class="progress" style="height: 10px;">
+                                                        <div class="progress-bar bg-danger" role="progressbar"
+                                                             t-att-style="'width: ' + (m.count / (state.data.kpis.total_lost_deals || 1) * 100) + '%'"/>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

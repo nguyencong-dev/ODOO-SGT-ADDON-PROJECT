@@ -1,0 +1,220 @@
+.sgt-crm-dashboard {
+    padding: 24px;
+    background: #f5f7fb;
+    min-height: 100%;
+    overflow: auto;
+
+    .sgt-crm-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+
+        h1 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        p {
+            color: #64748b;
+            margin: 0;
+        }
+    }
+
+    .sgt-crm-filters {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        padding: 20px;
+        background: white;
+        border-radius: 12px;
+        margin-bottom: 24px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .sgt-filter {
+        min-width: 0;
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 7px;
+            color: #475569;
+        }
+    }
+
+    .sgt-filter-actions {
+        display: flex;
+        align-items: end;
+        gap: 10px;
+    }
+
+    .sgt-kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .sgt-kpi-card {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        border: 1px solid #edf0f5;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+        min-width: 0;
+    }
+
+    .sgt-kpi-label {
+        font-size: 13px;
+        color: #64748b;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    .sgt-kpi-value {
+        font-size: 28px;
+        font-weight: 700;
+        color: #0f172a;
+        overflow-wrap: anywhere;
+    }
+
+    .sgt-chart-legend {
+        display: flex;
+        justify-content: flex-end;
+        gap: 18px;
+        margin-bottom: 12px;
+        font-size: 13px;
+        color: #475569;
+
+        span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        i {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+        }
+    }
+
+    .sgt-legend-leads,
+    .sgt-bar-leads {
+        background: #60a5fa;
+    }
+
+    .sgt-legend-deals,
+    .sgt-bar-deals {
+        background: #6366f1;
+    }
+
+    .sgt-chart-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .sgt-chart-card {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        min-width: 0;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+
+        h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 20px;
+        }
+    }
+
+    .sgt-chart-body {
+        max-height: 400px;
+        overflow-y: auto;
+    }
+
+    .sgt-chart-row {
+        display: grid;
+        grid-template-columns: minmax(100px, 34%) minmax(0, 1fr) 35px;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 14px;
+    }
+
+    .sgt-chart-label {
+        font-size: 12px;
+        color: #475569;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .sgt-chart-track {
+        height: 16px;
+        background: #eef2f7;
+        border-radius: 4px;
+        overflow: hidden;
+    }
+
+    .sgt-chart-bar {
+        display: flex;
+        height: 100%;
+        border-radius: 4px;
+        overflow: hidden;
+    }
+
+    .sgt-chart-count {
+        font-size: 12px;
+        font-weight: 700;
+        text-align: right;
+        color: #334155;
+    }
+
+    .sgt-empty-chart {
+        color: #94a3b8;
+        text-align: center;
+        padding: 35px;
+    }
+
+    .sgt-dashboard-footer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-top: 20px;
+        font-size: 12px;
+        color: #64748b;
+    }
+
+    @media (max-width: 1200px) {
+        .sgt-kpi-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 850px) {
+        .sgt-crm-filters,
+        .sgt-chart-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .sgt-kpi-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 480px) {
+        padding: 12px;
+
+        .sgt-kpi-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+}

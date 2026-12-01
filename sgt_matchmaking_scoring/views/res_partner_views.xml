@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_scoring" model="ir.ui.view">
+        <field name="name">res.partner.form.scoring</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    name="action_find_matching_companies"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-search"
+                    help="Find top 10 matching Contacts"
+                >
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Find Matching</span>
+                        <span class="o_stat_text">Companies</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <group
+                    name="mm_scoring_information"
+                    string="Matchmaking Information"
+                >
+                    <group>
+                        <field name="mm_product_category"/>
+                        <field name="mm_product_details"/>
+                        <field name="industry_id"/>
+                    </group>
+                    <group>
+                        <field name="mm_event"/>
+                        <field name="mm_type_contact"/>
+                        <field name="country_id"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

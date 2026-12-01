@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Action Báo cáo Đa chiều Nguồn Khách hàng: Mặc định mở Biểu đồ Trực quan Graph View -->
+    <record id="action_crm_lead_source_report" model="ir.actions.act_window">
+        <field name="name">Phân tích Nguồn Khách hàng (Lead Source Analysis)</field>
+        <field name="res_model">crm.lead.source.report</field>
+        <field name="view_mode">graph,pivot,kanban,list</field>
+        <field name="view_id" ref="view_crm_lead_source_report_graph_bar"/>
+        <field name="search_view_id" ref="view_crm_lead_source_report_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Chưa có dữ liệu nguồn khách hàng để phân tích!
+            </p>
+            <p>
+                Báo cáo này giúp bạn phân tích đa chiều số lượng Lead, Won deals, Doanh thu theo từng Nguồn tiếp thị (Facebook, TikTok, Website, Event, HubSpot, Referral).
+            </p>
+        </field>
+    </record>
+
+    <!-- Action Quản lý Chiến dịch & CAC / ROI: Mặc định mở dạng Kanban Dashboard Cards -->
+    <record id="action_utm_campaign_source_tracking" model="ir.actions.act_window">
+        <field name="name">Hiệu quả Chiến dịch và CAC / ROI</field>
+        <field name="res_model">utm.campaign</field>
+        <field name="view_mode">kanban,list,graph,pivot,form</field>
+        <field name="view_id" ref="view_utm_campaign_kanban_source_tracking"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo chiến dịch tiếp thị đầu tiên và nhập chi phí!
+            </p>
+            <p>
+                Nhập chi phí (Cost) của chiến dịch để hệ thống tự động đo lường CAC (Chi phí / Khách hàng) và ROI (%) dựa trên các cơ hội bán hàng đã chốt (Won).
+            </p>
+        </field>
+    </record>
+
+    <!-- Gắn vào Menu Báo cáo CRM -->
+    <menuitem
+        id="menu_crm_lead_source_report"
+        name="Phân tích Nguồn Lead (Source Tracking)"
+        parent="crm.crm_menu_report"
+        action="action_crm_lead_source_report"
+        groups="sales_team.group_sale_salesman"
+        sequence="21"
+    />
+
+    <menuitem
+        id="menu_utm_campaign_source_tracking"
+        name="Hiệu quả Chiến dịch và CAC/ROI"
+        parent="crm.crm_menu_report"
+        action="action_utm_campaign_source_tracking"
+        groups="sales_team.group_sale_manager"
+        sequence="22"
+    />
+</odoo>

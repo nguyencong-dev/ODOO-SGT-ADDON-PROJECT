@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_crm_dashboard_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="o" t-value="doc"/>
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <t t-set="payload" t-value="doc.get_report_payload()"/>
+                        <t t-set="kpis" t-value="payload['kpis']"/>
+                        <h2>CRM Sales Dashboard</h2>
+                        <p>CRM Analytics Report</p>
+
+                        <h4>Applied Filters</h4>
+                        <t t-if="doc.get_filter_summary()">
+                            <table class="table table-sm table-bordered">
+                                <tbody>
+                                    <tr
+                                        t-foreach="doc.get_filter_summary()"
+                                        t-as="item"
+                                    >
+                                        <td>
+                                            <strong t-esc="item['label']"/>
+                                        </td>
+                                        <td t-esc="item['value']"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                        <t t-else="">
+                            <p>All CRM records</p>
+                        </t>
+
+                        <h4>Key Performance Indicators</h4>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>KPI</th>
+                                    <th class="text-end">Value</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Total Leads</td>
+                                    <td class="text-end" t-esc="kpis['total_leads']"/>
+                                </tr>
+                                <tr>
+                                    <td>Total Deals</td>
+                                    <td class="text-end" t-esc="kpis['total_deals']"/>
+                                </tr>
+                                <tr>
+                                    <td>Won</td>
+                                    <td class="text-end" t-esc="kpis['won']"/>
+                                </tr>
+                                <tr>
+                                    <td>Lost</td>
+                                    <td class="text-end" t-esc="kpis['lost']"/>
+                                </tr>
+                                <tr>
+                                    <td>Conversion Rate</td>
+                                    <td class="text-end">
+                                        <span t-esc="kpis['conversion_rate']"/>%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Revenue</td>
+                                    <td class="text-end" t-esc="kpis['revenue']"/>
+                                </tr>
+                                <tr>
+                                    <td>Avg Deal Value</td>
+                                    <td class="text-end" t-esc="kpis['avg_deal_value']"/>
+                                </tr>
+                                <tr>
+                                    <td>Facebook Leads</td>
+                                    <td class="text-end" t-esc="kpis['facebook_leads']"/>
+                                </tr>
+                                <tr>
+                                    <td>HubSpot Leads</td>
+                                    <td class="text-end" t-esc="kpis['hubspot_leads']"/>
+                                </tr>
+                                <tr>
+                                    <td>Website Leads</td>
+                                    <td class="text-end" t-esc="kpis['website_leads']"/>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <t
+                            t-foreach="[
+                                ('by_day', 'Leads and Deals by Day'),
+                                ('by_stage', 'Deals by Stage'),
+                                ('by_salesperson', 'By Salesperson'),
+                                ('by_event', 'By Event'),
+                                ('by_source', 'By Source')
+                            ]"
+                            t-as="section"
+                        >
+                            <h4 class="mt-4" t-esc="section[1]"/>
+                            <table class="table table-sm table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Label</th>
+                                        <th class="text-end">Leads</th>
+                                        <th class="text-end">Deals</th>
+                                        <th class="text-end">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr
+                                        t-foreach="payload['charts'][section[0]]"
+                                        t-as="row"
+                                    >
+                                        <td t-esc="row['label']"/>
+                                        <td
+                                            class="text-end"
+                                            t-esc="row.get('leads', '-')"
+                                        />
+                                        <td
+                                            class="text-end"
+                                            t-esc="row.get('deals', '-')"
+                                        />
+                                        <td
+                                            class="text-end"
+                                            t-esc="row.get('total', row.get('count', 0))"
+                                        />
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+
+                        <p class="mt-4" style="font-size: 11px;">
+                            Revenue represents expected revenue of Won opportunities.
+                            Conversion Rate = Won / Total Deals.
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_crm_dashboard" model="ir.actions.report">
+        <field name="name">CRM Sales Analytics Report</field>
+        <field name="model">sgt.crm.analytics.export</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sgt_crm_analytics.report_crm_dashboard_document</field>
+        <field name="report_file">sgt_crm_analytics.report_crm_dashboard_document</field>
+    </record>
+</odoo>

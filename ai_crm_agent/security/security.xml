@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="res.groups.privilege" id="res_groups_privilege_ai_crm">
+        <field name="name">AI CRM Agent</field>
+        <field name="sequence">25</field>
+        <field name="category_id" ref="base.module_category_sales"/>
+    </record>
+
+    <!-- AI CRM User: submit URLs, track jobs, review results, create Leads (if user has CRM rights) -->
+    <record id="group_ai_crm_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_ai_crm"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Can submit websites for AI extraction, track own jobs, and review extracted results.</field>
+    </record>
+
+    <!-- AI CRM Manager: manage extraction templates, fields, CRM mappings, and company jobs -->
+    <record id="group_ai_crm_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="res_groups_privilege_ai_crm"/>
+        <field name="implied_ids" eval="[(4, ref('group_ai_crm_user'))]"/>
+        <field name="comment">Can manage Extraction Templates, Extraction Fields, CRM Mappings, and company jobs.</field>
+    </record>
+
+    <!-- AI CRM Administrator: configure AI providers, keys, crawler, agent & resource limits -->
+    <record id="group_ai_crm_admin" model="res.groups">
+        <field name="name">Administrator</field>
+        <field name="sequence">30</field>
+        <field name="privilege_id" ref="res_groups_privilege_ai_crm"/>
+        <field name="implied_ids" eval="[(4, ref('group_ai_crm_manager'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        <field name="comment">Can configure LLM providers, secret references, agent settings, and resource limits.</field>
+    </record>
+
+    <!-- Odoo System Administrators automatically receive AI CRM Administrator rights -->
+    <record id="base.group_system" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('ai_crm_agent.group_ai_crm_admin'))]"/>
+    </record>
+</odoo>

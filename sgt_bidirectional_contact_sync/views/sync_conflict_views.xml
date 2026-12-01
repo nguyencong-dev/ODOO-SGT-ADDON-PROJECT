@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_contact_sync_state_list" model="ir.ui.view">
+        <field name="name">sgt.contact.sync.state.list</field>
+        <field name="model">sgt.contact.sync.state</field>
+        <field name="arch" type="xml">
+            <list string="Contact Sync States" create="false" edit="false" delete="false">
+                <field name="partner_id"/>
+                <field name="hubspot_contact_id"/>
+                <field name="odoo_last_modified"/>
+                <field name="hubspot_last_modified"/>
+                <field name="last_sync_at"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_contact_sync_state_form" model="ir.ui.view">
+        <field name="name">sgt.contact.sync.state.form</field>
+        <field name="model">sgt.contact.sync.state</field>
+        <field name="arch" type="xml">
+            <form string="Contact Sync State" create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="hubspot_contact_id"/>
+                            <field name="last_sync_at"/>
+                        </group>
+                        <group>
+                            <field name="odoo_last_modified"/>
+                            <field name="hubspot_last_modified"/>
+                        </group>
+                    </group>
+                    <group string="Last Synced Data">
+                        <field name="base_snapshot"/>
+                        <field name="last_error"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_contact_sync_conflict_list" model="ir.ui.view">
+        <field name="name">sgt.contact.sync.conflict.list</field>
+        <field name="model">sgt.contact.sync.conflict</field>
+        <field name="arch" type="xml">
+            <list string="Contact Sync Conflicts" create="false" edit="false" delete="false">
+                <field name="partner_id"/>
+                <field name="hubspot_contact_id"/>
+                <field name="field_name"/>
+                <field name="odoo_value"/>
+                <field name="hubspot_value"/>
+                <field name="status"/>
+                <field name="resolution"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_contact_sync_conflict_form" model="ir.ui.view">
+        <field name="name">sgt.contact.sync.conflict.form</field>
+        <field name="model">sgt.contact.sync.conflict</field>
+        <field name="arch" type="xml">
+            <form string="Contact Sync Conflict" create="false" edit="false" delete="false">
+                <header>
+                    <button
+                        name="action_choose_odoo"
+                        string="Use Odoo"
+                        type="object"
+                        class="btn-primary"
+                        invisible="status != 'pending'"
+                    />
+                    <button
+                        name="action_choose_hubspot"
+                        string="Use HubSpot"
+                        type="object"
+                        invisible="status != 'pending'"
+                    />
+                    <button
+                        name="action_reopen"
+                        string="Change Decision"
+                        type="object"
+                        invisible="status != 'approved'"
+                    />
+                    <field
+                        name="status"
+                        widget="statusbar"
+                        statusbar_visible="pending,approved,resolved"
+                    />
+                </header>
+                <sheet>
+                    <group string="Contact Information">
+                        <group>
+                            <field name="state_id"/>
+                            <field name="partner_id"/>
+                            <field name="hubspot_contact_id"/>
+                        </group>
+                        <group>
+                            <field name="field_name"/>
+                            <field name="resolution"/>
+                            <field name="resolved_at"/>
+                        </group>
+                    </group>
+                    <group string="Conflict Details">
+                        <field name="base_value"/>
+                        <field name="odoo_value"/>
+                        <field name="hubspot_value"/>
+                    </group>
+                    <group string="Resolution">
+                        <field name="resolution_note"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_contact_sync_states" model="ir.actions.act_window">
+        <field name="name">Contact Sync States</field>
+        <field name="res_model">sgt.contact.sync.state</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_contact_sync_conflicts" model="ir.actions.act_window">
+        <field name="name">Contact Sync Conflicts</field>
+        <field name="res_model">sgt.contact.sync.conflict</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_contact_sync_root"
+        name="SGT Contact Sync"
+        sequence="60"
+        groups="base.group_system"
+    />
+    <menuitem
+        id="menu_contact_sync_states"
+        name="Sync States"
+        parent="menu_contact_sync_root"
+        action="action_contact_sync_states"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_contact_sync_conflicts"
+        name="Conflicts"
+        parent="menu_contact_sync_root"
+        action="action_contact_sync_conflicts"
+        sequence="20"
+    />
+</odoo>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mm_recommendation_wizard_form" model="ir.ui.view">
+        <field name="name">mm.recommendation.wizard.form</field>
+        <field name="model">mm.recommendation.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Top 10 Matching Companies" create="false" edit="false">
+                <sheet>
+                    <group>
+                        <field name="source_partner_id" readonly="1"/>
+                        <field name="result_count" readonly="1"/>
+                    </group>
+                    <separator string="Recommended Contacts"/>
+                    <div
+                        class="alert alert-info"
+                        role="alert"
+                        invisible="result_count != 0"
+                    >
+                        No matching Contacts found with a score of at least 20.
+                    </div>
+                    <field name="line_ids" nolabel="1">
+                        <list create="false" edit="false" delete="false">
+                            <field name="rank"/>
+                            <field name="partner_id"/>
+                            <field
+                                name="score"
+                                string="Score / 100"
+                                decoration-success="score &gt;= 80"
+                                decoration-warning="score &lt; 50"
+                            />
+                            <field name="category_score" optional="hide"/>
+                            <field name="industry_score" optional="hide"/>
+                            <field name="event_score" optional="hide"/>
+                            <field name="type_score" optional="hide"/>
+                            <field name="country_score" optional="hide"/>
+                            <field name="details_score" optional="hide"/>
+                            <field name="reasons" optional="show"/>
+                            <button
+                                name="action_create_matchmaking"
+                                type="object"
+                                string="Create Match Making"
+                                class="btn-primary"
+                            />
+                        </list>
+                    </field>
+                </sheet>
+                <footer>
+                    <button
+                        string="Close"
+                        special="cancel"
+                        class="btn-secondary"
+                    />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

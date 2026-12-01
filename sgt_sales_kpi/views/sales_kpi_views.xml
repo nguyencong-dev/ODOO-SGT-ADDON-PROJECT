@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List / Tree View -->
+    <record id="view_sales_kpi_list" model="ir.ui.view">
+        <field name="name">sales.kpi.list</field>
+        <field name="model">sales.kpi</field>
+        <field name="arch" type="xml">
+            <list string="Danh sách KPI Sales"
+                  decoration-danger="kpi_status == 'danger'"
+                  decoration-warning="kpi_status == 'warning'"
+                  decoration-info="kpi_status == 'on_track'"
+                  decoration-success="kpi_status in ('achieved', 'exceeded')">
+                <field name="rank_team" string="Hạng Phòng ban" widget="badge" decoration-warning="rank_team == 1" decoration-info="rank_team in (2, 3)"/>
+                <field name="rank_tier" string="Hạng Khung KPI" widget="badge" decoration-success="rank_tier == 1" decoration-info="rank_tier in (2, 3)"/>
+                <field name="rank" string="Hạng Cty" widget="badge" decoration-primary="rank == 1" decoration-muted="rank > 3" optional="show"/>
+                <field name="name"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="team_id"/>
+                <field name="revenue_tier" widget="badge" decoration-warning="revenue_tier == 'tier_a'" decoration-primary="revenue_tier == 'tier_b'" decoration-muted="revenue_tier == 'tier_c'"/>
+                <field name="period_month"/>
+                <field name="period_year" optional="show"/>
+                <field name="target_revenue" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                <field name="actual_revenue" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                <field name="revenue_achievement_rate" widget="progressbar" string="% Doanh thu"/>
+                <field name="target_deals" optional="show"/>
+                <field name="won_deals" optional="show"/>
+                <field name="deal_achievement_rate" widget="progressbar" string="% Deal" optional="show"/>
+                <field name="conversion_rate" string="Tỷ lệ chốt (%)" optional="show"/>
+                <field name="forecast_revenue" widget="monetary" options="{'currency_field': 'currency_id'}" optional="show"/>
+                <field name="kpi_status" widget="badge"
+                       decoration-danger="kpi_status == 'danger'"
+                       decoration-warning="kpi_status == 'warning'"
+                       decoration-info="kpi_status == 'on_track'"
+                       decoration-success="kpi_status in ('achieved', 'exceeded')"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-primary="state == 'confirmed'"
+                       decoration-muted="state == 'closed'"/>
+                <field name="currency_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_sales_kpi_form" model="ir.ui.view">
+        <field name="name">sales.kpi.form</field>
+        <field name="model">sales.kpi</field>
+        <field name="arch" type="xml">
+            <form string="Chỉ tiêu KPI Sales">
+                <header>
+                    <button name="action_recompute_kpi" string="Cập nhật số liệu thực tế" type="object"
+                            class="btn-primary" icon="fa-refresh" title="Cập nhật số liệu"/>
+                    <button name="action_confirm" string="Phê duyệt KPI" type="object"
+                            class="btn-success" invisible="state != 'draft'"
+                            groups="sgt_sales_kpi.group_sales_kpi_manager"/>
+                    <button name="action_draft" string="Chuyển về Nháp" type="object"
+                            invisible="state == 'draft'"
+                            groups="sgt_sales_kpi.group_sales_kpi_manager"/>
+                    <button name="action_close" string="Đóng kỳ KPI" type="object"
+                            invisible="state != 'confirmed'"
+                            groups="sgt_sales_kpi.group_sales_kpi_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,closed"/>
+                </header>
+                <sheet>
+                    <!-- Cảnh báo trạng thái nổi bật -->
+                    <div class="alert alert-danger d-flex align-items-center mb-3" role="alert"
+                         invisible="kpi_status != 'danger' or state != 'confirmed'">
+                        <i class="fa fa-exclamation-triangle fa-2x me-3" title="Cảnh báo nguy cơ"/>
+                        <div>
+                            <strong>Cảnh báo tiến độ:</strong> Tỷ lệ đạt doanh thu hiện tại dưới 60%. Cần khẩn trương thúc đẩy các cơ hội và chăm sóc khách hàng tiềm năng!
+                        </div>
+                    </div>
+                    <div class="alert alert-warning d-flex align-items-center mb-3" role="alert"
+                         invisible="kpi_status != 'warning' or state != 'confirmed'">
+                        <i class="fa fa-tachometer fa-2x me-3" title="Cần tăng tốc"/>
+                        <div>
+                            <strong>Cần tăng tốc:</strong> Tiến độ đạt từ 60% - 79%. Tiếp tục bám sát để cán đích chỉ tiêu tháng!
+                        </div>
+                    </div>
+                    <div class="alert alert-success d-flex align-items-center mb-3" role="alert"
+                         invisible="kpi_status not in ('achieved', 'exceeded')">
+                        <i class="fa fa-trophy fa-2x me-3" title="Đạt thành tích"/>
+                        <div>
+                            <strong>Tuyệt vời!</strong> Đã hoàn thành vượt mức mục tiêu KPI đề ra cho tháng này!
+                        </div>
+                    </div>
+
+                    <!-- Smart Buttons -->
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_sale_orders" type="object" class="oe_stat_button" icon="fa-shopping-cart">
+                            <field name="sale_order_count" widget="statinfo" string="Đơn bán hàng"/>
+                        </button>
+                        <button name="action_view_crm_leads" type="object" class="oe_stat_button" icon="fa-star">
+                            <field name="crm_lead_count" widget="statinfo" string="Leads / Cơ hội"/>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <label for="name" string="Tên kế hoạch KPI"/>
+                        <h1><field name="name" placeholder="Ví dụ: KPI T10/2026 - Nguyễn Văn A"/></h1>
+                        <div class="d-flex align-items-center mt-2 gap-2 flex-wrap">
+                            <field name="kpi_status" widget="badge"
+                                   decoration-danger="kpi_status == 'danger'"
+                                   decoration-warning="kpi_status == 'warning'"
+                                   decoration-info="kpi_status == 'on_track'"
+                                   decoration-success="kpi_status in ('achieved', 'exceeded')"/>
+                            <field name="revenue_tier" widget="badge"
+                                   decoration-warning="revenue_tier == 'tier_a'"
+                                   decoration-primary="revenue_tier == 'tier_b'"
+                                   decoration-muted="revenue_tier == 'tier_c'"/>
+                            <span class="badge text-bg-warning fs-6 p-2" invisible="not rank_team" title="Xếp hạng thi đua trong nội bộ Phòng ban">
+                                🏆 Hạng #<field name="rank_team" readonly="1"/> Phòng ban
+                            </span>
+                            <span class="badge text-bg-info fs-6 p-2" invisible="not rank_tier" title="Xếp hạng thi đua trong nhóm cùng Khung mức chỉ tiêu">
+                                🎯 Hạng #<field name="rank_tier" readonly="1"/> Khung KPI
+                            </span>
+                            <span class="badge text-bg-secondary fs-6 p-2" invisible="not rank" title="Xếp hạng thi đua toàn công ty">
+                                🌐 Hạng #<field name="rank" readonly="1"/> Toàn Cty
+                            </span>
+                        </div>
+                    </div>
+
+                    <group>
+                        <group string="Thông tin Nhân sự">
+                            <field name="user_id" widget="many2one_avatar_user" readonly="state != 'draft'"/>
+                            <field name="team_id" readonly="state != 'draft'"/>
+                            <field name="revenue_tier" readonly="1"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group string="Chu kỳ áp dụng">
+                            <field name="period_month" readonly="state != 'draft'"/>
+                            <field name="period_year" readonly="state != 'draft'"/>
+                            <label for="date_from" string="Thời gian kỳ"/>
+                            <div class="o_row">
+                                <field name="date_from" widget="daterange" options="{'related_end_date': 'date_to'}"/>
+                                <i class="fa fa-arrow-right mx-2" title="Đến ngày"/>
+                                <field name="date_to" widget="daterange" options="{'related_start_date': 'date_from'}"/>
+                            </div>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="📊 Tiến độ Doanh số &amp; Deals" name="progress_page">
+                            <div class="row">
+                                <!-- Cột Doanh thu -->
+                                <div class="col-md-6 border-end">
+                                    <h4 class="text-primary mb-3"><i class="fa fa-money me-2" title="Doanh thu"/>Chỉ tiêu Doanh thu</h4>
+                                    <group>
+                                        <field name="target_revenue" widget="monetary" readonly="state != 'draft'"/>
+                                        <field name="actual_revenue" widget="monetary"/>
+                                        <field name="revenue_achievement_rate" widget="progressbar"/>
+                                        <field name="forecast_revenue" widget="monetary"/>
+                                    </group>
+                                </div>
+                                <!-- Cột Deals & Tỷ lệ chuyển đổi -->
+                                <div class="col-md-6">
+                                    <h4 class="text-success mb-3"><i class="fa fa-handshake-o me-2" title="Deals"/>Chỉ tiêu Deals &amp; Chuyển đổi</h4>
+                                    <group>
+                                        <field name="target_deals" readonly="state != 'draft'"/>
+                                        <field name="won_deals"/>
+                                        <field name="deal_achievement_rate" widget="progressbar"/>
+                                        <field name="total_deals"/>
+                                        <field name="conversion_rate"/>
+                                    </group>
+                                </div>
+                            </div>
+                        </page>
+
+                        <page string="📝 Nhận xét &amp; Đánh giá" name="notes_page">
+                            <field name="note" placeholder="Quản lý nhập nhận xét, phản hồi, điểm mạnh và các hỗ trợ cần thiết cho nhân viên..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <!-- Chatter -->
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <!-- Kanban View -->
+    <record id="view_sales_kpi_kanban" model="ir.ui.view">
+        <field name="name">sales.kpi.kanban</field>
+        <field name="model">sales.kpi</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_dashboard" sample="1">
+                <field name="id"/>
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="team_id"/>
+                <field name="period_month"/>
+                <field name="period_year"/>
+                <field name="target_revenue"/>
+                <field name="actual_revenue"/>
+                <field name="revenue_achievement_rate"/>
+                <field name="target_deals"/>
+                <field name="won_deals"/>
+                <field name="forecast_revenue"/>
+                <field name="rank"/>
+                <field name="rank_team"/>
+                <field name="rank_tier"/>
+                <field name="revenue_tier"/>
+                <field name="kpi_status"/>
+                <field name="currency_id"/>
+                <field name="color"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click p-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div class="d-flex align-items-center gap-2">
+                                    <field name="user_id" widget="many2one_avatar_user"/>
+                                    <div>
+                                        <strong class="o_kanban_record_title"><field name="user_id"/></strong>
+                                        <div class="text-muted small"><field name="team_id"/></div>
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-column align-items-end gap-1">
+                                    <span t-if="record.rank_team.raw_value"
+                                          t-attf-class="badge #{record.rank_team.raw_value == 1 ? 'text-bg-warning' : 'text-bg-secondary'}"
+                                          title="Xếp hạng thi đua trong nội bộ Phòng ban">
+                                        🏆 Hạng #<t t-esc="record.rank_team.raw_value"/> Phòng ban
+                                    </span>
+                                    <span t-if="record.rank_tier.raw_value"
+                                          t-attf-class="badge #{record.rank_tier.raw_value == 1 ? 'text-bg-info' : 'text-bg-light border text-dark'}"
+                                          title="Xếp hạng thi đua trong nhóm cùng Khung mức chỉ tiêu">
+                                        🎯 Hạng #<t t-esc="record.rank_tier.raw_value"/> Khung KPI
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="mb-2 d-flex align-items-center gap-1 flex-wrap">
+                                <span class="badge text-bg-light border me-1">T<t t-esc="record.period_month.raw_value"/>/<t t-esc="record.period_year.raw_value"/></span>
+                                <field name="revenue_tier" widget="badge"
+                                       decoration-warning="revenue_tier == 'tier_a'"
+                                       decoration-primary="revenue_tier == 'tier_b'"
+                                       decoration-muted="revenue_tier == 'tier_c'"/>
+                                <field name="kpi_status" widget="badge"
+                                       decoration-danger="kpi_status == 'danger'"
+                                       decoration-warning="kpi_status == 'warning'"
+                                       decoration-info="kpi_status == 'on_track'"
+                                       decoration-success="kpi_status in ('achieved', 'exceeded')"/>
+                            </div>
+
+                            <div class="mb-2">
+                                <div class="d-flex justify-content-between small text-muted">
+                                    <span>Doanh thu:</span>
+                                    <span>
+                                        <strong><field name="actual_revenue" widget="monetary"/></strong> / <field name="target_revenue" widget="monetary"/>
+                                    </span>
+                                </div>
+                                <field name="revenue_achievement_rate" widget="progressbar"/>
+                            </div>
+
+                            <div class="d-flex justify-content-between pt-2 border-top small text-muted">
+                                <span>Deals: <strong><field name="won_deals"/></strong>/<field name="target_deals"/></span>
+                                <span>Dự báo: <strong><field name="forecast_revenue" widget="monetary"/></strong></span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_sales_kpi_search" model="ir.ui.view">
+        <field name="name">sales.kpi.search</field>
+        <field name="model">sales.kpi</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm KPI Sales">
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="team_id"/>
+                <field name="revenue_tier"/>
+                <field name="period_month"/>
+                <field name="period_year"/>
+                <field name="period_id"/>
+
+                <filter string="KPI của tôi" name="my_kpis" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter string="Thời gian kỳ" name="filter_period_date" date="date_from"/>
+                <separator/>
+                <filter string="Đã phê duyệt" name="filter_confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter string="Bản nháp" name="filter_draft" domain="[('state', '=', 'draft')]"/>
+
+                <group>
+                    <filter string="Nhân viên" name="group_user" domain="[]" context="{'group_by': 'user_id'}" invisible="1"/>
+                    <filter string="Phòng / Đội ngũ" name="group_team" domain="[]" context="{'group_by': 'team_id'}" invisible="1"/>
+                    <filter string="Khung mức độ (Tier)" name="group_tier" domain="[]" context="{'group_by': 'revenue_tier'}" invisible="1"/>
+                    <filter string="Chu kỳ KPI" name="group_period" domain="[]" context="{'group_by': 'period_id'}" invisible="1"/>
+                    <filter string="Tháng" name="group_month" domain="[]" context="{'group_by': 'period_month'}" invisible="1"/>
+                    <filter string="Năm" name="group_year" domain="[]" context="{'group_by': 'period_year'}" invisible="1"/>
+                    <filter string="Đánh giá KPI" name="group_status" domain="[]" context="{'group_by': 'kpi_status'}" invisible="1"/>
+                    <filter string="Trạng thái" name="group_state" domain="[]" context="{'group_by': 'state'}" invisible="1"/>
+                </group>
+
+                <!-- Thanh lọc riêng biệt bên trái (Search Panel) -->
+                <searchpanel>
+                    <field name="team_id" string="Phòng ban / Đội ngũ" icon="fa-users" enable_counters="1"/>
+                    <field name="period_id" string="Chu kỳ KPI" icon="fa-calendar" enable_counters="1" hierarchize="1"/>
+                    <field name="revenue_tier" string="Khung mức độ (Tier)" icon="fa-trophy" enable_counters="1" select="multi"/>
+                    <field name="kpi_status" string="Đánh giá tiến độ KPI" icon="fa-tachometer" enable_counters="1" select="multi"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+</odoo>

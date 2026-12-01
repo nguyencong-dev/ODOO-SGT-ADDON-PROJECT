@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="ai_crm_agent.ExtractionResult">
+        <div class="ai-crm-result">
+            <div class="card shadow-sm mb-3">
+                <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <div>
+                        <h4 class="mb-1">
+                            <t t-esc="props.result.name"/>
+                            <span t-attf-class="badge ms-2 {{ props.result.state === 'completed' ? 'text-bg-success' : (props.result.state === 'cancelled' ? 'text-bg-secondary' : 'text-bg-primary') }}">
+                                <t t-esc="props.result.state === 'reviewing' ? 'Ready for Human Review' : props.result.state"/>
+                            </span>
+                        </h4>
+                        <div class="small text-muted">
+                            Website:
+                            <a t-if="safeWebsiteUrl" t-att-href="safeWebsiteUrl" target="_blank" rel="noopener noreferrer">
+                                <t t-esc="safeWebsiteUrl"/>
+                            </a>
+                            <span class="ms-3">Pages: <strong><t t-esc="(props.result.usage and props.result.usage.crawl_page_count) || 0"/></strong></span>
+                            <span class="ms-2">Tools: <strong><t t-esc="(props.result.usage and props.result.usage.tool_call_count) || 0"/></strong></span>
+                            <span class="ms-2">Tokens: <strong><t t-esc="((props.result.usage and props.result.usage.input_tokens) || 0) + ((props.result.usage and props.result.usage.output_tokens) || 0)"/></strong></span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2">
+                        <a t-if="safeWebsiteUrl" t-att-href="safeWebsiteUrl" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary btn-sm">
+                            <i class="fa fa-external-link me-1"/> Open Website
+                        </a>
+                        <button type="button" class="btn btn-outline-secondary btn-sm" t-on-click="props.onAnalyzeAgain">
+                            <i class="fa fa-refresh me-1"/> Analyze Again
+                        </button>
+                        <button
+                            t-if="!isReadOnly"
+                            type="button"
+                            class="btn btn-outline-primary btn-sm"
+                            t-att-disabled="props.busy"
+                            t-on-click="handleSaveReview"
+                        >
+                            <i class="fa fa-save me-1"/> Save Review
+                        </button>
+                        <button
+                            t-if="!isReadOnly"
+                            type="button"
+                            class="btn btn-success btn-sm"
+                            t-att-disabled="props.busy"
+                            t-on-click="() => this.handleCreateLead(false)"
+                        >
+                            <i class="fa fa-plus-circle me-1"/> Create CRM Lead
+                        </button>
+                        <button
+                            t-if="props.result.lead_id"
+                            type="button"
+                            class="btn btn-primary btn-sm"
+                            t-on-click="() => this.props.onOpenLead(props.result.lead_id)"
+                        >
+                            <i class="fa fa-user-plus me-1"/> Open Lead: <t t-esc="props.result.lead_name || props.result.lead_id"/>
+                        </button>
+                        <button
+                            t-if="!isReadOnly"
+                            type="button"
+                            class="btn btn-outline-danger btn-sm"
+                            t-att-disabled="props.busy"
+                            t-on-click="props.onCancel"
+                        >
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div t-if="duplicateMatches.length and !props.result.lead_id" class="alert alert-warning shadow-sm mb-3">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                    <div>
+                        <h6 class="alert-heading mb-1">
+                            <i class="fa fa-exclamation-triangle me-2"/>
+                            Potential Duplicate CRM Lead(s) Detected
+                        </h6>
+                        <ul class="mb-2 ps-3 small">
+                            <t t-foreach="duplicateMatches" t-as="dup" t-key="dup.lead_id">
+                                <li class="mb-1">
+                                    <strong><t t-esc="dup.lead_name"/></strong>
+                                    (<t t-esc="dup.partner_name || 'N/A'"/>) —
+                                    <span class="badge text-bg-warning"><t t-esc="dup.confidence"/></span>
+                                    <span class="ms-1 text-muted"><t t-esc="(dup.reasons || []).join('; ')"/></span>
+                                    <button
+                                        type="button"
+                                        class="btn btn-link btn-sm py-0"
+                                        t-on-click="() => this.props.onOpenLead(dup.lead_id)"
+                                    >
+                                        Open Lead
+                                    </button>
+                                </li>
+                            </t>
+                        </ul>
+                    </div>
+                    <button
+                        t-if="!isReadOnly"
+                        type="button"
+                        class="btn btn-warning btn-sm"
+                        t-att-disabled="props.busy"
+                        t-on-click="() => this.handleCreateLead(true)"
+                    >
+                        Create Lead Anyway
+                    </button>
+                </div>
+            </div>
+
+            <ul class="nav nav-tabs mb-3">
+                <li class="nav-item">
+                    <button
+                        type="button"
+                        t-attf-class="nav-link {{ state.showDetailsTab === 'fields' ? 'active' : '' }}"
+                        t-on-click="() => this.switchTab('fields')"
+                    >
+                        Extracted Fields (<t t-esc="fieldsSpec.length"/>)
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button
+                        type="button"
+                        t-attf-class="nav-link {{ state.showDetailsTab === 'pages' ? 'active' : '' }}"
+                        t-on-click="() => this.switchTab('pages')"
+                    >
+                        Crawled Pages (<t t-esc="(props.result.pages || []).length"/>)
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button
+                        type="button"
+                        t-attf-class="nav-link {{ state.showDetailsTab === 'tools' ? 'active' : '' }}"
+                        t-on-click="() => this.switchTab('tools')"
+                    >
+                        Research Actions (<t t-esc="(props.result.tool_calls || []).length"/>)
+                    </button>
+                </li>
+            </ul>
+
+            <t t-if="state.showDetailsTab === 'fields'">
+                <div class="row">
+                    <t t-foreach="fieldsSpec" t-as="field" t-key="field.key">
+                        <div class="col-lg-6">
+                            <DynamicField
+                                field="field"
+                                value="state.formData[field.key]"
+                                validationInfo="validationForField(field.key)"
+                                sources="sourcesForField(field.key)"
+                                disabled="isReadOnly or props.busy"
+                                onChange="onFieldChange"
+                            />
+                        </div>
+                    </t>
+                </div>
+            </t>
+
+            <t t-elif="state.showDetailsTab === 'pages'">
+                <div class="card">
+                    <div class="table-responsive">
+                        <table class="table table-sm table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Title</th>
+                                    <th>URL</th>
+                                    <th>Type</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="props.result.pages || []" t-as="pg" t-key="pg.id">
+                                    <tr>
+                                        <td><t t-esc="pg.page_id"/></td>
+                                        <td><t t-esc="pg.page_title"/></td>
+                                        <td class="small"><t t-esc="pg.normalized_url"/></td>
+                                        <td><span class="badge text-bg-light border"><t t-esc="pg.page_type"/></span></td>
+                                        <td><t t-esc="pg.crawl_status"/> (<t t-esc="pg.http_status"/>)</td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </t>
+
+            <t t-elif="state.showDetailsTab === 'tools'">
+                <div class="card">
+                    <div class="table-responsive">
+                        <table class="table table-sm table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Iter</th>
+                                    <th>Tool</th>
+                                    <th>Status</th>
+                                    <th>Summary</th>
+                                    <th>Duration (s)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="props.result.tool_calls || []" t-as="tc" t-key="tc.id">
+                                    <tr>
+                                        <td><t t-esc="tc.iteration"/></td>
+                                        <td><code><t t-esc="tc.tool_name"/></code></td>
+                                        <td><span class="badge text-bg-light border"><t t-esc="tc.status"/></span></td>
+                                        <td class="small"><t t-esc="tc.result_summary"/></td>
+                                        <td><t t-esc="tc.execution_duration"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,598 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="template_general_company" model="ai.extraction.template">
+            <field name="name">General Company Information</field>
+            <field name="code">general_company_info</field>
+            <field name="description">Standard B2B company profile extraction template.</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="field_general_company_name" model="ai.extraction.field">
+            <field name="template_id" ref="template_general_company"/>
+            <field name="sequence">10</field>
+            <field name="key">company_name</field>
+            <field name="label">Company Name</field>
+            <field name="data_type">string</field>
+            <field name="required" eval="True"/>
+            <field name="research_priority">high</field>
+            <field name="description">Official company name</field>
+            <field name="extraction_instruction">Extract the officially published legal or brand name of the company.</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'partner_name')]"/>
+        </record>
+
+        <record id="field_general_website" model="ai.extraction.field">
+            <field name="template_id" ref="template_general_company"/>
+            <field name="sequence">20</field>
+            <field name="key">website</field>
+            <field name="label">Website</field>
+            <field name="data_type">url</field>
+            <field name="required" eval="True"/>
+            <field name="research_priority">high</field>
+            <field name="description">Official company website URL</field>
+            <field name="extraction_instruction">Use the canonical website URL of the company.</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'website')]"/>
+        </record>
+
+        <record id="field_general_company_description" model="ai.extraction.field">
+            <field name="template_id" ref="template_general_company"/>
+            <field name="sequence">30</field>
+            <field name="key">company_description</field>
+            <field name="label">Company Description</field>
+            <field name="data_type">text</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">normal</field>
+            <field name="description">Concise factual summary of what the company does</field>
+            <field name="extraction_instruction">Summarize the company overview and core activities based strictly on website text.</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'description')]"/>
+        </record>
+
+        <record id="field_general_email" model="ai.extraction.field">
+            <field name="template_id" ref="template_general_company"/>
+            <field name="sequence">40</field>
+            <field name="key">email</field>
+            <field name="label">Email</field>
+            <field name="data_type">email</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">high</field>
+            <field name="description">Public business contact email</field>
+            <field name="extraction_instruction">Extract only email addresses explicitly published on the website. Never guess.</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'email_from')]"/>
+        </record>
+
+        <record id="field_general_phone" model="ai.extraction.field">
+            <field name="template_id" ref="template_general_company"/>
+            <field name="sequence">50</field>
+            <field name="key">phone</field>
+            <field name="label">Phone</field>
+            <field name="data_type">phone</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">high</field>
+            <field name="description">Public business telephone number</field>
+            <field name="extraction_instruction">Extract only phone numbers explicitly published on the website.</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'phone')]"/>
+        </record>
+
+        <record id="field_general_address" model="ai.extraction.field">
+            <field name="template_id" ref="template_general_company"/>
+            <field name="sequence">60</field>
+            <field name="key">address</field>
+            <field name="label">Address</field>
+            <field name="data_type">string</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">normal</field>
+            <field name="description">Office or headquarters street address</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'street')]"/>
+        </record>
+
+        <record id="field_general_country" model="ai.extraction.field">
+            <field name="template_id" ref="template_general_company"/>
+            <field name="sequence">70</field>
+            <field name="key">country</field>
+            <field name="label">Country</field>
+            <field name="data_type">string</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">normal</field>
+            <field name="description">Country of the company</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'country_id')]"/>
+        </record>
+
+        <record id="field_general_city" model="ai.extraction.field">
+            <field name="template_id" ref="template_general_company"/>
+            <field name="sequence">80</field>
+            <field name="key">city</field>
+            <field name="label">City</field>
+            <field name="data_type">string</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">normal</field>
+            <field name="description">City of headquarters or primary office</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'city')]"/>
+        </record>
+
+        <record id="field_general_tax_code" model="ai.extraction.field">
+            <field name="template_id" ref="template_general_company"/>
+            <field name="sequence">90</field>
+            <field name="key">tax_code</field>
+            <field name="label">Tax Code</field>
+            <field name="data_type">string</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">normal</field>
+            <field name="description">Published tax ID / business registration number</field>
+            <field name="extraction_instruction">Extract only if explicitly stated (e.g. MST, Tax ID, VAT). Never infer.</field>
+        </record>
+
+        <record id="field_general_industry" model="ai.extraction.field">
+            <field name="template_id" ref="template_general_company"/>
+            <field name="sequence">100</field>
+            <field name="key">industry</field>
+            <field name="label">Industry</field>
+            <field name="data_type">string</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">normal</field>
+            <field name="description">Primary business industry</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'x_fb_industry')]"/>
+        </record>
+
+        <record id="field_general_business_type" model="ai.extraction.field">
+            <field name="template_id" ref="template_general_company"/>
+            <field name="sequence">110</field>
+            <field name="key">business_type</field>
+            <field name="label">Business Type</field>
+            <field name="data_type">string</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">low</field>
+            <field name="description">Business model (Manufacturer, Distributor, Service Provider, etc.)</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'x_type_contact')]"/>
+        </record>
+
+        <record id="field_general_products" model="ai.extraction.field">
+            <field name="template_id" ref="template_general_company"/>
+            <field name="sequence">120</field>
+            <field name="key">products</field>
+            <field name="label">Products</field>
+            <field name="data_type">list</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">normal</field>
+            <field name="description">Main products listed on the website</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'x_product_details')]"/>
+        </record>
+
+        <record id="field_general_services" model="ai.extraction.field">
+            <field name="template_id" ref="template_general_company"/>
+            <field name="sequence">130</field>
+            <field name="key">services</field>
+            <field name="label">Services</field>
+            <field name="data_type">list</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">normal</field>
+            <field name="description">Main services offered by the company</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'x_product_details')]"/>
+        </record>
+
+        <record id="field_general_contact_name" model="ai.extraction.field">
+            <field name="template_id" ref="template_general_company"/>
+            <field name="sequence">140</field>
+            <field name="key">contact_name</field>
+            <field name="label">Contact Name</field>
+            <field name="data_type">string</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">low</field>
+            <field name="description">Key contact person or leadership representative</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'contact_name')]"/>
+        </record>
+
+        <record id="field_general_contact_position" model="ai.extraction.field">
+            <field name="template_id" ref="template_general_company"/>
+            <field name="sequence">150</field>
+            <field name="key">contact_position</field>
+            <field name="label">Contact Position</field>
+            <field name="data_type">string</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">low</field>
+            <field name="description">Job title of the key contact person</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'function')]"/>
+        </record>
+
+        <record id="field_general_facebook_url" model="ai.extraction.field">
+            <field name="template_id" ref="template_general_company"/>
+            <field name="sequence">160</field>
+            <field name="key">facebook_url</field>
+            <field name="label">Facebook URL</field>
+            <field name="data_type">url</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">low</field>
+            <field name="description">Official Facebook page URL</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'x_url_fb_profile')]"/>
+        </record>
+
+        <record id="field_general_linkedin_url" model="ai.extraction.field">
+            <field name="template_id" ref="template_general_company"/>
+            <field name="sequence">170</field>
+            <field name="key">linkedin_url</field>
+            <field name="label">LinkedIn URL</field>
+            <field name="data_type">url</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">low</field>
+            <field name="description">Official LinkedIn company page URL</field>
+        </record>
+
+        <record id="field_general_zalo_url" model="ai.extraction.field">
+            <field name="template_id" ref="template_general_company"/>
+            <field name="sequence">180</field>
+            <field name="key">zalo_url</field>
+            <field name="label">Zalo URL</field>
+            <field name="data_type">url</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">low</field>
+            <field name="description">Official Zalo OA or contact URL</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'x_url_zalo_group')]"/>
+        </record>
+
+        <record id="field_general_employee_count" model="ai.extraction.field">
+            <field name="template_id" ref="template_general_company"/>
+            <field name="sequence">190</field>
+            <field name="key">employee_count</field>
+            <field name="label">Employee Count</field>
+            <field name="data_type">integer</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">low</field>
+            <field name="description">Explicitly stated number of employees</field>
+        </record>
+
+        <record id="field_general_established_year" model="ai.extraction.field">
+            <field name="template_id" ref="template_general_company"/>
+            <field name="sequence">200</field>
+            <field name="key">established_year</field>
+            <field name="label">Established Year</field>
+            <field name="data_type">integer</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">low</field>
+            <field name="description">Four-digit founding year</field>
+        </record>
+
+        <!-- Full CRM Lead Profile aligned with standard CRM and SGT Contact/Product/Social fields -->
+        <record id="template_full_crm_lead" model="ai.extraction.template">
+            <field name="name">Full CRM Lead Profile</field>
+            <field name="code">full_crm_lead_profile</field>
+            <field name="description">Full B2B CRM Lead template mapping company, contact person, social channels, products, industry, tags, and sales notes.</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="field_full_company_name" model="ai.extraction.field">
+            <field name="template_id" ref="template_full_crm_lead"/>
+            <field name="sequence">10</field>
+            <field name="key">company_name</field>
+            <field name="label">Company Name</field>
+            <field name="data_type">string</field>
+            <field name="required" eval="True"/>
+            <field name="research_priority">high</field>
+            <field name="description">Official legal or brand company name</field>
+            <field name="extraction_instruction">Extract the officially published legal or brand name of the company.</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'partner_name')]"/>
+        </record>
+
+        <record id="field_full_website" model="ai.extraction.field">
+            <field name="template_id" ref="template_full_crm_lead"/>
+            <field name="sequence">20</field>
+            <field name="key">website</field>
+            <field name="label">Website</field>
+            <field name="data_type">url</field>
+            <field name="required" eval="True"/>
+            <field name="research_priority">high</field>
+            <field name="description">Official company website URL</field>
+            <field name="extraction_instruction">Use the canonical website URL of the company.</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'website')]"/>
+        </record>
+
+        <record id="field_full_email" model="ai.extraction.field">
+            <field name="template_id" ref="template_full_crm_lead"/>
+            <field name="sequence">30</field>
+            <field name="key">email</field>
+            <field name="label">Email</field>
+            <field name="data_type">email</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">high</field>
+            <field name="description">Primary business email (Email01)</field>
+            <field name="extraction_instruction">Extract only email addresses explicitly published on the website. Never guess.</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'email_from')]"/>
+        </record>
+
+        <record id="field_full_phone" model="ai.extraction.field">
+            <field name="template_id" ref="template_full_crm_lead"/>
+            <field name="sequence">40</field>
+            <field name="key">phone</field>
+            <field name="label">Phone</field>
+            <field name="data_type">phone</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">high</field>
+            <field name="description">Main business or office phone number</field>
+            <field name="extraction_instruction">Extract the primary company telephone number explicitly published on the website.</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'phone')]"/>
+        </record>
+
+        <record id="field_full_mobile" model="ai.extraction.field">
+            <field name="template_id" ref="template_full_crm_lead"/>
+            <field name="sequence">50</field>
+            <field name="key">mobile</field>
+            <field name="label">Mobilephone</field>
+            <field name="data_type">phone</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">normal</field>
+            <field name="description">Mobile, hotline, or direct WhatsApp/Zalo phone number if different from main phone</field>
+            <field name="extraction_instruction">Extract a secondary mobile or hotline number explicitly published on the website; leave null if only one phone number exists.</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'mobile')]"/>
+        </record>
+
+        <record id="field_full_salutation" model="ai.extraction.field">
+            <field name="template_id" ref="template_full_crm_lead"/>
+            <field name="sequence">60</field>
+            <field name="key">salutation</field>
+            <field name="label">Salutation</field>
+            <field name="data_type">string</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">low</field>
+            <field name="description">Title or salutation of the key contact person (Mr., Ms., Mrs., Dr., Ong, Ba)</field>
+            <field name="extraction_instruction">Extract only if explicitly shown alongside a named contact person; otherwise null.</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'x_salutation')]"/>
+        </record>
+
+        <record id="field_full_contact_firstname" model="ai.extraction.field">
+            <field name="template_id" ref="template_full_crm_lead"/>
+            <field name="sequence">70</field>
+            <field name="key">contact_firstname</field>
+            <field name="label">Firstname</field>
+            <field name="data_type">string</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">low</field>
+            <field name="description">Given/first name of the key contact person</field>
+            <field name="extraction_instruction">Extract the given/first name of an explicitly named representative or contact person; never invent a person name.</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'x_firstname')]"/>
+        </record>
+
+        <record id="field_full_contact_lastname" model="ai.extraction.field">
+            <field name="template_id" ref="template_full_crm_lead"/>
+            <field name="sequence">80</field>
+            <field name="key">contact_lastname</field>
+            <field name="label">Lastname</field>
+            <field name="data_type">string</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">low</field>
+            <field name="description">Family/last name of the key contact person</field>
+            <field name="extraction_instruction">Extract the family/last name of the named representative or contact person; never invent a name.</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'x_lastname')]"/>
+        </record>
+
+        <record id="field_full_contact_name" model="ai.extraction.field">
+            <field name="template_id" ref="template_full_crm_lead"/>
+            <field name="sequence">90</field>
+            <field name="key">contact_name</field>
+            <field name="label">Contact Name</field>
+            <field name="data_type">string</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">low</field>
+            <field name="description">Full name of key contact person or legal representative</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'contact_name')]"/>
+        </record>
+
+        <record id="field_full_contact_position" model="ai.extraction.field">
+            <field name="template_id" ref="template_full_crm_lead"/>
+            <field name="sequence">100</field>
+            <field name="key">contact_position</field>
+            <field name="label">Jobtitle</field>
+            <field name="data_type">string</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">low</field>
+            <field name="description">Job title or role of the key contact person</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'function')]"/>
+        </record>
+
+        <record id="field_full_address" model="ai.extraction.field">
+            <field name="template_id" ref="template_full_crm_lead"/>
+            <field name="sequence">110</field>
+            <field name="key">address</field>
+            <field name="label">Address</field>
+            <field name="data_type">string</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">normal</field>
+            <field name="description">Office, showroom, or factory street address</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'street')]"/>
+        </record>
+
+        <record id="field_full_city" model="ai.extraction.field">
+            <field name="template_id" ref="template_full_crm_lead"/>
+            <field name="sequence">120</field>
+            <field name="key">city</field>
+            <field name="label">City</field>
+            <field name="data_type">string</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">normal</field>
+            <field name="description">City or province of headquarters</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'city')]"/>
+        </record>
+
+        <record id="field_full_zip" model="ai.extraction.field">
+            <field name="template_id" ref="template_full_crm_lead"/>
+            <field name="sequence">130</field>
+            <field name="key">zip</field>
+            <field name="label">Postal Code</field>
+            <field name="data_type">string</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">low</field>
+            <field name="description">Published postal or ZIP code</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'zip')]"/>
+        </record>
+
+        <record id="field_full_country" model="ai.extraction.field">
+            <field name="template_id" ref="template_full_crm_lead"/>
+            <field name="sequence">140</field>
+            <field name="key">country</field>
+            <field name="label">Country</field>
+            <field name="data_type">string</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">normal</field>
+            <field name="description">Country of the company</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'country_id')]"/>
+        </record>
+
+        <record id="field_full_industry" model="ai.extraction.field">
+            <field name="template_id" ref="template_full_crm_lead"/>
+            <field name="sequence">150</field>
+            <field name="key">industry</field>
+            <field name="label">Industry (fb_industry)</field>
+            <field name="data_type">string</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">normal</field>
+            <field name="description">Primary business industry sector</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'x_fb_industry')]"/>
+        </record>
+
+        <record id="field_full_business_type" model="ai.extraction.field">
+            <field name="template_id" ref="template_full_crm_lead"/>
+            <field name="sequence">160</field>
+            <field name="key">business_type</field>
+            <field name="label">Type Contact / Business Role</field>
+            <field name="data_type">string</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">normal</field>
+            <field name="description">B2B role (Manufacturer, Trader, Importer, Exporter, Distributor, Service Provider)</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'x_type_contact')]"/>
+        </record>
+
+        <record id="field_full_product_category" model="ai.extraction.field">
+            <field name="template_id" ref="template_full_crm_lead"/>
+            <field name="sequence">170</field>
+            <field name="key">product_category</field>
+            <field name="label">Product Category</field>
+            <field name="data_type">string</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">normal</field>
+            <field name="description">Concise summary of primary product or service categories</field>
+            <field name="extraction_instruction">Summarize the company's main product or service categories in one concise comma-separated line based on website pages.</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'x_product_category')]"/>
+        </record>
+
+        <record id="field_full_products" model="ai.extraction.field">
+            <field name="template_id" ref="template_full_crm_lead"/>
+            <field name="sequence">180</field>
+            <field name="key">products</field>
+            <field name="label">Products (product_details)</field>
+            <field name="data_type">list</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">normal</field>
+            <field name="description">Specific products offered on the website</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'x_product_details')]"/>
+        </record>
+
+        <record id="field_full_services" model="ai.extraction.field">
+            <field name="template_id" ref="template_full_crm_lead"/>
+            <field name="sequence">190</field>
+            <field name="key">services</field>
+            <field name="label">Services (product_details)</field>
+            <field name="data_type">list</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">low</field>
+            <field name="description">Services or OEM/ODM capabilities offered</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'x_product_details')]"/>
+        </record>
+
+        <record id="field_full_tags" model="ai.extraction.field">
+            <field name="template_id" ref="template_full_crm_lead"/>
+            <field name="sequence">200</field>
+            <field name="key">tags</field>
+            <field name="label">Tags</field>
+            <field name="data_type">list</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">low</field>
+            <field name="description">3-5 short CRM classification tags (e.g. sector, role, country/market)</field>
+            <field name="extraction_instruction">Provide up to 5 concise classification keywords strictly supported by website content (e.g., Manufacturer, Chemicals, Packaging).</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'tag_ids')]"/>
+        </record>
+
+        <record id="field_full_company_description" model="ai.extraction.field">
+            <field name="template_id" ref="template_full_crm_lead"/>
+            <field name="sequence">210</field>
+            <field name="key">company_description</field>
+            <field name="label">Notes (Company Overview)</field>
+            <field name="data_type">text</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">normal</field>
+            <field name="description">Concise factual summary of the company and core business</field>
+            <field name="extraction_instruction">Summarize the company overview and core activities based strictly on website text.</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'description')]"/>
+        </record>
+
+        <record id="field_full_additional_notes" model="ai.extraction.field">
+            <field name="template_id" ref="template_full_crm_lead"/>
+            <field name="sequence">220</field>
+            <field name="key">additional_notes</field>
+            <field name="label">Addnotes / Extra Details</field>
+            <field name="data_type">text</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">low</field>
+            <field name="description">Additional sales context: branches, factory capacity, certifications, export markets, founding year, key facts</field>
+            <field name="extraction_instruction">List notable factual details useful for sales follow-up (certifications, branch offices, factory scale, export markets, LinkedIn) explicitly found on the site.</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'description')]"/>
+        </record>
+
+        <record id="field_full_tax_code" model="ai.extraction.field">
+            <field name="template_id" ref="template_full_crm_lead"/>
+            <field name="sequence">230</field>
+            <field name="key">tax_code</field>
+            <field name="label">Tax Code</field>
+            <field name="data_type">string</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">normal</field>
+            <field name="description">Published tax ID / business registration number (appended to Notes &amp; duplicate check)</field>
+            <field name="extraction_instruction">Extract only if explicitly stated (e.g. MST, Tax ID, VAT). Never infer.</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'description')]"/>
+        </record>
+
+        <record id="field_full_facebook_url" model="ai.extraction.field">
+            <field name="template_id" ref="template_full_crm_lead"/>
+            <field name="sequence">240</field>
+            <field name="key">facebook_url</field>
+            <field name="label">URL FB Profile / Page</field>
+            <field name="data_type">url</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">low</field>
+            <field name="description">Official Facebook page or profile URL</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'x_url_fb_profile')]"/>
+        </record>
+
+        <record id="field_full_zalo_url" model="ai.extraction.field">
+            <field name="template_id" ref="template_full_crm_lead"/>
+            <field name="sequence">250</field>
+            <field name="key">zalo_url</field>
+            <field name="label">URL Zalo Group / OA</field>
+            <field name="data_type">url</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">low</field>
+            <field name="description">Official Zalo OA, group, or contact link (zalo.me/...)</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'x_url_zalo_group')]"/>
+        </record>
+
+        <record id="field_full_whatsapp_url" model="ai.extraction.field">
+            <field name="template_id" ref="template_full_crm_lead"/>
+            <field name="sequence">260</field>
+            <field name="key">whatsapp_url</field>
+            <field name="label">URL WhatsApp Group / Chat</field>
+            <field name="data_type">url</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">low</field>
+            <field name="description">Official WhatsApp chat or group URL (wa.me, chat.whatsapp.com)</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'x_url_whatsapp_group')]"/>
+        </record>
+
+        <record id="field_full_linkedin_url" model="ai.extraction.field">
+            <field name="template_id" ref="template_full_crm_lead"/>
+            <field name="sequence">270</field>
+            <field name="key">linkedin_url</field>
+            <field name="label">LinkedIn URL</field>
+            <field name="data_type">url</field>
+            <field name="required" eval="False"/>
+            <field name="research_priority">low</field>
+            <field name="description">Official LinkedIn company or executive URL (also included in Notes)</field>
+            <field name="target_field_id" search="[('model', '=', 'crm.lead'), ('name', '=', 'description')]"/>
+        </record>
+    </data>
+</odoo>

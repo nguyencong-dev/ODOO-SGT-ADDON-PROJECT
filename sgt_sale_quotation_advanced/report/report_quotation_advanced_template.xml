@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Master Document Router Template -->
+    <template id="report_sale_quotation_advanced_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="lang" t-value="o.partner_id.lang or 'vi_VN'"/>
+                <t t-if="o.quotation_template_style == 'saigontrade_modern'">
+                    <t t-call="sgt_sale_quotation_advanced.report_style_modern_content"/>
+                </t>
+                <t t-elif="o.quotation_template_style == 'saigontrade_luxury'">
+                    <t t-call="sgt_sale_quotation_advanced.report_style_luxury_content"/>
+                </t>
+                <t t-else="">
+                    <t t-call="sgt_sale_quotation_advanced.report_style_corporate_content"/>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Specific Style Document Wrappers for standalone report actions -->
+    <template id="report_sale_quotation_corporate_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="sgt_sale_quotation_advanced.report_style_corporate_content"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_sale_quotation_modern_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="sgt_sale_quotation_advanced.report_style_modern_content"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_sale_quotation_luxury_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="sgt_sale_quotation_advanced.report_style_luxury_content"/>
+            </t>
+        </t>
+    </template>
+</odoo>

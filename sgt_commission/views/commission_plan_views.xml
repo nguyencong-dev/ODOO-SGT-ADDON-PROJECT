@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. List View cho Chính sách hoa hồng -->
+    <record id="view_commission_plan_list" model="ir.ui.view">
+        <field name="name">commission.plan.list</field>
+        <field name="model">commission.plan</field>
+        <field name="arch" type="xml">
+            <list string="Chính sách hoa hồng">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code" optional="show"/>
+                <field name="trigger_event" widget="badge"
+                       decoration-primary="trigger_event == 'deal_won'"
+                       decoration-success="trigger_event == 'invoice_paid'"
+                       decoration-info="trigger_event == 'both'"/>
+                <field name="apply_to" widget="badge"/>
+                <field name="record_count" string="Số bản ghi"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- 2. Form View cho Chính sách hoa hồng -->
+    <record id="view_commission_plan_form" model="ir.ui.view">
+        <field name="name">commission.plan.form</field>
+        <field name="model">commission.plan</field>
+        <field name="arch" type="xml">
+            <form string="Chính sách hoa hồng">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_records" type="object" class="oe_stat_button" icon="fa-money">
+                            <field name="record_count" widget="statinfo" string="Hoa hồng đã tính"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Lưu trữ" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name" string="Tên chính sách"/>
+                        <h1>
+                            <field name="name" placeholder="Ví dụ: Hoa hồng dự án CRM 2026, Hoa hồng theo doanh số..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group name="general_info" string="Thông tin chung">
+                            <field name="code" placeholder="Mã viết tắt (VD: PLAN-CRM)"/>
+                            <field name="sequence"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group name="trigger_info" string="Cơ chế áp dụng &amp; Kích hoạt">
+                            <field name="trigger_event" widget="radio"/>
+                            <field name="apply_to" widget="radio"/>
+                            <field name="team_ids" widget="many2many_tags"
+                                   invisible="apply_to != 'team'"
+                                   placeholder="Chọn các Đội ngũ kinh doanh..."/>
+                            <field name="user_ids" widget="many2many_tags"
+                                   invisible="apply_to != 'user'"
+                                   placeholder="Chọn các Nhân viên áp dụng..."/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Quy tắc tính hoa hồng (Rules)" name="rules">
+                            <field name="rule_ids">
+                                <list string="Danh sách quy tắc" editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="rule_type"/>
+                                    <field name="product_id"
+                                           invisible="rule_type != 'product'"
+                                           required="rule_type == 'product' and not category_id"/>
+                                    <field name="category_id"
+                                           invisible="rule_type != 'product'"
+                                           required="rule_type == 'product' and not product_id"/>
+                                    <field name="rate_type"
+                                           invisible="rule_type == 'tier'"/>
+                                    <field name="rate"
+                                           invisible="rule_type == 'tier' or rate_type == 'fixed_amount'"/>
+                                    <field name="fixed_amount" widget="monetary"
+                                           invisible="rule_type == 'tier' or rate_type == 'percentage'"/>
+                                    <field name="tier_calculation"
+                                           invisible="rule_type != 'tier'"/>
+                                    <field name="name"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                </list>
+                                <form string="Chi tiết quy tắc">
+                                    <sheet>
+                                        <group>
+                                            <group>
+                                                <field name="rule_type"/>
+                                                <field name="sequence"/>
+                                                <field name="product_id" invisible="rule_type != 'product'"/>
+                                                <field name="category_id" invisible="rule_type != 'product'"/>
+                                            </group>
+                                            <group>
+                                                <field name="rate_type" invisible="rule_type == 'tier'"/>
+                                                <field name="rate" invisible="rule_type == 'tier' or rate_type == 'fixed_amount'"/>
+                                                <field name="fixed_amount" widget="monetary" invisible="rule_type == 'tier' or rate_type == 'percentage'"/>
+                                                <field name="tier_calculation" invisible="rule_type != 'tier'"/>
+                                                <field name="currency_id" invisible="1"/>
+                                            </group>
+                                        </group>
+                                        <notebook invisible="rule_type != 'tier'">
+                                            <page string="Các nấc bậc thang doanh số" name="tiers">
+                                                <field name="tier_ids">
+                                                    <list editable="bottom">
+                                                        <field name="amount_from" widget="monetary"/>
+                                                        <field name="amount_to" widget="monetary"/>
+                                                        <field name="rate"/>
+                                                        <field name="fixed_amount" widget="monetary"/>
+                                                        <field name="currency_id" column_invisible="True"/>
+                                                    </list>
+                                                </field>
+                                            </page>
+                                        </notebook>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+
+                        <page string="Quy chế / Ghi chú" name="note">
+                            <field name="note" placeholder="Nhập chi tiết điều khoản và quy chế áp dụng..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- 3. Search View cho Chính sách hoa hồng -->
+    <record id="view_commission_plan_search" model="ir.ui.view">
+        <field name="name">commission.plan.search</field>
+        <field name="model">commission.plan</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm chính sách">
+                <field name="name"/>
+                <field name="code"/>
+                <filter string="Kích hoạt khi Deal Won" name="deal_won" domain="[('trigger_event', 'in', ('deal_won', 'both'))]"/>
+                <filter string="Kích hoạt khi Hóa đơn Paid" name="invoice_paid" domain="[('trigger_event', 'in', ('invoice_paid', 'both'))]"/>
+                <separator/>
+                <filter string="Đã lưu trữ" name="archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Sự kiện kích hoạt" name="group_trigger" domain="[]" context="{'group_by': 'trigger_event'}"/>
+                    <filter string="Đối tượng áp dụng" name="group_apply" domain="[]" context="{'group_by': 'apply_to'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- 4. Action Chính sách hoa hồng -->
+    <record id="action_commission_plan" model="ir.actions.act_window">
+        <field name="name">Chính sách hoa hồng</field>
+        <field name="res_model">commission.plan</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_commission_plan_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo chính sách hoa hồng Sales đầu tiên!
+            </p>
+            <p>
+                Thiết lập quy tắc tính hoa hồng theo tỷ lệ cố định, theo sản phẩm hoặc theo bậc thang doanh thu.
+            </p>
+        </field>
+    </record>
+</odoo>

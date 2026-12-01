@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit Sale Order Form View -->
+    <record id="view_order_form_inherit_sgt_quotation" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.sgt.quotation</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Add Print Button in Header -->
+            <xpath expr="//header" position="inside">
+                <button name="action_print_quotation_advanced" string="In Báo Giá SGT (PDF)" type="object" class="btn-primary" icon="fa-print"/>
+            </xpath>
+
+            <!-- Show Template Style near Validity Date -->
+            <xpath expr="//field[@name='validity_date']" position="after">
+                <field name="quotation_template_style" widget="badge" decoration-info="quotation_template_style == 'saigontrade_corporate'" decoration-success="quotation_template_style == 'saigontrade_modern'" decoration-warning="quotation_template_style == 'saigontrade_luxury'"/>
+                <field name="partner_segment" invisible="not partner_segment"/>
+            </xpath>
+
+            <!-- Add Dedicated SaigonTrade Quotation Notebook Tab -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Mẫu Báo Giá SaigonTrade" name="sgt_quotation_page">
+                    <group>
+                        <group string="🎨 Phong cách &amp; Tiêu đề">
+                            <field name="quotation_template_style"/>
+                            <field name="quotation_title"/>
+                            <field name="quotation_subtitle"/>
+                            <field name="show_product_image"/>
+                            <field name="show_product_code"/>
+                            <field name="show_discount_column"/>
+                            <field name="show_tax_column"/>
+                        </group>
+                        <group string="📱 Mã QR &amp; Chuyển đổi Tiền tệ">
+                            <field name="qr_code_type"/>
+                            <field name="amount_to_words" readonly="1"/>
+                            <field name="qr_code_image" widget="image" class="oe_avatar" style="width: 100px; height: 100px;" options="{'size': [100, 100]}"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group string="🚚 Giao hàng &amp; Bảo hành">
+                            <field name="delivery_lead_time"/>
+                            <field name="delivery_location"/>
+                            <field name="warranty_policy"/>
+                            <field name="payment_schedule"/>
+                        </group>
+                        <group string="🏦 Tài khoản Thụ hưởng &amp; Ký duyệt">
+                            <field name="bank_name"/>
+                            <field name="bank_account_number"/>
+                            <field name="bank_account_holder"/>
+                            <field name="company_representative_name"/>
+                            <field name="company_representative_title"/>
+                            <field name="salesperson_phone"/>
+                            <field name="salesperson_email"/>
+                        </group>
+                    </group>
+
+                    <group string="📝 Điều khoản Thương mại Bổ sung">
+                        <field name="custom_terms" nolabel="1" placeholder="Nhập thêm điều khoản đặc thù nếu có..."/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit Sale Order Tree View -->
+    <record id="view_quotation_tree_inherit_sgt_quotation" model="ir.ui.view">
+        <field name="name">sale.order.tree.inherit.sgt.quotation</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='amount_total']" position="after">
+                <field name="quotation_template_style" optional="show" widget="badge" decoration-info="quotation_template_style == 'saigontrade_corporate'" decoration-success="quotation_template_style == 'saigontrade_modern'" decoration-warning="quotation_template_style == 'saigontrade_luxury'"/>
+                <field name="amount_to_words" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

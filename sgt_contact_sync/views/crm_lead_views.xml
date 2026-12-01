@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_crm_lead_form_contact_sync" model="ir.ui.view">
+
+        <field name="name">crm.lead.form.contact.sync</field>
+
+        <field name="model">crm.lead</field>
+
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+
+        <field name="arch" type="xml">
+
+            <xpath
+                expr="//group[@name='opportunity_partner']//field[@name='phone']/ancestor::div[1]"
+                position="after"
+            >
+                <field name="mobile"/>
+            </xpath>
+
+            <xpath
+                expr="//page[@name='lead']//field[@name='website']"
+                position="after"
+            >
+
+                <field name="x_firstname"/>
+
+                <field name="x_lastname"/>
+
+                <field name="x_salutation"/>
+
+                <field name="x_getfly_id"/>
+
+                <field name="x_product_category"/>
+
+                <field name="x_product_details"/>
+
+                <field name="x_fb_industry"/>
+
+                <field name="x_url_zalo_group"/>
+
+                <field name="x_url_whatsapp_group"/>
+
+                <field name="x_url_fb_profile"/>
+
+                <field name="x_type_contact"/>
+
+                <field name="x_event"/>
+
+                <field name="x_event_location"/>
+
+                <field name="x_email_report"/>
+
+            </xpath>
+
+
+            <xpath expr="//form/header" position="inside">
+
+                <button
+                    name="action_sync_contact_odoo"
+                    string="Tạo Contact Odoo1 &amp; Odoo2"
+                    type="object"
+                    class="btn-primary"
+                />
+
+            </xpath>
+
+        </field>
+
+    </record>
+
+</odoo>

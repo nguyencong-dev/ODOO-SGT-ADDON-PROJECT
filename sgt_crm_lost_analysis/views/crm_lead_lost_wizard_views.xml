@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_lead_lost_view_form_inherit" model="ir.ui.view">
+        <field name="name">crm.lead.lost.form.inherit.lost.analysis</field>
+        <field name="model">crm.lead.lost</field>
+        <field name="inherit_id" ref="crm.crm_lead_lost_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='lost_reason_id']" position="attributes">
+                <attribute name="required">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='lost_reason_id']" position="after">
+                <group class="mt-2">
+                    <field name="competitor_id" options="{'no_open': False, 'no_create_edit': False}" placeholder="Chọn hoặc nhập đối thủ đã thắng deal (nếu có)..."/>
+                    <field name="lost_event" placeholder="Hội thảo, sự kiện, chiến dịch (nếu có)..."/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

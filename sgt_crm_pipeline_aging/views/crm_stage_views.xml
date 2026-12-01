@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Cho phép Sales Manager xem menu Stages mà không cần bật Developer Mode -->
+    <record id="crm.menu_crm_lead_stage_act" model="ir.ui.menu">
+        <field name="group_ids" eval="[Command.link(ref('sales_team.group_sale_manager'))]"/>
+    </record>
+
+    <!-- Kế thừa Form View của crm.stage -->
+    <record id="crm_stage_form_inherit_pipeline_aging" model="ir.ui.view">
+        <field name="name">crm.stage.form.inherit.pipeline.aging</field>
+        <field name="model">crm.stage</field>
+        <field name="inherit_id" ref="crm.crm_stage_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='rotting_threshold_days']" position="after">
+                <field name="max_days_allowed" invisible="is_won"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Kế thừa List View của crm.stage -->
+    <record id="crm_stage_tree_inherit_pipeline_aging" model="ir.ui.view">
+        <field name="name">crm.stage.tree.inherit.pipeline.aging</field>
+        <field name="model">crm.stage</field>
+        <field name="inherit_id" ref="crm.crm_stage_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="max_days_allowed"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

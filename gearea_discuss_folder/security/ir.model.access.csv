@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_discuss_channel_folder_user,discuss.channel.folder.user,model_discuss_channel_folder,base.group_user,1,0,0,0
+access_discuss_channel_folder_manager,discuss.channel.folder.manager,model_discuss_channel_folder,gearea_discuss_folder.group_discuss_folder_manager,1,1,1,1
+access_discuss_channel_folder_system,discuss.channel.folder.system,model_discuss_channel_folder,base.group_system,1,1,1,1
+access_discuss_folder_item_user,discuss.folder.item.user,model_discuss_folder_item,base.group_user,1,1,1,1
+access_discuss_folder_item_manager,discuss.folder.item.manager,model_discuss_folder_item,gearea_discuss_folder.group_discuss_folder_manager,1,1,1,1
+access_discuss_folder_item_system,discuss.folder.item.system,model_discuss_folder_item,base.group_system,1,1,1,1

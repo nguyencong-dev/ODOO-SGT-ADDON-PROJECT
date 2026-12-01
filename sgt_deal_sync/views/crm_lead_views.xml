@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_crm_lead_form_deal_sync" model="ir.ui.view">
+        <field name="name">crm.lead.form.deal.sync</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/header" position="inside">
+                <button name="action_retry_sync_odoo2" string="Retry Sync Odoo2" type="object" class="btn-secondary" invisible="sync_status != 'failed'"/>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <group string="Odoo2 Sync">
+                    <field name="sync_status"/>
+                    <field name="remote_deal_id"/>
+                    <field name="retry_count"/>
+                    <field name="sync_error" invisible="sync_status != 'failed'"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

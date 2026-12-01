@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_sgt_quotation" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.sgt.quotation</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="30"/>
+        <field name="inherit_id" ref="sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='sale_management']" position="inside">
+                <block title="Mẫu Báo Giá SaigonTrade (PDF QWeb)" id="sgt_sale_quotation_settings">
+                    <setting id="sgt_quotation_style_setting" title="Mẫu Báo giá SGT" help="Thiết lập phong cách mẫu báo giá và thông tin SaigonTrade">
+                        <div class="content-group">
+                            <div class="row mt16">
+                                <label for="sgt_default_template_style" class="col-lg-4 o_light_label"/>
+                                <field name="sgt_default_template_style"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="sgt_short_name" class="col-lg-4 o_light_label"/>
+                                <field name="sgt_short_name"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="sgt_hotline" class="col-lg-4 o_light_label"/>
+                                <field name="sgt_hotline"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="sgt_tax_id" class="col-lg-4 o_light_label"/>
+                                <field name="sgt_tax_id"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="sgt_quotation_bank_setting" title="Tài khoản thanh toán" help="Tài khoản ngân hàng Vietcombank in trên mã QR và điều khoản báo giá">
+                        <div class="content-group">
+                            <div class="row mt16">
+                                <label for="sgt_bank_name" class="col-lg-4 o_light_label"/>
+                                <field name="sgt_bank_name"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="sgt_bank_account_number" class="col-lg-4 o_light_label"/>
+                                <field name="sgt_bank_account_number"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="sgt_bank_account_holder" class="col-lg-4 o_light_label"/>
+                                <field name="sgt_bank_account_holder"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="crm_lead_form_attachment_preview" model="ir.ui.view">
+        <field name="name">crm.lead.form.attachment.preview</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Image">
+                    <field name="x_latest_attachment_name" readonly="1"/>
+                    <field name="x_latest_attachment_image"
+                           widget="image"
+                           readonly="1"
+                           nolabel="1"
+                           style="max-width: 400px; max-height: 400px;"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

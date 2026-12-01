@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="ai_crm_agent.ExtractionProgress">
+        <div class="card shadow-sm mb-4 ai-crm-progress-card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+                    <div>
+                        <h5 class="mb-0">
+                            <i class="fa fa-spinner fa-spin me-2 text-primary"/>
+                            <t t-esc="stateLabel"/>
+                        </h5>
+                        <div class="text-muted small mt-1">
+                            Job: <strong><t t-esc="props.progress.name"/></strong> —
+                            <t t-esc="props.progress.current_step || 'Processing...'"/>
+                        </div>
+                    </div>
+                    <button
+                        type="button"
+                        class="btn btn-outline-danger btn-sm"
+                        t-att-disabled="props.cancelling || props.progress.cancel_requested"
+                        t-on-click="props.onCancel"
+                    >
+                        <i class="fa fa-stop me-1"/>
+                        <t t-esc="props.progress.cancel_requested ? 'Cancelling...' : 'Cancel Job'"/>
+                    </button>
+                </div>
+
+                <div class="progress my-3" style="height: 22px;">
+                    <div
+                        class="progress-bar progress-bar-striped progress-bar-animated"
+                        role="progressbar"
+                        t-attf-style="width: {{ props.progress.progress || 0 }}%;"
+                        t-att-aria-valuenow="props.progress.progress || 0"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                    >
+                        <t t-esc="props.progress.progress || 0"/>%
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap gap-3 small text-muted">
+                    <span>
+                        <i class="fa fa-globe me-1"/>
+                        Crawled Pages: <strong><t t-esc="props.progress.crawl_page_count || 0"/></strong>
+                    </span>
+                    <span>
+                        <i class="fa fa-wrench me-1"/>
+                        Tool Calls: <strong><t t-esc="props.progress.tool_call_count || 0"/></strong>
+                    </span>
+                    <span>
+                        <i class="fa fa-repeat me-1"/>
+                        Research Iterations: <strong><t t-esc="props.progress.agent_iteration_count || 0"/></strong>
+                    </span>
+                </div>
+
+                <div t-if="missingList.length" class="mt-2 small">
+                    <span class="text-muted me-2">Looking for:</span>
+                    <t t-foreach="missingList" t-as="mf" t-key="mf.key">
+                        <span class="badge text-bg-light border me-1">
+                            <t t-esc="mf.label || mf.key"/>
+                        </span>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

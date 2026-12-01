@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ai_extraction_job_list" model="ir.ui.view">
+        <field name="name">ai.extraction.job.list</field>
+        <field name="model">ai.extraction.job</field>
+        <field name="arch" type="xml">
+            <list string="Extraction History" create="false"
+                  decoration-success="state == 'completed'"
+                  decoration-info="state == 'reviewing'"
+                  decoration-warning="state in ('crawling', 'extracting', 'researching', 'validating', 'pending')"
+                  decoration-danger="state == 'failed'"
+                  decoration-muted="state == 'cancelled'">
+                <field name="name"/>
+                <field name="website_url"/>
+                <field name="template_id"/>
+                <field name="requested_by" widget="many2one_avatar_user"/>
+                <field name="state" widget="badge"/>
+                <field name="progress" widget="progressbar"/>
+                <field name="crawl_page_count"/>
+                <field name="tool_call_count"/>
+                <field name="processing_duration"/>
+                <field name="lead_id"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ai_extraction_job_form" model="ir.ui.view">
+        <field name="name">ai.extraction.job.form</field>
+        <field name="model">ai.extraction.job</field>
+        <field name="arch" type="xml">
+            <form string="Extraction Job" create="false">
+                <header>
+                    <button name="action_open_review_ui"
+                            type="object"
+                            string="Review / Open in Lead Generator"
+                            class="btn-primary"/>
+                    <button name="action_queue_job"
+                            type="object"
+                            string="Run Queue Now"
+                            class="btn-primary"
+                            invisible="state != 'pending'"/>
+                    <button name="action_retry"
+                            type="object"
+                            string="Retry Job"
+                            class="btn-primary"
+                            invisible="state != 'failed' or not retryable"/>
+                    <button name="action_cancel"
+                            type="object"
+                            string="Cancel"
+                            class="btn-secondary"
+                            invisible="state not in ('pending', 'crawling', 'extracting', 'researching', 'validating', 'reviewing')"/>
+                    <button name="action_open_lead"
+                            type="object"
+                            string="Open CRM Lead"
+                            class="btn-success"
+                            invisible="not lead_id"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="pending,crawling,extracting,researching,validating,reviewing,completed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="website_url" readonly="1"/>
+                            <field name="normalized_domain" readonly="1"/>
+                            <field name="template_id" readonly="1"/>
+                            <field name="lead_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="requested_by" readonly="1"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                            <field name="progress" widget="progressbar" readonly="1"/>
+                            <field name="current_step" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <div class="alert alert-danger" role="alert" invisible="not error_message">
+                        <strong><field name="error_code" readonly="1"/></strong>:
+                        <field name="error_message" readonly="1"/>
+                    </div>
+
+                    <notebook>
+                        <page string="Extracted &amp; Reviewed Data" name="data">
+                            <group>
+                                <group string="Original AI Extraction">
+                                    <field name="extracted_data_pretty" nolabel="1" readonly="1" class="font-monospace"/>
+                                </group>
+                                <group string="Reviewed Data (Human Review)">
+                                    <field name="reviewed_data_pretty" nolabel="1" readonly="1" class="font-monospace"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Evidence &amp; Sources" name="sources">
+                            <field name="source_ids" readonly="1">
+                                <list>
+                                    <field name="field_key"/>
+                                    <field name="source_url"/>
+                                    <field name="evidence"/>
+                                    <field name="verification_status" widget="badge"
+                                           decoration-success="verification_status == 'verified'"
+                                           decoration-warning="verification_status == 'unverified'"
+                                           decoration-info="verification_status == 'user_edited'"/>
+                                    <field name="page_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Visited Pages" name="pages">
+                            <field name="page_ids" readonly="1">
+                                <list>
+                                    <field name="page_id_seq"/>
+                                    <field name="page_title"/>
+                                    <field name="normalized_url"/>
+                                    <field name="page_type"/>
+                                    <field name="crawl_depth"/>
+                                    <field name="http_status"/>
+                                    <field name="crawl_status"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Tool Execution History" name="tools">
+                            <field name="tool_call_ids" readonly="1">
+                                <list>
+                                    <field name="iteration"/>
+                                    <field name="tool_name"/>
+                                    <field name="status" widget="badge"
+                                           decoration-success="status == 'success'"
+                                           decoration-danger="status in ('failed', 'rejected')"/>
+                                    <field name="result_summary"/>
+                                    <field name="execution_duration"/>
+                                    <field name="error_message" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Validation &amp; Duplicates" name="validation">
+                            <group>
+                                <group string="Validation Details">
+                                    <field name="validation_result_pretty" nolabel="1" readonly="1" class="font-monospace"/>
+                                </group>
+                                <group string="Duplicate Detection">
+                                    <field name="duplicate_result_pretty" nolabel="1" readonly="1" class="font-monospace"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Metrics &amp; Audit" name="metrics">
+                            <group>
+                                <group string="Execution Usage">
+                                    <field name="crawl_page_count" readonly="1"/>
+                                    <field name="tool_call_count" readonly="1"/>
+                                    <field name="agent_iteration_count" readonly="1"/>
+                                    <field name="input_tokens" readonly="1"/>
+                                    <field name="output_tokens" readonly="1"/>
+                                    <field name="estimated_cost" readonly="1"/>
+                                </group>
+                                <group string="Lifecycle">
+                                    <field name="retry_count" readonly="1"/>
+                                    <field name="next_retry_at" readonly="1"/>
+                                    <field name="stop_reason" readonly="1"/>
+                                    <field name="started_at" readonly="1"/>
+                                    <field name="extraction_finished_at" readonly="1"/>
+                                    <field name="processing_duration" readonly="1"/>
+                                    <field name="confirmed_by" readonly="1"/>
+                                    <field name="confirmed_at" readonly="1"/>
+                                    <field name="completed_at" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ai_extraction_job_search" model="ir.ui.view">
+        <field name="name">ai.extraction.job.search</field>
+        <field name="model">ai.extraction.job</field>
+        <field name="arch" type="xml">
+            <search string="Search Extraction Jobs">
+                <field name="name"/>
+                <field name="website_url"/>
+                <field name="normalized_domain"/>
+                <field name="requested_by"/>
+                <field name="template_id"/>
+                <filter name="my_jobs" string="My Jobs" domain="[('requested_by', '=', uid)]"/>
+                <filter name="reviewing" string="Ready for Review" domain="[('state', '=', 'reviewing')]"/>
+                <filter name="completed" string="Completed" domain="[('state', '=', 'completed')]"/>
+                <filter name="failed" string="Failed" domain="[('state', '=', 'failed')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ai_extraction_job" model="ir.actions.act_window">
+        <field name="name">Extraction History</field>
+        <field name="res_model">ai.extraction.job</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

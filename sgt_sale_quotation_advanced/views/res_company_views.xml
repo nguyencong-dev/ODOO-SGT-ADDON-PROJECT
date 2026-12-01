@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_company_form_inherit_sgt_quotation" model="ir.ui.view">
+        <field name="name">res.company.form.inherit.sgt.quotation</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Cấu hình Báo giá SGT" name="sgt_quotation_config">
+                    <group>
+                        <group string="Thương hiệu &amp; Pháp nhân">
+                            <field name="sgt_short_name"/>
+                            <field name="sgt_tax_id"/>
+                            <field name="sgt_hotline"/>
+                            <field name="sgt_email"/>
+                            <field name="sgt_website"/>
+                            <field name="sgt_address"/>
+                            <field name="sgt_default_template_style"/>
+                        </group>
+                        <group string="Tài khoản Ngân hàng thụ hưởng">
+                            <field name="sgt_bank_name"/>
+                            <field name="sgt_bank_account_number"/>
+                            <field name="sgt_bank_account_holder"/>
+                            <field name="sgt_bank_swift_code"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Chữ ký &amp; Con dấu duyệt Báo giá">
+                            <field name="sgt_representative_name"/>
+                            <field name="sgt_representative_title"/>
+                            <field name="sgt_quotation_logo" widget="image" class="oe_avatar"/>
+                            <field name="sgt_stamp_signature_image" widget="image" class="oe_avatar"/>
+                        </group>
+                        <group string="Điều khoản mặc định">
+                            <field name="sgt_default_terms_conditions" nolabel="1"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

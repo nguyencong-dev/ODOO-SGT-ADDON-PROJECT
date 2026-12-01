@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="ai_crm_agent.DynamicField">
+        <div class="ai-crm-field-card border rounded p-3 mb-3 bg-white">
+            <div class="d-flex justify-content-between align-items-center mb-2 gap-2 flex-wrap">
+                <label class="fw-semibold mb-0">
+                    <t t-esc="props.field.label || props.field.key"/>
+                    <span t-if="props.field.required" class="text-danger ms-1" title="Required for CRM Lead">*</span>
+                    <small class="text-muted ms-2">(<t t-esc="props.field.data_type"/>)</small>
+                </label>
+                <div class="d-flex align-items-center gap-2">
+                    <span t-if="props.field.target_field_name" class="badge text-bg-light border">
+                        CRM: <t t-esc="props.field.target_field_name"/>
+                    </span>
+                    <span t-attf-class="badge {{ statusBadge.cls }}">
+                        <t t-esc="statusBadge.label"/>
+                    </span>
+                </div>
+            </div>
+
+            <t t-if="props.field.data_type === 'boolean'">
+                <div class="form-check">
+                    <input
+                        type="checkbox"
+                        class="form-check-input"
+                        t-att-checked="!!props.value"
+                        t-att-disabled="props.disabled"
+                        t-on-change="onCheckboxChange"
+                    />
+                    <span class="form-check-label text-muted">Yes / Enabled</span>
+                </div>
+            </t>
+            <t t-elif="props.field.data_type === 'text' or props.field.data_type === 'list'">
+                <textarea
+                    rows="2"
+                    class="form-control"
+                    t-att-disabled="props.disabled"
+                    t-att-placeholder="props.field.data_type === 'list' ? 'Comma-separated items' : (props.field.description || '')"
+                    t-on-input="onTextInput"
+                ><t t-esc="displayValue"/></textarea>
+            </t>
+            <t t-else="">
+                <input
+                    t-att-type="props.field.data_type === 'email' ? 'email' : (props.field.data_type === 'url' ? 'url' : 'text')"
+                    class="form-control"
+                    t-att-value="displayValue"
+                    t-att-disabled="props.disabled"
+                    t-att-placeholder="props.field.description || ''"
+                    t-on-input="onTextInput"
+                />
+            </t>
+
+            <div t-if="props.validationInfo and props.validationInfo.error" class="text-danger small mt-1">
+                <i class="fa fa-exclamation-triangle me-1"/>
+                <t t-esc="props.validationInfo.error"/>
+            </div>
+
+            <div t-if="conflictValues.length > 1 and !props.disabled" class="mt-2">
+                <span class="small text-danger fw-semibold me-2">Conflicting values found:</span>
+                <t t-foreach="conflictValues" t-as="cand" t-key="cand_index">
+                    <button
+                        type="button"
+                        class="btn btn-sm btn-outline-danger me-1 mb-1"
+                        t-on-click="() => this.selectConflictCandidate(cand)"
+                    >
+                        Use: <t t-esc="cand"/>
+                    </button>
+                </t>
+            </div>
+
+            <div t-if="normalizedSources.length" class="ai-crm-evidence mt-2 pt-2 border-top small text-muted">
+                <t t-foreach="normalizedSources" t-as="src" t-key="src.id || src_index">
+                    <div class="mb-1">
+                        <i class="fa fa-quote-left me-1 text-secondary"/>
+                        <span class="fst-italic">"<t t-esc="src.evidence"/>"</span>
+                        <t t-if="src.safeUrl">
+                            —
+                            <a t-att-href="src.safeUrl" target="_blank" rel="noopener noreferrer">
+                                <t t-esc="src.safeUrl"/>
+                            </a>
+                        </t>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

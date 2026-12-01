@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Sequence cho Commission Record -->
+        <record id="seq_commission_record" model="ir.sequence">
+            <field name="name">Commission Record Sequence</field>
+            <field name="code">commission.record</field>
+            <field name="prefix">CMS/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Sequence cho Commission Settlement -->
+        <record id="seq_commission_settlement" model="ir.sequence">
+            <field name="name">Commission Settlement Sequence</field>
+            <field name="code">commission.settlement</field>
+            <field name="prefix">SETTLE/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>
+

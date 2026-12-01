@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Multi-company isolation for Extraction Templates -->
+        <record id="rule_ai_extraction_template_company" model="ir.rule">
+            <field name="name">AI Extraction Template: Multi-Company</field>
+            <field name="model_id" ref="model_ai_extraction_template"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="rule_ai_extraction_field_company" model="ir.rule">
+            <field name="name">AI Extraction Field: Multi-Company</field>
+            <field name="model_id" ref="model_ai_extraction_field"/>
+            <field name="domain_force">['|', ('template_id.company_id', '=', False), ('template_id.company_id', 'in', company_ids)]</field>
+        </record>
+
+        <!-- Multi-company isolation for Extraction Jobs and child audit records -->
+        <record id="rule_ai_extraction_job_company" model="ir.rule">
+            <field name="name">AI Extraction Job: Multi-Company</field>
+            <field name="model_id" ref="model_ai_extraction_job"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="rule_ai_extraction_job_user_own" model="ir.rule">
+            <field name="name">AI Extraction Job: User Own Jobs Only</field>
+            <field name="model_id" ref="model_ai_extraction_job"/>
+            <field name="groups" eval="[(4, ref('group_ai_crm_user'))]"/>
+            <field name="domain_force">[('requested_by', '=', user.id)]</field>
+        </record>
+
+        <record id="rule_ai_extraction_job_manager_all" model="ir.rule">
+            <field name="name">AI Extraction Job: Manager Company Jobs</field>
+            <field name="model_id" ref="model_ai_extraction_job"/>
+            <field name="groups" eval="[(4, ref('group_ai_crm_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <record id="rule_ai_extraction_page_company" model="ir.rule">
+            <field name="name">AI Extraction Page: Multi-Company</field>
+            <field name="model_id" ref="model_ai_extraction_page"/>
+            <field name="domain_force">[('job_id.company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="rule_ai_extraction_page_user_own" model="ir.rule">
+            <field name="name">AI Extraction Page: User Own Jobs Only</field>
+            <field name="model_id" ref="model_ai_extraction_page"/>
+            <field name="groups" eval="[(4, ref('group_ai_crm_user'))]"/>
+            <field name="domain_force">[('job_id.requested_by', '=', user.id)]</field>
+        </record>
+
+        <record id="rule_ai_extraction_page_manager_all" model="ir.rule">
+            <field name="name">AI Extraction Page: Manager Company Jobs</field>
+            <field name="model_id" ref="model_ai_extraction_page"/>
+            <field name="groups" eval="[(4, ref('group_ai_crm_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <record id="rule_ai_extraction_source_company" model="ir.rule">
+            <field name="name">AI Extraction Source: Multi-Company</field>
+            <field name="model_id" ref="model_ai_extraction_source"/>
+            <field name="domain_force">[('job_id.company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="rule_ai_extraction_source_user_own" model="ir.rule">
+            <field name="name">AI Extraction Source: User Own Jobs Only</field>
+            <field name="model_id" ref="model_ai_extraction_source"/>
+            <field name="groups" eval="[(4, ref('group_ai_crm_user'))]"/>
+            <field name="domain_force">[('job_id.requested_by', '=', user.id)]</field>
+        </record>
+
+        <record id="rule_ai_extraction_source_manager_all" model="ir.rule">
+            <field name="name">AI Extraction Source: Manager Company Jobs</field>
+            <field name="model_id" ref="model_ai_extraction_source"/>
+            <field name="groups" eval="[(4, ref('group_ai_crm_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <record id="rule_ai_extraction_tool_call_company" model="ir.rule">
+            <field name="name">AI Extraction Tool Call: Multi-Company</field>
+            <field name="model_id" ref="model_ai_extraction_tool_call"/>
+            <field name="domain_force">[('job_id.company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="rule_ai_extraction_tool_call_user_own" model="ir.rule">
+            <field name="name">AI Extraction Tool Call: User Own Jobs Only</field>
+            <field name="model_id" ref="model_ai_extraction_tool_call"/>
+            <field name="groups" eval="[(4, ref('group_ai_crm_user'))]"/>
+            <field name="domain_force">[('job_id.requested_by', '=', user.id)]</field>
+        </record>
+
+        <record id="rule_ai_extraction_tool_call_manager_all" model="ir.rule">
+            <field name="name">AI Extraction Tool Call: Manager Company Jobs</field>
+            <field name="model_id" ref="model_ai_extraction_tool_call"/>
+            <field name="groups" eval="[(4, ref('group_ai_crm_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="base.main_company" model="res.company">
+        <field name="sgt_short_name">SaigonTrade Corp</field>
+        <field name="sgt_tax_id">0316889988</field>
+        <field name="sgt_hotline">028.3910.8888</field>
+        <field name="sgt_email">sales@saigontrade.vn</field>
+        <field name="sgt_website">https://saigontrade.vn</field>
+        <field name="sgt_address">Tòa nhà Saigon Trade Center, 37 Tôn Đức Thắng, P. Bến Nghé, Quận 1, TP. Hồ Chí Minh</field>
+        <field name="sgt_bank_name">Ngân hàng TMCP Ngoại thương Việt Nam (Vietcombank) - CN TP.HCM</field>
+        <field name="sgt_bank_account_number">0071009988999</field>
+        <field name="sgt_bank_account_holder">CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ SAIGONTRADE</field>
+        <field name="sgt_representative_name">Nguyễn Tấn Nghĩa</field>
+        <field name="sgt_representative_title">Tổng Giám Đốc</field>
+        <field name="sgt_default_template_style">saigontrade_corporate</field>
+    </record>
+</odoo>

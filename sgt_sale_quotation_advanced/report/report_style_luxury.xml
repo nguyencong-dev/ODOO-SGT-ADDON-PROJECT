@@ -1,0 +1,563 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_style_luxury_content">
+        <t t-call="web.basic_layout">
+            <div class="page sgt-quote-luxury">
+                <style type="text/css">
+                    .sgt-quote-luxury {
+                        font-family: 'Roboto', 'DejaVu Sans', Arial, sans-serif;
+                        color: #18181b;
+                        font-size: 11px;
+                        line-height: 1.45;
+                    }
+                    /* Luxury Top Banner */
+                    .sgt-quote-luxury .lux-top-table {
+                        width: 100%;
+                        border-collapse: collapse;
+                        margin-bottom: 12px;
+                        padding-bottom: 8px;
+                        border-bottom: 2px solid #ca8a04;
+                    }
+                    .sgt-quote-luxury .lux-brand-cell {
+                        width: 45%;
+                        vertical-align: middle;
+                    }
+                    .sgt-quote-luxury .lux-logo {
+                        max-height: 65px;
+                        max-width: 230px;
+                        display: block;
+                    }
+                    .sgt-quote-luxury .lux-comp-cell {
+                        width: 55%;
+                        vertical-align: middle;
+                        text-align: right;
+                        font-size: 10px;
+                        color: #52525b;
+                    }
+                    .sgt-quote-luxury .lux-comp-name {
+                        font-size: 13px;
+                        font-weight: 800;
+                        color: #18181b;
+                        letter-spacing: 0.5px;
+                    }
+                    /* Luxury Gold Header Banner */
+                    .sgt-quote-luxury .lux-title-banner {
+                        width: 100%;
+                        border-collapse: collapse;
+                        margin-bottom: 12px;
+                        background: #18181b;
+                        color: #ffffff;
+                        border-left: 6px solid #eab308;
+                    }
+                    .sgt-quote-luxury .lux-title-banner td {
+                        padding: 10px 14px;
+                    }
+                    .sgt-quote-luxury .lux-main-title {
+                        font-size: 18px;
+                        font-weight: 800;
+                        color: #fef08a;
+                        margin: 0;
+                        letter-spacing: 1px;
+                    }
+                    .sgt-quote-luxury .lux-sub-title {
+                        font-size: 10px;
+                        font-weight: 600;
+                        color: #d4d4d8;
+                        text-transform: uppercase;
+                        letter-spacing: 2px;
+                        margin-top: 3px;
+                    }
+                    .sgt-quote-luxury .badge-vip {
+                        display: inline-block;
+                        background: #eab308;
+                        color: #18181b;
+                        font-size: 11.5px;
+                        font-weight: 800;
+                        padding: 3px 12px;
+                        border-radius: 3px;
+                        letter-spacing: 0.5px;
+                    }
+                    /* Luxury Info Cards */
+                    .sgt-quote-luxury .lux-grid {
+                        width: 100%;
+                        border-collapse: collapse;
+                        margin-bottom: 14px;
+                        table-layout: fixed;
+                    }
+                    .sgt-quote-luxury .lux-card-left {
+                        width: 52%;
+                        vertical-align: top;
+                        background: #fffdf5;
+                        border: 1px solid #fef08a;
+                        padding: 8px 11px;
+                        border-radius: 4px;
+                    }
+                    .sgt-quote-luxury .lux-card-spacer {
+                        width: 3%;
+                    }
+                    .sgt-quote-luxury .lux-card-right {
+                        width: 45%;
+                        vertical-align: top;
+                        background: #fffdf5;
+                        border: 1px solid #fef08a;
+                        padding: 8px 11px;
+                        border-radius: 4px;
+                    }
+                    .sgt-quote-luxury .lux-card-head {
+                        font-size: 11px;
+                        font-weight: 700;
+                        color: #854d0e;
+                        text-transform: uppercase;
+                        padding-bottom: 4px;
+                        border-bottom: 1px solid #fde047;
+                        margin-bottom: 6px;
+                    }
+                    .sgt-quote-luxury .lux-row {
+                        margin-bottom: 3.5px;
+                        font-size: 10.5px;
+                    }
+                    /* Luxury Products Table */
+                    .sgt-quote-luxury .lux-table {
+                        width: 100%;
+                        border-collapse: collapse;
+                        margin-bottom: 12px;
+                        table-layout: fixed;
+                    }
+                    .sgt-quote-luxury .lux-table th {
+                        background: #18181b;
+                        color: #fef08a;
+                        font-size: 10.5px;
+                        font-weight: 700;
+                        text-align: center;
+                        padding: 7px 6px;
+                        border: 1px solid #27272a;
+                    }
+                    .sgt-quote-luxury .lux-table td {
+                        border: 1px solid #e4e4e7;
+                        padding: 6px 7px;
+                        vertical-align: middle;
+                        font-size: 10.5px;
+                    }
+                    .sgt-quote-luxury .lux-table tr:nth-child(even) {
+                        background: #fbfbfb;
+                    }
+                    .sgt-quote-luxury .lux-table tr {
+                        page-break-inside: avoid;
+                    }
+                    .sgt-quote-luxury .text-center { text-align: center; }
+                    .sgt-quote-luxury .text-right { text-align: right; }
+                    .sgt-quote-luxury .text-left { text-align: left; }
+                    .sgt-quote-luxury .lux-thumb {
+                        max-width: 38px;
+                        max-height: 38px;
+                        border-radius: 3px;
+                        border: 1px solid #fde047;
+                        display: block;
+                        margin: 0 auto;
+                    }
+                    .sgt-quote-luxury .lux-sku {
+                        display: inline-block;
+                        background: #fef9c3;
+                        color: #854d0e;
+                        font-size: 9px;
+                        font-weight: 700;
+                        padding: 1px 5px;
+                        border-radius: 2px;
+                    }
+                    .sgt-quote-luxury .lux-sec-row td {
+                        background: #27272a !important;
+                        color: #fef08a;
+                        font-weight: 700;
+                        padding: 6px 10px;
+                        border: 1px solid #3f3f46;
+                    }
+                    .sgt-quote-luxury .lux-note-row td {
+                        background: #ffffff !important;
+                        color: #71717a;
+                        font-style: italic;
+                    }
+                    /* Luxury Totals and QR */
+                    .sgt-quote-luxury .lux-fin-grid {
+                        width: 100%;
+                        border-collapse: collapse;
+                        margin-bottom: 12px;
+                        table-layout: fixed;
+                        page-break-inside: avoid;
+                    }
+                    .sgt-quote-luxury .lux-qr-card {
+                        background: #fffdf5;
+                        border: 1px solid #fef08a;
+                        border-radius: 4px;
+                        padding: 8px 10px;
+                        margin-bottom: 8px;
+                    }
+                    .sgt-quote-luxury .lux-words-card {
+                        background: #18181b;
+                        color: #fef08a;
+                        border-radius: 4px;
+                        padding: 7px 10px;
+                        font-size: 10.5px;
+                    }
+                    .sgt-quote-luxury .lux-totals {
+                        width: 100%;
+                        border-collapse: collapse;
+                    }
+                    .sgt-quote-luxury .lux-totals td {
+                        padding: 5px 8px;
+                        font-size: 11px;
+                        border-bottom: 1px solid #e4e4e7;
+                    }
+                    .sgt-quote-luxury .lux-grand td {
+                        background: #18181b !important;
+                        color: #fef08a !important;
+                        font-size: 13px !important;
+                        font-weight: 800 !important;
+                        border-bottom: 2px solid #ca8a04;
+                        padding: 8px 10px;
+                    }
+                    /* Luxury Terms */
+                    .sgt-quote-luxury .lux-terms {
+                        border: 1px solid #fef08a;
+                        background: #fffdf5;
+                        border-radius: 4px;
+                        padding: 9px 12px;
+                        margin-bottom: 14px;
+                        page-break-inside: avoid;
+                    }
+                    .sgt-quote-luxury .lux-terms-head {
+                        font-size: 11px;
+                        font-weight: 700;
+                        color: #854d0e;
+                        text-transform: uppercase;
+                        margin-bottom: 6px;
+                        border-bottom: 1px solid #fde047;
+                        padding-bottom: 3px;
+                    }
+                    .sgt-quote-luxury .lux-term-item {
+                        font-size: 10px;
+                        color: #3f3f46;
+                        margin-bottom: 4px;
+                    }
+                    /* Sign Box */
+                    .sgt-quote-luxury .lux-signs {
+                        width: 100%;
+                        border-collapse: collapse;
+                        table-layout: fixed;
+                        page-break-inside: avoid;
+                        margin-top: 8px;
+                    }
+                    .sgt-quote-luxury .lux-sign-box {
+                        width: 50%;
+                        vertical-align: top;
+                        text-align: center;
+                        padding: 0 15px;
+                    }
+                    .sgt-quote-luxury .lux-sign-ttl {
+                        font-size: 11.5px;
+                        font-weight: 700;
+                        color: #854d0e;
+                        text-transform: uppercase;
+                    }
+                    .sgt-quote-luxury .stamp-img {
+                        max-height: 55px;
+                        max-width: 110px;
+                        display: block;
+                        margin: -40px auto 10px auto;
+                    }
+                    .sgt-quote-luxury .lux-footer {
+                        border-top: 1px solid #ca8a04;
+                        padding-top: 6px;
+                        margin-top: 12px;
+                        font-size: 9px;
+                        color: #71717a;
+                        text-align: center;
+                    }
+                </style>
+
+                <!-- TOP BAR -->
+                <table class="lux-top-table">
+                    <tr>
+                        <td class="lux-brand-cell">
+                            <t t-if="o.company_id.sgt_quotation_logo">
+                                <img class="lux-logo" t-att-src="image_data_uri(o.company_id.sgt_quotation_logo)" alt="SaigonTrade Logo"/>
+                            </t>
+                            <t t-else="">
+                                <img class="lux-logo" src="/sgt_sale_quotation_advanced/static/src/img/saigon_trade_logo.png" alt="SaigonTrade Logo"/>
+                            </t>
+                        </td>
+                        <td class="lux-comp-cell">
+                            <div class="lux-comp-name">CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ SAIGONTRADE</div>
+                            <div>MST: <strong t-esc="o.company_id.sgt_tax_id or '0316889988'"/> • Hotline: <strong t-esc="o.company_id.sgt_hotline or '028.3910.8888'"/></div>
+                            <div>Trụ sở: <span t-esc="o.company_id.sgt_address or '37 Tôn Đức Thắng, P. Bến Nghé, Quận 1, TP.HCM'"/></div>
+                            <div>Email: <span t-esc="o.company_id.sgt_email or 'sales@saigontrade.vn'"/> • Website: <span t-esc="o.company_id.sgt_website or 'https://saigontrade.vn'"/></div>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- BANNER -->
+                <table class="lux-title-banner">
+                    <tr>
+                        <td>
+                            <h1 class="lux-main-title" t-esc="o.quotation_title or 'BẢNG BÁO GIÁ DỊCH VỤ &amp; THIẾT BỊ'"/>
+                            <div class="lux-sub-title" t-esc="o.quotation_subtitle or 'PREMIUM ENTERPRISE SALES QUOTATION'"/>
+                        </td>
+                        <td style="text-align: right;">
+                            <div style="margin-bottom: 4px;">
+                                <span class="badge-vip">★ VIP: <t t-esc="o.name"/> ★</span>
+                            </div>
+                            <div style="font-size: 9.5px; color: #d4d4d8;">
+                                Ngày lập: <strong style="color: #fef08a;" t-esc="o.date_order.strftime('%d/%m/%Y') if o.date_order else ''"/>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- 2-COL METADATA -->
+                <table class="lux-grid">
+                    <tr>
+                        <!-- Customer -->
+                        <td class="lux-card-left">
+                            <div class="lux-card-head">Quý Khách Hàng / Đối Tác Doanh Nghiệp</div>
+                            <div class="lux-row">
+                                <strong>Đơn vị: </strong>
+                                <span style="font-weight: 700; color: #18181b; font-size: 11.5px;" t-esc="o.partner_id.name"/>
+                            </div>
+                            <div class="lux-row" t-if="o.partner_id.vat">
+                                <strong>Mã số thuế: </strong><span t-esc="o.partner_id.vat"/>
+                            </div>
+                            <div class="lux-row" t-if="o.partner_id.contact_address">
+                                <strong>Địa chỉ: </strong><span t-esc="o.partner_id.contact_address"/>
+                            </div>
+                            <div class="lux-row">
+                                <t t-if="o.partner_id.phone">
+                                    <strong>Điện thoại: </strong><span t-esc="o.partner_id.phone"/>
+                                </t>
+                                <t t-if="o.partner_id.email">
+                                    <span style="margin-left: 8px;"><strong>Email: </strong><span t-esc="o.partner_id.email"/></span>
+                                </t>
+                            </div>
+                            <div class="lux-row" t-if="o.partner_id.contact_position">
+                                <strong>Đại diện liên hệ: </strong><span t-esc="o.partner_id.contact_position"/>
+                            </div>
+                        </td>
+                        <td class="lux-card-spacer"></td>
+                        <!-- Quotation Details -->
+                        <td class="lux-card-right">
+                            <div class="lux-card-head">Chi Tiết Báo Giá &amp; Quản Lý Dự Án</div>
+                            <div class="lux-row">
+                                <strong>Thời hạn hiệu lực: </strong>
+                                <span style="color: #b45309; font-weight: 700;" t-esc="o.validity_date.strftime('%d/%m/%Y') if o.validity_date else '30 ngày'"/>
+                            </div>
+                            <div class="lux-row">
+                                <strong>Đại diện kinh doanh: </strong><span style="font-weight: 600;" t-esc="o.user_id.name or 'Phòng Kinh Doanh'"/>
+                            </div>
+                            <div class="lux-row" t-if="o.salesperson_phone">
+                                <strong>Hotline Sales: </strong><span t-esc="o.salesperson_phone"/>
+                            </div>
+                            <div class="lux-row" t-if="o.salesperson_email">
+                                <strong>Email Sales: </strong><span t-esc="o.salesperson_email"/>
+                            </div>
+                            <div class="lux-row" t-if="o.payment_term_id">
+                                <strong>Phương thức TT: </strong><span t-esc="o.payment_term_id.name"/>
+                            </div>
+                            <div class="lux-row">
+                                <strong>Tiền tệ: </strong><span t-esc="o.currency_id.name or 'VND'"/> (<t t-esc="o.currency_id.symbol or '₫'"/>)
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- PRODUCTS TABLE -->
+                <table class="lux-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 5%;">STT</th>
+                            <t t-if="o.show_product_image">
+                                <th style="width: 8%;">Hình ảnh</th>
+                            </t>
+                            <th style="width: 35%;">Danh Mục Hàng Hóa &amp; Cấu Hình Kỹ Thuật</th>
+                            <th style="width: 8%;">ĐVT</th>
+                            <th style="width: 8%;">Số lượng</th>
+                            <th style="width: 13%;">Đơn giá (<t t-esc="o.currency_id.symbol or '₫'"/>)</th>
+                            <t t-if="o.show_discount_column">
+                                <th style="width: 7%;">CK (%)</th>
+                            </t>
+                            <t t-if="o.show_tax_column">
+                                <th style="width: 6%;">VAT</th>
+                            </t>
+                            <th style="width: 14%;">Thành tiền (<t t-esc="o.currency_id.symbol or '₫'"/>)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-set="idx" t-value="1"/>
+                        <t t-foreach="o.order_line" t-as="line">
+                            <t t-if="line.display_type == 'line_section'">
+                                <tr class="lux-sec-row">
+                                    <t t-set="colspan_val" t-value="5 + (1 if o.show_product_image else 0) + (1 if o.show_discount_column else 0) + (1 if o.show_tax_column else 0)"/>
+                                    <td t-att-colspan="colspan_val">
+                                        <span t-esc="line.name"/>
+                                    </td>
+                                </tr>
+                            </t>
+                            <t t-elif="line.display_type == 'line_note'">
+                                <tr class="lux-note-row">
+                                    <t t-set="colspan_val" t-value="5 + (1 if o.show_product_image else 0) + (1 if o.show_discount_column else 0) + (1 if o.show_tax_column else 0)"/>
+                                    <td t-att-colspan="colspan_val">
+                                        <span t-esc="line.name"/>
+                                    </td>
+                                </tr>
+                            </t>
+                            <t t-else="">
+                                <tr>
+                                    <td class="text-center">
+                                        <span t-esc="idx"/>
+                                        <t t-set="idx" t-value="idx + 1"/>
+                                    </td>
+                                    <t t-if="o.show_product_image">
+                                        <td class="text-center">
+                                            <t t-if="line.product_id and line.product_id.image_128">
+                                                <img class="lux-thumb" t-att-src="image_data_uri(line.product_id.image_128)" alt="Ảnh"/>
+                                            </t>
+                                            <t t-elif="line.product_template_id and line.product_template_id.image_128">
+                                                <img class="lux-thumb" t-att-src="image_data_uri(line.product_template_id.image_128)" alt="Ảnh"/>
+                                            </t>
+                                            <t t-else="">
+                                                <span style="color:#cbd5e1; font-size:9px;">-</span>
+                                            </t>
+                                        </td>
+                                    </t>
+                                    <td class="text-left">
+                                        <div style="font-weight: 700; color: #18181b;" t-esc="line.product_id.name if line.product_id else line.name"/>
+                                        <t t-if="o.show_product_code and line.product_id and line.product_id.default_code">
+                                            <span class="lux-sku">Mã: <t t-esc="line.product_id.default_code"/></span>
+                                        </t>
+                                        <t t-if="line.product_id and line.product_id.product_tmpl_id.quotation_description">
+                                            <div style="font-size: 9.5px; color: #71717a; margin-top: 2px;" t-esc="line.product_id.product_tmpl_id.quotation_description"/>
+                                        </t>
+                                        <t t-elif="line.name and line.product_id and line.name != line.product_id.name">
+                                            <div style="font-size: 9.5px; color: #71717a; margin-top: 2px;" t-esc="line.name"/>
+                                        </t>
+                                    </td>
+                                    <td class="text-center"><span t-esc="line.product_uom_id.name if line.product_uom_id else ''"/></td>
+                                    <td class="text-center" style="font-weight: 700;"><span t-esc="int(line.product_uom_qty) if line.product_uom_qty.is_integer() else line.product_uom_qty"/></td>
+                                    <td class="text-right"><span t-esc="'{0:,.0f}'.format(line.price_unit) if o.currency_id.name == 'VND' else '{0:,.2f}'.format(line.price_unit)"/></td>
+                                    <t t-if="o.show_discount_column">
+                                        <td class="text-center">
+                                            <t t-if="line.discount"><span style="color: #b45309; font-weight: 700;" t-esc="str(int(line.discount) if line.discount.is_integer() else line.discount) + '%'"/></t>
+                                            <t t-else=""><span style="color: #a1a1aa;">-</span></t>
+                                        </td>
+                                    </t>
+                                    <t t-if="o.show_tax_column">
+                                        <td class="text-center">
+                                            <span t-esc="line.tax_display_text or '0%'"/>
+                                        </td>
+                                    </t>
+                                    <td class="text-right" style="font-weight: 700; color: #854d0e;">
+                                        <span t-esc="'{0:,.0f}'.format(line.price_subtotal) if o.currency_id.name == 'VND' else '{0:,.2f}'.format(line.price_subtotal)"/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </t>
+                    </tbody>
+                </table>
+
+                <!-- TOTALS and QR -->
+                <table class="lux-fin-grid">
+                    <tr>
+                        <td style="width: 55%; vertical-align: top; padding-right: 12px;">
+                            <div class="lux-qr-card">
+                                <table style="width: 100%; border-collapse: collapse;">
+                                    <tr>
+                                        <td style="width: 80px; vertical-align: middle;">
+                                            <t t-if="o.qr_code_image">
+                                                <img style="width: 72px; height: 72px; display: block;" t-att-src="image_data_uri(o.qr_code_image)" alt="QR Code"/>
+                                            </t>
+                                        </td>
+                                        <td style="vertical-align: middle; padding-left: 8px;">
+                                            <div style="font-weight: 700; color: #854d0e; font-size: 10.5px;">
+                                                📱 Quét mã QR Tra cứu / Thanh toán
+                                            </div>
+                                            <div style="font-size: 9.5px; color: #52525b; margin-top: 2px;">
+                                                <t t-if="o.qr_code_type == 'portal'">Quét mã QR để mở báo giá bảo mật trên Cổng Khách Hàng VIP SaigonTrade.</t>
+                                                <t t-elif="o.qr_code_type == 'vietqr'">Quét mã VietQR chuyển khoản thanh toán nhanh 24/7.</t>
+                                                <t t-else="">Mã xác thực chữ ký điện tử và tính toàn vẹn của báo giá.</t>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="lux-words-card">
+                                <strong style="color: #fef08a;">Số tiền viết bằng chữ: </strong>
+                                <span style="font-style: italic; font-weight: 700;" t-esc="o.amount_to_words or ''"/>
+                            </div>
+                        </td>
+                        <td style="width: 45%; vertical-align: top;">
+                            <table class="lux-totals">
+                                <tr>
+                                    <td>Cộng tiền hàng (chưa VAT):</td>
+                                    <td class="text-right" style="font-weight: 700;">
+                                        <span t-esc="'{0:,.0f}'.format(o.amount_untaxed) if o.currency_id.name == 'VND' else '{0:,.2f}'.format(o.amount_untaxed)"/> <t t-esc="o.currency_id.symbol or '₫'"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Tiền thuế GTGT (VAT):</td>
+                                    <td class="text-right" style="font-weight: 700;">
+                                        <span t-esc="'{0:,.0f}'.format(o.amount_tax) if o.currency_id.name == 'VND' else '{0:,.2f}'.format(o.amount_tax)"/> <t t-esc="o.currency_id.symbol or '₫'"/>
+                                    </td>
+                                </tr>
+                                <tr class="lux-grand">
+                                    <td>TỔNG THANH TOÁN (VNĐ):</td>
+                                    <td class="text-right">
+                                        <span t-esc="'{0:,.0f}'.format(o.amount_total) if o.currency_id.name == 'VND' else '{0:,.2f}'.format(o.amount_total)"/> <t t-esc="o.currency_id.symbol or '₫'"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- TERMS -->
+                <div class="lux-terms">
+                    <div class="lux-terms-head">👑 ĐIỀU KHOẢN HỢP ĐỒNG &amp; CAM KẾT DỊCH VỤ VIP</div>
+                    <div class="lux-term-item"><strong>1. Hiệu lực báo giá: </strong> Cam kết mức giá ưu đãi đến hết ngày <strong style="color: #854d0e;" t-esc="o.validity_date.strftime('%d/%m/%Y') if o.validity_date else '30 ngày'"/>.</div>
+                    <div class="lux-term-item"><strong>2. Tiến độ bàn giao: </strong> <span t-esc="o.delivery_lead_time or 'Ưu tiên bàn giao siêu tốc trong vòng 03 - 07 ngày làm việc'"/>.</div>
+                    <div class="lux-term-item"><strong>3. Địa điểm lắp đặt: </strong> <span t-esc="o.delivery_location or 'Bàn giao, kiểm thử và hướng dẫn vận hành trực tiếp tại hiện trường'"/>.</div>
+                    <div class="lux-term-item"><strong>4. Phương thức thanh toán: </strong> <span t-esc="o.payment_schedule or 'Tạm ứng 50% khi ký kết, 50% còn lại sau khi ký Biên bản nghiệm thu'"/>.</div>
+                    <div class="lux-term-item">
+                        <strong>5. Tài khoản thụ hưởng: </strong>
+                        Ngân hàng <strong t-esc="o.bank_name or 'Vietcombank'"/> | Số TK: <strong style="color: #854d0e; font-size: 11px;" t-esc="o.bank_account_number or '0071009988999'"/> | Chủ TK: <strong t-esc="o.bank_account_holder or 'CONG TY TNHH TMDV SAIGONTRADE'"/>.
+                    </div>
+                    <div class="lux-term-item"><strong>6. Đặc quyền bảo hành &amp; SLA: </strong> <span t-esc="o.warranty_policy or 'Bảo hành chính hãng 24 tháng. Đội ngũ chuyên gia hỗ trợ kỹ thuật On-site 24/7'"/>.</div>
+                    <t t-if="o.custom_terms">
+                        <div style="margin-top: 4px; font-size: 9.5px; color: #52525b;" t-out="o.custom_terms"/>
+                    </t>
+                </div>
+
+                <!-- SIGNATURES -->
+                <table class="lux-signs">
+                    <tr>
+                        <td class="lux-sign-box">
+                            <div class="lux-sign-ttl">ĐẠI DIỆN KHÁCH HÀNG VIP</div>
+                            <div style="font-size: 9.5px; color: #71717a; font-style: italic; margin-bottom: 50px;">(Ký, ghi rõ họ tên và đóng dấu)</div>
+                            <div style="font-weight: 700; color: #18181b;"><t t-esc="o.partner_id.name"/></div>
+                            <div style="font-size: 9.5px; color: #71717a;"><t t-esc="o.partner_id.contact_position or 'Đại diện có thẩm quyền'"/></div>
+                        </td>
+                        <td class="lux-sign-box">
+                            <div class="lux-sign-ttl">ĐẠI DIỆN SAIGONTRADE CORP</div>
+                            <div style="font-size: 9.5px; color: #71717a; font-style: italic; margin-bottom: 50px;">(Ký, ghi rõ họ tên và đóng dấu)</div>
+                            <t t-if="o.company_id.sgt_stamp_signature_image">
+                                <img class="stamp-img" t-att-src="image_data_uri(o.company_id.sgt_stamp_signature_image)" alt="Dấu mộc"/>
+                            </t>
+                            <div style="font-weight: 700; color: #18181b;"><t t-esc="o.company_representative_name or 'Nguyễn Tấn Nghĩa'"/></div>
+                            <div style="font-size: 9.5px; color: #71717a;"><t t-esc="o.company_representative_title or 'Tổng Giám Đốc'"/></div>
+                        </td>
+                    </tr>
+                </table>
+
+                <div class="lux-footer">
+                    SaigonTrade VIP Corporate Solutions • Tòa nhà Saigon Trade Center, 37 Tôn Đức Thắng, Quận 1, TP.HCM • Hotline: 028.3910.8888
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

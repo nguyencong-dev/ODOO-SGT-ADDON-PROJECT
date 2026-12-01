@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_crm_analytics_dashboard" model="ir.actions.client">
+        <field name="name">CRM Sales Dashboard</field>
+        <field name="tag">sgt_crm_analytics.Dashboard</field>
+    </record>
+
+    <menuitem
+        id="menu_crm_analytics_root"
+        name="CRM Analytics"
+        sequence="45"
+        groups="base.group_user"
+    />
+    <menuitem
+        id="menu_crm_analytics_dashboard"
+        name="Sales Dashboard"
+        parent="menu_crm_analytics_root"
+        action="action_crm_analytics_dashboard"
+        sequence="10"
+    />
+</odoo>

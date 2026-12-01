@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Thêm Smart button và Tab KPI vào CRM Team Form -->
+    <record id="view_crm_team_form_inherit_kpi" model="ir.ui.view">
+        <field name="name">crm.team.form.inherit.kpi</field>
+        <field name="model">crm.team</field>
+        <field name="inherit_id" ref="sales_team.crm_team_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Smart button -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_team_kpis" type="object" class="oe_stat_button" icon="fa-line-chart">
+                    <field name="kpi_count" widget="statinfo" string="Chỉ tiêu KPI"/>
+                </button>
+            </xpath>
+
+            <!-- Thêm tab KPI vào Notebook -->
+            <xpath expr="//notebook" position="inside">
+                <page string="🎯 Chỉ tiêu KPI Đội ngũ" name="sales_kpi">
+                    <group>
+                        <group string="Tiến độ Tháng hiện tại">
+                            <field name="current_month_kpi_target" widget="monetary"/>
+                            <field name="current_month_kpi_actual" widget="monetary"/>
+                            <field name="current_month_kpi_rate" widget="progressbar"/>
+                        </group>
+                    </group>
+                    <field name="kpi_ids" readonly="1">
+                        <list decoration-danger="kpi_status == 'danger'"
+                              decoration-warning="kpi_status == 'warning'"
+                              decoration-info="kpi_status == 'on_track'"
+                              decoration-success="kpi_status in ('achieved', 'exceeded')">
+                            <field name="rank_team" string="Hạng Phòng ban" widget="badge" decoration-warning="rank_team == 1"/>
+                            <field name="revenue_tier" string="Khung KPI" widget="badge"/>
+                            <field name="user_id"/>
+                            <field name="period_month"/>
+                            <field name="period_year"/>
+                            <field name="target_revenue" widget="monetary"/>
+                            <field name="actual_revenue" widget="monetary"/>
+                            <field name="revenue_achievement_rate" widget="progressbar"/>
+                            <field name="kpi_status" widget="badge"/>
+                            <field name="currency_id" column_invisible="True"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+

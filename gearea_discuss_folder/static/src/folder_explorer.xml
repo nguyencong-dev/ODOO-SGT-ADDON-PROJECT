@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="gearea_discuss_folder.ChannelFolderExplorer">
+        <Dialog size="'xl'" footer="false" title="'Kho thư mục: ' + props.thread.displayName" bodyClass="'p-0'" contentClass="'o-sgt-folder-dialog'">
+        <div class="o-sgt-folder-explorer d-flex flex-column" t-key="props.thread.id">
+            <div class="o-sgt-folder-toolbar d-flex align-items-center gap-2 p-2 border-bottom">
+                <i class="fa fa-folder-open text-warning"/>
+                <strong class="text-truncate flex-grow-1" t-esc="props.thread.displayName"/>
+                <button class="btn btn-sm btn-outline-secondary" title="Làm mới" t-on-click="() => this.load()"><i class="fa fa-refresh"/></button>
+                <button class="btn btn-sm btn-outline-secondary" t-on-click="() => this.toggleTrash()"><i t-att-class="state.showTrash ? 'fa fa-arrow-left me-1' : 'fa fa-trash-o me-1'"/><t t-esc="state.showTrash ? 'Quay lại' : 'Thùng rác'"/></button>
+                <button t-if="!state.showTrash and state.canManage" class="btn btn-sm btn-primary" t-on-click="() => this.openFolderForm()"><i class="fa fa-folder-o me-1"/>Thư mục mới</button>
+                <button t-if="!state.showTrash and state.selectedId" class="btn btn-sm btn-primary" t-on-click="() => this.openItemForm()"><i class="fa fa-plus me-1"/>Thêm tài liệu</button>
+            </div>
+            <div t-if="!state.showTrash" class="o-sgt-folder-breadcrumb d-flex align-items-center gap-1 px-3 py-2 border-bottom overflow-auto">
+                <button class="btn btn-link btn-sm p-0 text-nowrap" t-on-click="() => this.selectFolder(null)"><i class="fa fa-home me-1"/>Thư mục gốc</button>
+                <t t-foreach="path" t-as="folder" t-key="folder.id">
+                    <i class="fa fa-angle-right text-muted mx-1"/>
+                    <button class="btn btn-link btn-sm p-0 text-nowrap" t-on-click="() => this.selectFolder(folder.id)" t-esc="folder.name"/>
+                </t>
+            </div>
+            <div class="o-sgt-folder-body d-flex flex-grow-1 overflow-hidden">
+                <aside t-if="!state.showTrash" class="o-sgt-folder-tree border-end overflow-auto p-2">
+                    <button class="o-sgt-folder-tree-row btn btn-sm w-100 text-start d-flex align-items-center gap-1" t-att-class="{ 'active': !state.selectedId }" t-on-click="() => this.selectFolder(null)"><i class="fa fa-folder-open text-warning me-1"/>Thư mục gốc</button>
+                    <t t-foreach="folderRows" t-as="folder" t-key="folder.id">
+                        <div class="o-sgt-folder-tree-row d-flex align-items-center" t-att-class="{ 'active': state.selectedId === folder.id }" t-att-style="'padding-left: ' + (folder.depth * 16 + 4) + 'px'">
+                            <button class="btn btn-sm p-0 o-sgt-folder-chevron" t-on-click="() => this.toggleFolder(folder.id)" t-att-title="folder.hasChildren ? 'Thu gọn / Mở rộng' : ''">
+                                <i t-if="folder.hasChildren" t-att-class="state.expanded[folder.id] ? 'fa fa-caret-down' : 'fa fa-caret-right'"/>
+                            </button>
+                            <button class="btn btn-sm text-start text-truncate flex-grow-1" t-on-click="() => this.selectFolder(folder.id)"><i class="fa fa-folder text-warning me-2"/><t t-esc="folder.name"/></button>
+                        </div>
+                    </t>
+                </aside>
+                <main class="o-sgt-folder-files flex-grow-1 overflow-auto p-3">
+                    <div t-if="state.loading" class="text-muted text-center p-4"><i class="fa fa-spinner fa-spin me-2"/>Đang tải...</div>
+                    <t t-else="">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <h5 class="m-0 text-truncate flex-grow-1" t-esc="state.showTrash ? 'Thùng rác' : (selectedFolder?.name || 'Thư mục gốc')"/>
+                            <button t-if="!state.showTrash and state.canManage and selectedFolder" class="btn btn-sm btn-outline-secondary" t-on-click="() => this.openFolderForm(state.selectedId)"><i class="fa fa-pencil me-1"/>Sửa thư mục</button>
+                        </div>
+                        <div t-if="!visibleFolders.length and !visibleItems.length" class="o-sgt-folder-empty text-center text-muted p-4"><i class="fa fa-folder-open-o fa-3x d-block mb-2"/><t t-esc="state.showTrash ? 'Thùng rác đang trống.' : 'Thư mục này chưa có nội dung.'"/></div>
+                        <div t-if="!state.showTrash" class="o-sgt-folder-grid">
+                            <button t-foreach="visibleFolders" t-as="folder" t-key="folder.id" class="o-sgt-folder-tile btn text-start border rounded p-3" t-on-click="() => this.selectFolder(folder.id)">
+                                <i class="fa fa-folder fa-2x text-warning d-block mb-2"/>
+                                <span class="d-block text-truncate fw-semibold" t-esc="folder.name"/>
+                                <small class="text-muted"><t t-esc="folder.item_count"/> tài liệu</small>
+                            </button>
+                            <div t-foreach="visibleItems" t-as="item" t-key="item.id" class="o-sgt-folder-tile o-sgt-folder-file border rounded p-3 d-flex flex-column" role="button" tabindex="0" t-on-click="() => this.previewItem(item)" t-on-keydown="(ev) => this.onItemKeydown(ev, item)">
+                                <button class="o-sgt-folder-properties btn btn-sm btn-light align-self-end" title="Properties" aria-label="Xem thông tin file" t-on-click.stop="() => this.showProperties(item)"><i class="fa fa-ellipsis-v"/></button>
+                                <img t-if="item.item_type === 'image' and item.attachment_id" t-att-src="'/web/image/' + item.attachment_id[0]" class="o-sgt-folder-thumbnail mb-2" alt="Ảnh tài liệu"/>
+                                <i t-else="" t-att-class="item.item_type === 'drive_link' ? 'fa fa-link text-primary' : (item.item_type === 'content' ? 'fa fa-file-text-o text-info' : 'fa fa-file-o text-primary')" class="fa-2x mb-2"/>
+                                <span class="d-block text-truncate fw-semibold" t-esc="item.name"/>
+                                <small class="text-muted mt-auto" t-esc="item.item_type === 'drive_link' ? 'Google Drive' : (item.file_size_human || (item.item_type === 'content' ? 'Bài viết' : ''))"/>
+                                <button t-if="item.attachment_id and item.item_type !== 'drive_link'" class="btn btn-sm btn-outline-secondary mt-2" t-on-click.stop="() => this.downloadItem(item)"><i class="fa fa-download me-1"/>Tải về</button>
+                                <button t-if="item.item_type === 'drive_link'" class="btn btn-sm btn-outline-primary mt-2" t-on-click.stop="() => this.previewItem(item)"><i class="fa fa-external-link me-1"/>Mở Drive</button>
+                            </div>
+                        </div>
+                        <div t-else="" class="o-sgt-folder-grid">
+                            <div t-foreach="visibleItems" t-as="item" t-key="item.id" class="o-sgt-folder-tile border rounded p-3 d-flex flex-column gap-2">
+                                <i class="fa fa-file-o fa-2x text-muted"/>
+                                <strong class="text-truncate" t-esc="item.name"/>
+                                <small class="text-muted">Thư mục: <t t-esc="item.folder_id?.[1] || '—'"/></small>
+                                <small class="text-muted">Người xóa: <t t-esc="item.deleted_by_id?.[1] || '—'"/></small>
+                                <button t-if="item.can_delete" class="btn btn-sm btn-outline-primary mt-auto" t-on-click="() => this.restoreItem(item)"><i class="fa fa-undo me-1"/>Khôi phục</button>
+                                <button t-if="state.canPurge" class="btn btn-sm btn-outline-danger" t-on-click="() => this.confirmDeletePermanently(item)"><i class="fa fa-trash me-1"/>Xóa vĩnh viễn</button>
+                            </div>
+                        </div>
+                    </t>
+                </main>
+            </div>
+        </div>
+        </Dialog>
+    </t>
+</templates>

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. List View cho Đợt chi trả hoa hồng -->
+    <record id="view_commission_settlement_list" model="ir.ui.view">
+        <field name="name">commission.settlement.list</field>
+        <field name="model">commission.settlement</field>
+        <field name="arch" type="xml">
+            <list string="Đợt chi trả hoa hồng"
+                  decoration-info="state == 'draft'"
+                  decoration-warning="state == 'confirmed'"
+                  decoration-success="state == 'paid'"
+                  decoration-muted="state == 'cancel'">
+                <field name="name"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="salesperson_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="record_count"/>
+                <field name="total_base_amount" widget="monetary" sum="Tổng doanh thu" options="{'currency_field': 'currency_id'}"/>
+                <field name="total_commission" widget="monetary" sum="Tổng chi trả" options="{'currency_field': 'currency_id'}"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state == 'confirmed'"
+                       decoration-success="state == 'paid'"
+                       decoration-danger="state == 'cancel'"/>
+                <field name="currency_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- 2. Form View cho Đợt chi trả hoa hồng -->
+    <record id="view_commission_settlement_form" model="ir.ui.view">
+        <field name="name">commission.settlement.form</field>
+        <field name="model">commission.settlement</field>
+        <field name="arch" type="xml">
+            <form string="Đợt chi trả hoa hồng">
+                <header>
+                    <button name="action_fetch_approved_records" string="Lấy hoa hồng đã duyệt" type="object"
+                            class="btn-primary" icon="fa-download" invisible="state != 'draft'"/>
+                    <button name="action_confirm" string="Xác nhận đợt chi trả" type="object"
+                            class="btn-info" invisible="state != 'draft'"/>
+                    <button name="action_pay" string="Hoàn tất chi trả thực tế" type="object"
+                            class="btn-success" invisible="state != 'confirmed'"
+                            groups="sgt_commission.group_commission_admin"
+                            confirm="Hệ thống sẽ chuyển tất cả bản ghi hoa hồng trong đợt này sang trạng thái ĐÃ CHI TRẢ. Bạn có chắc chắn không?"/>
+                    <button name="action_draft" string="Đưa về dự thảo" type="object"
+                            invisible="state not in ('confirmed', 'cancel')"/>
+                    <button name="action_cancel" string="Hủy đợt" type="object"
+                            invisible="state in ('paid', 'cancel')"
+                            confirm="Hủy đợt chi trả sẽ giải phóng các bản ghi hoa hồng để đưa vào đợt khác. Tiếp tục?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Mã đợt chi trả"/>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Thời gian &amp; Đối tượng áp dụng">
+                            <field name="date_start" readonly="state != 'draft'"/>
+                            <field name="date_end" readonly="state != 'draft'"/>
+                            <field name="salesperson_id" widget="many2one_avatar_user" readonly="state != 'draft'"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group string="Tổng hợp thanh toán">
+                            <field name="record_count"/>
+                            <field name="total_base_amount" widget="monetary"/>
+                            <field name="total_commission" widget="monetary" class="fs-4 fw-bold text-success"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Danh sách hoa hồng trong đợt" name="records">
+                            <field name="record_ids" readonly="state in ('paid', 'cancel')">
+                                <list string="Chi tiết hoa hồng">
+                                    <field name="name"/>
+                                    <field name="date"/>
+                                    <field name="salesperson_id"/>
+                                    <field name="source_type"/>
+                                    <field name="amount" widget="monetary" sum="Tổng DS"/>
+                                    <field name="commission_rate"/>
+                                    <field name="commission_value" widget="monetary" sum="Tổng HH"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Ghi chú" name="note">
+                            <field name="note" placeholder="Nhập ghi chú cho đợt chi trả..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- 3. Action Đợt chi trả -->
+    <record id="action_commission_settlement" model="ir.actions.act_window">
+        <field name="name">Đợt chi trả hoa hồng</field>
+        <field name="res_model">commission.settlement</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo đợt chi trả hoa hồng theo tháng hoặc quý!
+            </p>
+            <p>
+                Gom toàn bộ hoa hồng đã được phê duyệt trong kỳ để hoàn tất thanh toán cho đội ngũ Sales.
+            </p>
+        </field>
+    </record>
+</odoo>
+

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="weekly_report_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="payload" t-value="report_data[o.id]"/>
+                <t t-call="web.basic_layout">
+                    <div class="page gearea-report">
+                        <style type="text/css">
+                            .gearea-report { font-family: 'DejaVu Sans', Arial, sans-serif; color: #161616; font-size: 12px; }
+                            .gearea-report .topline { display: table; width: 100%; margin-bottom: 22px; }
+                            .gearea-report .topline-logo, .gearea-report .topline-date { display: table-cell; vertical-align: top; }
+                            .gearea-report .topline-date { text-align: right; }
+                            .gearea-report .brand-logo { display: inline-block; width: 124px; height: auto; }
+                            .gearea-report .place-date { color: #b51d1d; font-size: 10px; font-style: italic; }
+                            .gearea-report h1 { text-align: center; font-size: 20px; font-weight: 700; margin: 0 0 14px; }
+                            .gearea-report .meta p { margin: 0 0 6px; }
+                            .gearea-report h2 { font-size: 17px; font-weight: 700; margin: 28px 0 12px; page-break-after: avoid; }
+                            .gearea-report table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+                            .gearea-report thead { display: table-header-group; }
+                            .gearea-report tr { page-break-inside: avoid; }
+                            .gearea-report th, .gearea-report td { border: 1px solid #bfc4c9; padding: 8px 9px; vertical-align: top; overflow-wrap: break-word; word-wrap: break-word; }
+                            .gearea-report th { background: #c9daf4; font-weight: 700; text-align: center; }
+                            .gearea-report .center { text-align: center; }
+                            .gearea-report .contact-info { white-space: pre-line; }
+                            .gearea-report .group-link { color: #087842; text-decoration: underline; }
+                            .gearea-report .verification { display: block; max-width: 100%; max-height: 130px; margin: auto; }
+                            .gearea-report .muted { color: #777; }
+                            .gearea-report .section-two { page-break-before: always; }
+                        </style>
+
+                        <div class="topline">
+                            <div class="topline-logo">
+                                <img class="brand-logo" src="/gearea_weekly_report/static/img/saigon_trade_logo.png" alt="Saigon Trade"/>
+                            </div>
+                            <div class="topline-date">
+                                <span class="place-date">Ho Chi Minh City, <t t-esc="payload['generated_date']"/></span>
+                            </div>
+                        </div>
+                        <h1>WEEKLY OPERATIONAL &amp; PERFORMANCE REPORT - WEEK <t t-esc="payload['week_number']"/></h1>
+                        <div class="meta">
+                            <p><strong>Project / Client:</strong> GEAREA</p>
+                            <p><strong>Reporting Period:</strong> From [<t t-esc="o.start_date.strftime('%d/%m/%Y')"/>] to [<t t-esc="o.end_date.strftime('%d/%m/%Y')"/>]</p>
+                            <p><strong>Executed By:</strong> Saigon Trade (SGT)</p>
+                        </div>
+
+                        <h2>I. KEY PERFORMANCE INDICATORS (SUMMARY)</h2>
+                        <table class="kpi-table">
+                            <colgroup>
+                                <col style="width: 6%;"/>
+                                <col style="width: 33%;"/>
+                                <col style="width: 20%;"/>
+                                <col style="width: 20%;"/>
+                                <col style="width: 21%;"/>
+                            </colgroup>
+                            <thead>
+                                <tr>
+                                    <th>No.</th><th>Metric</th><th>Weekly Total</th><th>Monthly Total</th><th>Cumulative Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="payload['kpis']" t-as="kpi">
+                                    <td class="center"><t t-esc="kpi_index + 1"/></td>
+                                    <td><t t-esc="kpi[0]"/></td>
+                                    <td class="center"><t t-esc="kpi[1]"/></td>
+                                    <td class="center"><t t-esc="kpi[2]"/></td>
+                                    <td class="center"><t t-esc="kpi[3]"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p class="muted">Date filter: deal creation date. Connected and Won totals use each deal's current status.</p>
+                        <p class="muted" t-if="payload['kpi_notice']"><t t-esc="payload['kpi_notice']"/></p>
+
+                        <div class="section-two">
+                            <h2>II. MATCHMAKING (MM) CLIENT LIST &amp; GROUP VERIFICATION</h2>
+                            <table class="mm-table">
+                                <colgroup>
+                                    <col style="width: 5%;"/>
+                                    <col style="width: 19%;"/>
+                                    <col style="width: 15%;"/>
+                                    <col style="width: 20%;"/>
+                                    <col style="width: 20%;"/>
+                                    <col style="width: 21%;"/>
+                                </colgroup>
+                                <thead>
+                                    <tr>
+                                        <th>No.</th><th>Client / Company Name</th><th>Contact Person</th>
+                                        <th>Information</th><th>Group Link</th><th>Image</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="payload['matchmaking_lines']" t-as="line">
+                                        <td class="center"><t t-esc="line_index + 1"/></td>
+                                        <td><t t-esc="line['company_name'] or '-'"/></td>
+                                        <td><t t-esc="line['contact_name'] or '-'"/></td>
+                                        <td class="contact-info"><t t-esc="line['contact_information'] or '-'"/></td>
+                                        <td>
+                                            <t t-if="line['group_url']">
+                                                <a class="group-link" t-att-href="line['group_url']"><t t-esc="line['group_url']"/></a>
+                                            </t>
+                                            <t t-else=""><span class="muted">-</span></t>
+                                        </td>
+                                        <td>
+                                            <t t-if="line['image_data_uri']">
+                                                <img class="verification" t-att-src="line['image_data_uri']" alt="Group verification"/>
+                                            </t>
+                                            <t t-else=""><span class="muted">-</span></t>
+                                        </td>
+                                    </tr>
+                                    <tr t-if="not payload['matchmaking_lines']">
+                                        <td colspan="6" class="center muted"><t t-esc="payload['mm_notice'] or 'No opportunities were won in the selected period.'"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

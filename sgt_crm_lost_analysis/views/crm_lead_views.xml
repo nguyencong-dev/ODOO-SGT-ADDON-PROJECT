@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit Lead Form View -->
+    <record id="crm_lead_view_form_inherit_lost_analysis" model="ir.ui.view">
+        <field name="name">crm.lead.form.inherit.lost.analysis</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='lost_reason_id']" position="attributes">
+                <attribute name="invisible">active</attribute>
+            </xpath>
+            <xpath expr="//field[@name='lost_reason_id']" position="after">
+                <field name="lost_category_id" invisible="active" options="{'no_open': False}" widget="badge"/>
+                <field name="competitor_id" invisible="active"/>
+                <field name="lost_event" invisible="active"/>
+                <field name="lost_feedback_notes" invisible="active" placeholder="Ghi chú chi tiết lý do đóng deal hụt..."/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit Search View -->
+    <record id="crm_lead_view_search_inherit_lost_analysis" model="ir.ui.view">
+        <field name="name">crm.lead.search.inherit.lost.analysis</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.view_crm_case_opportunities_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='filter_won_status_lost']" position="after">
+                <filter string="Lost Thua Đối thủ" name="lost_to_competitor" domain="[('active', '=', False), ('probability', '=', 0), ('competitor_id', '!=', False)]"/>
+                <filter string="Lost do Giá cao" name="lost_price" domain="[('active', '=', False), ('probability', '=', 0), ('lost_category_id.code', '=', 'price')]"/>
+            </xpath>
+            <xpath expr="//filter[@name='lostreason']" position="after">
+                <filter string="Nhóm nguyên nhân (Lost Category)" name="groupby_lost_category" context="{'group_by': 'lost_category_id'}"/>
+                <filter string="Đối thủ cạnh tranh (Competitor)" name="groupby_competitor" context="{'group_by': 'competitor_id'}"/>
+                <filter string="Sự kiện / Event" name="groupby_lost_event" context="{'group_by': 'lost_event'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Dedicated Pivot View for Lost Deals -->
+    <record id="crm_lead_view_pivot_lost_analysis" model="ir.ui.view">
+        <field name="name">crm.lead.pivot.lost.analysis</field>
+        <field name="model">crm.lead</field>
+        <field name="arch" type="xml">
+            <pivot string="Lost Deal Analysis" sample="1">
+                <field name="lost_reason_id" type="row"/>
+                <field name="lost_category_id" type="row"/>
+                <field name="competitor_id" type="row"/>
+                <field name="date_closed" interval="month" type="col"/>
+                <field name="expected_revenue" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Dedicated Graph View for Lost Deals -->
+    <record id="crm_lead_view_graph_lost_analysis" model="ir.ui.view">
+        <field name="name">crm.lead.graph.lost.analysis</field>
+        <field name="model">crm.lead</field>
+        <field name="arch" type="xml">
+            <graph string="Lost Deals Breakdown" sample="1" type="bar">
+                <field name="lost_reason_id"/>
+                <field name="expected_revenue" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Dedicated List View for Lost Deals -->
+    <record id="crm_lead_view_list_lost_analysis" model="ir.ui.view">
+        <field name="name">crm.lead.list.lost.analysis</field>
+        <field name="model">crm.lead</field>
+        <field name="arch" type="xml">
+            <list string="Lost Deals" decoration-muted="1">
+                <field name="name" string="Deal / Cơ hội"/>
+                <field name="partner_id" string="Khách hàng"/>
+                <field name="user_id" string="Salesperson" widget="many2one_avatar_user"/>
+                <field name="expected_revenue" string="Doanh thu mất" widget="monetary" options="{'currency_field': 'company_currency'}" sum="Total Lost"/>
+                <field name="company_currency" column_invisible="1"/>
+                <field name="lost_reason_id" string="Lý do Lost"/>
+                <field name="lost_category_id" string="Nhóm nguyên nhân" widget="badge"/>
+                <field name="competitor_id" string="Đối thủ"/>
+                <field name="source_id" string="Nguồn"/>
+                <field name="lost_event" string="Sự kiện" optional="show"/>
+                <field name="date_closed" string="Ngày đóng" widget="date"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Action for Pivot, Graph, List -->
+    <record id="action_crm_lost_deal_pivot_report" model="ir.actions.act_window">
+        <field name="name">Báo cáo Lost Deal (Pivot &amp; Graph)</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">pivot,graph,list,form</field>
+        <field name="search_view_id" ref="crm.view_crm_case_opportunities_filter"/>
+        <field name="domain">[('active', '=', False), ('probability', '=', 0)]</field>
+        <field name="context">{
+            'default_type': 'opportunity',
+            'search_default_filter_won_status_lost': 1,
+            'search_default_lostreason': 1,
+            'pivot_measures': ['expected_revenue', '__count'],
+            'pivot_row_groupby': ['lost_reason_id', 'lost_category_id'],
+            'pivot_column_groupby': ['date_closed:month']
+        }</field>
+        <field name="view_ids" eval="[
+            (5, 0, 0),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('crm_lead_view_pivot_lost_analysis')}),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('crm_lead_view_graph_lost_analysis')}),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('crm_lead_view_list_lost_analysis')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('crm.crm_lead_view_form')}),
+        ]"/>
+    </record>
+</odoo>

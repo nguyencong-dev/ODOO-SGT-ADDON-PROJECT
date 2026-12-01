@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="ai_crm_agent.Dashboard">
+        <div class="o_action ai-crm-dashboard">
+            <div class="o_content p-4">
+                <div class="container-fluid" style="max-width: 1280px;">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h2 class="mb-1">AI CRM Agent Dashboard</h2>
+                        <p class="text-muted mb-0">Extraction throughput, CRM conversion, and AI resource consumption</p>
+                    </div>
+                    <button type="button" class="btn btn-outline-primary btn-sm" t-on-click="refresh" t-att-disabled="state.loading">
+                        <i class="fa fa-refresh me-1"/> Refresh
+                    </button>
+                </div>
+
+                <t t-if="state.metrics">
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-3 col-sm-6">
+                            <div class="card shadow-sm h-100"><div class="card-body">
+                                <div class="text-muted small">Total Extraction Jobs</div>
+                                <div class="fs-3 fw-bold"><t t-esc="state.metrics.total_jobs"/></div>
+                            </div></div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="card shadow-sm h-100"><div class="card-body">
+                                <div class="text-muted small">Successful Extractions</div>
+                                <div class="fs-3 fw-bold text-success"><t t-esc="state.metrics.successful_extractions"/></div>
+                            </div></div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="card shadow-sm h-100"><div class="card-body">
+                                <div class="text-muted small">Failed Extractions</div>
+                                <div class="fs-3 fw-bold text-danger"><t t-esc="state.metrics.failed_extractions"/></div>
+                            </div></div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="card shadow-sm h-100"><div class="card-body">
+                                <div class="text-muted small">Pending Human Review</div>
+                                <div class="fs-3 fw-bold text-warning"><t t-esc="state.metrics.pending_review_jobs"/></div>
+                            </div></div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="card shadow-sm h-100"><div class="card-body">
+                                <div class="text-muted small">Created CRM Leads</div>
+                                <div class="fs-3 fw-bold text-primary"><t t-esc="state.metrics.created_leads"/></div>
+                            </div></div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="card shadow-sm h-100"><div class="card-body">
+                                <div class="text-muted small">Avg Processing Time</div>
+                                <div class="fs-3 fw-bold"><t t-esc="state.metrics.avg_processing_time"/> s</div>
+                            </div></div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="card shadow-sm h-100"><div class="card-body">
+                                <div class="text-muted small">Avg Tool Calls / Crawl Pages</div>
+                                <div class="fs-3 fw-bold"><t t-esc="state.metrics.avg_tool_calls"/> / <t t-esc="state.metrics.avg_crawl_pages"/></div>
+                            </div></div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="card shadow-sm h-100"><div class="card-body">
+                                <div class="text-muted small">Tokens &amp; Estimated Cost</div>
+                                <div class="fs-5 fw-bold"><t t-esc="state.metrics.total_tokens"/> tok</div>
+                                <div class="small text-muted">Est. $<t t-esc="state.metrics.estimated_ai_cost"/></div>
+                            </div></div>
+                        </div>
+                    </div>
+
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-white fw-semibold">Recent Extraction Jobs</div>
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0 align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Job</th>
+                                        <th>Website</th>
+                                        <th>State</th>
+                                        <th>Pages</th>
+                                        <th>Tools</th>
+                                        <th>Duration (s)</th>
+                                        <th>Lead</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="state.metrics.recent_jobs" t-as="job" t-key="job.id">
+                                        <tr>
+                                            <td class="fw-semibold"><t t-esc="job.name"/></td>
+                                            <td class="small"><t t-esc="job.website_url"/></td>
+                                            <td><span class="badge text-bg-light border"><t t-esc="job.state"/></span></td>
+                                            <td><t t-esc="job.crawl_page_count"/></td>
+                                            <td><t t-esc="job.tool_call_count"/></td>
+                                            <td><t t-esc="job.processing_duration"/></td>
+                                            <td>
+                                                <button t-if="job.lead_id" type="button" class="btn btn-link btn-sm p-0" t-on-click="() => this.openLead(job.lead_id)">
+                                                    <t t-esc="job.lead_name"/>
+                                                </button>
+                                            </td>
+                                            <td class="text-end">
+                                                <button type="button" class="btn btn-outline-primary btn-sm" t-on-click="() => this.openJobInGenerator(job.id)">
+                                                    Open
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </t>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,24 @@
+.ai-crm-lead-generator,
+.ai-crm-dashboard {
+    height: 100%;
+    background-color: #f8f9fa;
+
+    > .o_content {
+        flex: 1 1 auto;
+        min-height: 0;
+        height: 100%;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .ai-crm-field-card {
+        transition: box-shadow 0.15s ease;
+        &:hover {
+            box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.06);
+        }
+    }
+
+    .ai-crm-evidence {
+        word-break: break-word;
+    }
+}

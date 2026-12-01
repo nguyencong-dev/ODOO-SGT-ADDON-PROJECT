@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Biểu đồ Cột chồng Bắt mắt (Stacked Bar + Cumulated Line): Doanh số theo Chu kỳ & Phòng ban -->
+    <record id="view_sales_kpi_graph_stacked" model="ir.ui.view">
+        <field name="name">sales.kpi.graph.stacked</field>
+        <field name="model">sales.kpi</field>
+        <field name="arch" type="xml">
+            <graph string="Tổng quan Doanh số theo Chu kỳ &amp; Phòng ban" type="bar" stacked="True" cumulated="True" sample="1">
+                <field name="period_id"/>
+                <field name="team_id"/>
+                <field name="actual_revenue" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- 2. Biểu đồ Cột đôi: So sánh Doanh thu Mục tiêu vs Thực tế (Target vs Actual) sắp xếp giảm dần -->
+    <record id="view_sales_kpi_graph_bar" model="ir.ui.view">
+        <field name="name">sales.kpi.graph.bar</field>
+        <field name="model">sales.kpi</field>
+        <field name="arch" type="xml">
+            <graph string="So sánh Doanh thu Mục tiêu vs Thực tế" type="bar" order="DESC" sample="1">
+                <field name="user_id"/>
+                <field name="actual_revenue" type="measure"/>
+                <field name="target_revenue" type="measure"/>
+                <field name="forecast_revenue" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- 3. Biểu đồ Đường: Xu hướng Tăng trưởng & Dự báo qua các Chu kỳ -->
+    <record id="view_sales_kpi_graph_trend" model="ir.ui.view">
+        <field name="name">sales.kpi.graph.trend</field>
+        <field name="model">sales.kpi</field>
+        <field name="arch" type="xml">
+            <graph string="Xu hướng Doanh thu &amp; Dự báo qua các Chu kỳ" type="line" sample="1">
+                <field name="period_id"/>
+                <field name="actual_revenue" type="measure"/>
+                <field name="target_revenue" type="measure"/>
+                <field name="forecast_revenue" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- 4. Biểu đồ Tròn: Cơ cấu Tỷ trọng Doanh thu theo Phòng ban -->
+    <record id="view_sales_kpi_graph_pie" model="ir.ui.view">
+        <field name="name">sales.kpi.graph.pie</field>
+        <field name="model">sales.kpi</field>
+        <field name="arch" type="xml">
+            <graph string="Tỷ trọng Doanh thu theo Phòng ban" type="pie" sample="1">
+                <field name="team_id"/>
+                <field name="actual_revenue" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- 5. Biểu đồ Tròn: Tỷ trọng theo Khung mức độ Tier -->
+    <record id="view_sales_kpi_graph_tier_pie" model="ir.ui.view">
+        <field name="name">sales.kpi.graph.tier.pie</field>
+        <field name="model">sales.kpi</field>
+        <field name="arch" type="xml">
+            <graph string="Tỷ trọng Doanh thu theo Khung Tier" type="pie" sample="1">
+                <field name="revenue_tier"/>
+                <field name="actual_revenue" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- 6. Pivot View: Ma trận Phân tích KPI Đa chiều -->
+    <record id="view_sales_kpi_pivot" model="ir.ui.view">
+        <field name="name">sales.kpi.pivot</field>
+        <field name="model">sales.kpi</field>
+        <field name="arch" type="xml">
+            <pivot string="Ma trận Phân tích KPI Bán hàng" sample="1">
+                <field name="team_id" type="row"/>
+                <field name="user_id" type="row"/>
+                <field name="period_id" type="col"/>
+                <field name="actual_revenue" type="measure"/>
+                <field name="target_revenue" type="measure"/>
+                <field name="revenue_achievement_rate" type="measure"/>
+                <field name="won_deals" type="measure"/>
+                <field name="target_deals" type="measure"/>
+                <field name="forecast_revenue" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+</odoo>
+

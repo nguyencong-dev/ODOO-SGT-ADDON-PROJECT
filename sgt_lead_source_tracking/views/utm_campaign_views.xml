@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Kế thừa Form View utm.campaign với Giao diện Dashboard KPIs hiện đại -->
+    <record id="view_utm_campaign_source_tracking_form" model="ir.ui.view">
+        <field name="name">utm.campaign.form.source.tracking</field>
+        <field name="model">utm.campaign</field>
+        <field name="inherit_id" ref="utm.utm_campaign_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Smart Buttons trên Header -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_leads" type="object" class="oe_stat_button" icon="fa-users" groups="sales_team.group_sale_manager">
+                    <field name="lead_count" widget="statinfo" string="Tổng Leads"/>
+                </button>
+                <button name="action_view_won_deals" type="object" class="oe_stat_button" icon="fa-trophy" groups="sales_team.group_sale_manager">
+                    <field name="won_count" widget="statinfo" string="Won Deals"/>
+                </button>
+            </xpath>
+
+            <!-- Thêm Tab Cấu hình & Chi tiết Leads vào Notebook -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Chi phí và Hiệu quả (CAC / ROI)" name="campaign_cost_roi_page" groups="sales_team.group_sale_manager">
+                    <group>
+                        <group string="Ngân sách và Chi phí Tiếp thị">
+                            <field name="cost" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                            <field name="budget" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                            <field name="source_id" string="Nguồn cốt lõi" widget="badge"/>
+                            <field name="event_name" string="Tên sự kiện (nếu là Event)"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group string="Chỉ số Đo lường Tài chính (KPIs)">
+                            <field name="won_revenue" widget="monetary" options="{'currency_field': 'currency_id'}" class="fs-4 fw-bold text-success"/>
+                            <field name="conversion_rate" string="Tỷ lệ chuyển đổi (%)" widget="progressbar"/>
+                            <field name="cpl" widget="monetary" string="CPL (Chi phí / Lead)"/>
+                            <field name="cac" widget="monetary" string="CAC (Chi phí / Won)" class="fw-bold text-danger"/>
+                            <field name="roi" string="ROI (%)" widget="badge"
+                                   decoration-success="roi &gt; 0"
+                                   decoration-danger="roi &lt; 0"
+                                   class="fs-5 fw-bold"/>
+                        </group>
+                    </group>
+
+                    <div class="d-flex justify-content-between align-items-center mt-4 mb-2">
+                        <h5 class="fw-bold text-primary mb-0"><i class="fa fa-list me-2"/>Danh sách Cơ hội Bán hàng từ Chiến dịch</h5>
+                        <span class="badge text-bg-info fs-6">
+                            Đã chốt: <field name="won_count"/> / <field name="lead_count"/> Leads
+                        </span>
+                    </div>
+
+                    <field name="lead_ids" readonly="1">
+                        <list string="Leads trong chiến dịch" decoration-success="is_won_deal == True" decoration-muted="is_won_deal == False">
+                            <field name="name" string="Tên Cơ hội / Hợp đồng"/>
+                            <field name="contact_name" string="Người liên hệ"/>
+                            <field name="partner_name" string="Công ty / Khách hàng" optional="show"/>
+                            <field name="user_id" widget="many2one_avatar_user" string="Sales phụ trách"/>
+                            <field name="stage_id" widget="badge"/>
+                            <field name="expected_revenue" widget="monetary" string="Doanh thu"/>
+                            <field name="is_won_deal" string="Won" widget="boolean_toggle"/>
+                            <field name="create_date" string="Ngày tạo" optional="show"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- 2. Kanban View: Dashboard Thẻ trực quan cho từng Chiến dịch -->
+    <record id="view_utm_campaign_kanban_source_tracking" model="ir.ui.view">
+        <field name="name">utm.campaign.kanban.source.tracking</field>
+        <field name="model">utm.campaign</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_dashboard" sample="1">
+                <field name="id"/>
+                <field name="title"/>
+                <field name="user_id"/>
+                <field name="stage_id"/>
+                <field name="source_id"/>
+                <field name="cost"/>
+                <field name="budget"/>
+                <field name="won_revenue"/>
+                <field name="lead_count"/>
+                <field name="won_count"/>
+                <field name="conversion_rate"/>
+                <field name="cac"/>
+                <field name="roi"/>
+                <field name="currency_id"/>
+                <field name="color"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click p-3">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <div>
+                                    <h5 class="fw-bold text-primary mb-1"><field name="title"/></h5>
+                                    <span t-if="record.source_id.raw_value" class="badge text-bg-light border text-secondary">
+                                        🌐 <field name="source_id"/>
+                                    </span>
+                                </div>
+                                <span t-if="record.roi.raw_value &gt; 0" class="badge text-bg-success fs-6 p-2">
+                                    ROI +<t t-esc="record.roi.value"/>%
+                                </span>
+                                <span t-elif="record.cost.raw_value &gt; 0" class="badge text-bg-danger fs-6 p-2">
+                                    ROI <t t-esc="record.roi.value"/>%
+                                </span>
+                            </div>
+
+                            <div class="row g-2 text-center my-2">
+                                <div class="col-6">
+                                    <div class="bg-light p-2 rounded">
+                                        <div class="text-muted small">Chi phí</div>
+                                        <strong class="text-dark"><field name="cost" widget="monetary"/></strong>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="bg-light p-2 rounded">
+                                        <div class="text-muted small">Doanh thu Won</div>
+                                        <strong class="text-success"><field name="won_revenue" widget="monetary"/></strong>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="bg-light p-2 rounded">
+                                        <div class="text-muted small">Leads / Won</div>
+                                        <span class="fw-bold"><field name="lead_count"/> Leads / <field name="won_count"/> Won</span>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="bg-light p-2 rounded">
+                                        <div class="text-muted small">CAC / Khách</div>
+                                        <strong class="text-danger"><field name="cac" widget="monetary"/></strong>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                                <div class="d-flex align-items-center gap-1">
+                                    <small class="text-muted">Chuyển đổi:</small>
+                                    <span class="badge text-bg-info"><field name="conversion_rate"/>%</span>
+                                </div>
+                                <field name="user_id" widget="many2one_avatar_user"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- 3. List/Tree View: Bảng theo dõi Chi phí và ROI có màu sắc và tổng sum -->
+    <record id="view_utm_campaign_source_tracking_tree" model="ir.ui.view">
+        <field name="name">utm.campaign.tree.source.tracking</field>
+        <field name="model">utm.campaign</field>
+        <field name="inherit_id" ref="utm.utm_campaign_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='stage_id']" position="after">
+                <field name="source_id" widget="badge" optional="show" string="Nguồn cốt lõi"/>
+                <field name="cost" widget="monetary" optional="show" sum="Tổng Chi phí" groups="sales_team.group_sale_manager"/>
+                <field name="budget" widget="monetary" optional="hide" groups="sales_team.group_sale_manager"/>
+                <field name="lead_count" optional="show" sum="Tổng Leads" groups="sales_team.group_sale_manager"/>
+                <field name="won_count" optional="show" sum="Tổng Won" groups="sales_team.group_sale_manager"/>
+                <field name="won_revenue" widget="monetary" optional="show" sum="Tổng Doanh thu Won" class="fw-bold text-success" groups="sales_team.group_sale_manager"/>
+                <field name="conversion_rate" string="Tỷ lệ Won (%)" widget="progressbar" optional="show" groups="sales_team.group_sale_manager"/>
+                <field name="cac" widget="monetary" string="CAC (đ/Khách)" optional="show" groups="sales_team.group_sale_manager"/>
+                <field name="roi" string="ROI (%)" widget="badge" optional="show"
+                       decoration-success="roi &gt; 0"
+                       decoration-danger="roi &lt; 0"
+                       groups="sales_team.group_sale_manager"/>
+                <field name="currency_id" column_invisible="True"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- 4. Graph View: Biểu đồ Cột Doanh thu vs Chi phí -->
+    <record id="view_utm_campaign_graph_revenue_cost" model="ir.ui.view">
+        <field name="name">utm.campaign.graph.revenue.cost</field>
+        <field name="model">utm.campaign</field>
+        <field name="arch" type="xml">
+            <graph string="So sánh Doanh thu Won và Chi phí Tiếp thị" type="bar" sample="1">
+                <field name="title"/>
+                <field name="won_revenue" type="measure"/>
+                <field name="cost" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- 5. Graph View: Xếp hạng ROI theo Chiến dịch -->
+    <record id="view_utm_campaign_graph_roi" model="ir.ui.view">
+        <field name="name">utm.campaign.graph.roi</field>
+        <field name="model">utm.campaign</field>
+        <field name="arch" type="xml">
+            <graph string="Bảng xếp hạng Tỷ suất sinh lời ROI (%) theo Chiến dịch" type="bar" order="DESC" sample="1">
+                <field name="title"/>
+                <field name="roi" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- 6. Pivot View: Ma trận Tài chính Chiến dịch -->
+    <record id="view_utm_campaign_pivot_financial" model="ir.ui.view">
+        <field name="name">utm.campaign.pivot.financial</field>
+        <field name="model">utm.campaign</field>
+        <field name="arch" type="xml">
+            <pivot string="Ma trận Phân tích Tài chính Tiếp thị" sample="1">
+                <field name="title" type="row"/>
+                <field name="lead_count" type="measure"/>
+                <field name="won_count" type="measure"/>
+                <field name="cost" type="measure"/>
+                <field name="won_revenue" type="measure"/>
+                <field name="cac" type="measure"/>
+                <field name="roi" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+</odoo>

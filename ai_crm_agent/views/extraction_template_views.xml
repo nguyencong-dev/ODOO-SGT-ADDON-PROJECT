@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ai_extraction_template_list" model="ir.ui.view">
+        <field name="name">ai.extraction.template.list</field>
+        <field name="model">ai.extraction.template</field>
+        <field name="arch" type="xml">
+            <list string="Extraction Templates">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="field_count"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ai_extraction_template_form" model="ir.ui.view">
+        <field name="name">ai.extraction.template.form</field>
+        <field name="model">ai.extraction.template</field>
+        <field name="arch" type="xml">
+            <form string="Extraction Template">
+                <header>
+                    <button name="action_duplicate_template"
+                            type="object"
+                            string="Duplicate Template"
+                            class="btn-secondary"
+                            groups="ai_crm_agent.group_ai_crm_manager"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="e.g. General Company Information"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="active"/>
+                            <field name="field_count"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description"/>
+                    </group>
+                    <notebook>
+                        <page string="Extraction Fields" name="fields">
+                            <field name="field_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="key"/>
+                                    <field name="label"/>
+                                    <field name="data_type"/>
+                                    <field name="required"/>
+                                    <field name="research_priority"/>
+                                    <field name="target_field_id"/>
+                                    <field name="extraction_instruction" optional="show"/>
+                                    <field name="validation_rule_text" optional="hide"/>
+                                    <field name="description" optional="hide"/>
+                                    <field name="active" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="JSON Schema Preview" name="schema_preview">
+                            <field name="json_schema_preview" readonly="1" nolabel="1" class="font-monospace"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ai_extraction_template_search" model="ir.ui.view">
+        <field name="name">ai.extraction.template.search</field>
+        <field name="model">ai.extraction.template</field>
+        <field name="arch" type="xml">
+            <search string="Search Templates">
+                <field name="name"/>
+                <field name="code"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ai_extraction_template" model="ir.actions.act_window">
+        <field name="name">Extraction Templates</field>
+        <field name="res_model">ai.extraction.template</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

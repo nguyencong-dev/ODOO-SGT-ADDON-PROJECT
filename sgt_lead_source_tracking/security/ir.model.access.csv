@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_crm_lead_source_report_user,crm.lead.source.report.user,model_crm_lead_source_report,sales_team.group_sale_salesman,1,0,0,0
+access_crm_lead_source_report_all_leads,crm.lead.source.report.all_leads,model_crm_lead_source_report,sales_team.group_sale_salesman_all_leads,1,0,0,0
+access_crm_lead_source_report_manager,crm.lead.source.report.manager,model_crm_lead_source_report,sales_team.group_sale_manager,1,0,0,0

@@ -1,0 +1,38 @@
+.sgt-lost-dashboard {
+    padding: 1.5rem;
+    background-color: #f8f9fa;
+    min-height: 100%;
+
+    .sgt-lost-header {
+        h2 {
+            font-size: 1.5rem;
+            color: #212529;
+        }
+    }
+
+    .sgt-kpi-card {
+        border-radius: 8px;
+        transition: transform 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08) !important;
+        }
+        .fa {
+            font-size: 1.4rem;
+        }
+    }
+
+    .card {
+        border-radius: 8px;
+    }
+
+    .progress {
+        background-color: #e9ecef;
+        border-radius: 4px;
+    }
+
+    .sgt-progress-list {
+        max-height: 350px;
+        overflow-y: auto;
+    }
+}

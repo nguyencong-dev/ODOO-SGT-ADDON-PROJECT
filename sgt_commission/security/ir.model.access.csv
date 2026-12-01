@@ -1,0 +1,17 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_commission_plan_user,commission.plan.user,model_commission_plan,group_commission_user,1,0,0,0
+access_commission_plan_mgr,commission.plan.manager,model_commission_plan,group_commission_manager,1,1,1,0
+access_commission_plan_admin,commission.plan.admin,model_commission_plan,group_commission_admin,1,1,1,1
+access_commission_rule_user,commission.rule.user,model_commission_rule,group_commission_user,1,0,0,0
+access_commission_rule_mgr,commission.rule.manager,model_commission_rule,group_commission_manager,1,1,1,0
+access_commission_rule_admin,commission.rule.admin,model_commission_rule,group_commission_admin,1,1,1,1
+access_commission_tier_user,commission.rule.tier.user,model_commission_rule_tier,group_commission_user,1,0,0,0
+access_commission_tier_mgr,commission.rule.tier.manager,model_commission_rule_tier,group_commission_manager,1,1,1,0
+access_commission_tier_admin,commission.rule.tier.admin,model_commission_rule_tier,group_commission_admin,1,1,1,1
+access_commission_record_user,commission.record.user,model_commission_record,group_commission_user,1,0,0,0
+access_commission_record_mgr,commission.record.manager,model_commission_record,group_commission_manager,1,1,1,0
+access_commission_record_admin,commission.record.admin,model_commission_record,group_commission_admin,1,1,1,1
+access_commission_settle_user,commission.settlement.user,model_commission_settlement,group_commission_user,1,0,0,0
+access_commission_settle_mgr,commission.settlement.manager,model_commission_settlement,group_commission_manager,1,1,1,0
+access_commission_settle_admin,commission.settlement.admin,model_commission_settlement,group_commission_admin,1,1,1,1
+

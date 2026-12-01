@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="lost_category_price" model="crm.lost.category">
+            <field name="name">Giá / Ngân sách (Price &amp; Budget)</field>
+            <field name="code">price</field>
+            <field name="sequence">10</field>
+            <field name="color">1</field>
+            <field name="keywords">giá, đắt, chi phí, ngân sách, đắt quá, hạ giá, giảm giá, giá cao, budget, price, expensive, cost, discount, unaffordable, too expensive</field>
+            <field name="description">Khách hàng từ chối do giá cao, vượt ngân sách hoặc yêu cầu chiết khấu không thể đáp ứng.</field>
+        </record>
+
+        <record id="lost_category_product" model="crm.lost.category">
+            <field name="name">Tính năng / Sản phẩm (Product &amp; Features)</field>
+            <field name="code">product</field>
+            <field name="sequence">20</field>
+            <field name="color">2</field>
+            <field name="keywords">tính năng, thiếu tính năng, không đáp ứng, kỹ thuật, công nghệ, chức năng, giải pháp, không phù hợp, feature, missing, spec, technical, requirement, capability, not enough stock</field>
+            <field name="description">Sản phẩm hoặc dịch vụ thiếu tính năng, không tương thích kỹ thuật hoặc không đáp ứng nghiệp vụ khách hàng.</field>
+        </record>
+
+        <record id="lost_category_competitor" model="crm.lost.category">
+            <field name="name">Thua đối thủ cạnh tranh (Lost to Competitor)</field>
+            <field name="code">competitor</field>
+            <field name="sequence">30</field>
+            <field name="color">3</field>
+            <field name="keywords">đối thủ, bên khác, chọn công ty khác, nhà cung cấp khác, đối tác khác, mua bên khác, competitor, rival, alternative, vendor, provider, choose other</field>
+            <field name="description">Khách hàng chọn giải pháp của bên đối thủ cạnh tranh.</field>
+        </record>
+
+        <record id="lost_category_service" model="crm.lost.category">
+            <field name="name">Dịch vụ &amp; Phản hồi (Service &amp; Response)</field>
+            <field name="code">service</field>
+            <field name="sequence">40</field>
+            <field name="color">4</field>
+            <field name="keywords">chậm, phản hồi chậm, chăm sóc, tư vấn kém, dịch vụ, hỗ trợ, thái độ, support, delay, late, response, customer service, communication, we don't have people/skills</field>
+            <field name="description">Thời gian phản hồi chậm, dịch vụ hỗ trợ hoặc kỹ năng nhân sự chưa làm hài lòng khách hàng.</field>
+        </record>
+
+        <record id="lost_category_timing" model="crm.lost.category">
+            <field name="name">Thời điểm &amp; Kế hoạch (Timing &amp; Internal)</field>
+            <field name="code">timing</field>
+            <field name="sequence">50</field>
+            <field name="color">5</field>
+            <field name="keywords">hoãn, dời lại, chưa có nhu cầu, hủy dự án, thay đổi kế hoạch, nội bộ, năm sau, quý sau, postpone, delay, canceled, timing, internal, priority, not ready</field>
+            <field name="description">Khách hàng dời thời gian triển khai, hủy dự án hoặc thay đổi định hướng nội bộ.</field>
+        </record>
+
+        <record id="lost_category_other" model="crm.lost.category">
+            <field name="name">Khác (Other)</field>
+            <field name="code">other</field>
+            <field name="sequence">90</field>
+            <field name="color">6</field>
+            <field name="keywords">khác, không rõ, mất liên lạc, không trả lời, other, unknown, no response</field>
+            <field name="description">Các nguyên nhân khác chưa phân loại cụ thể.</field>
+        </record>
+    </data>
+</odoo>

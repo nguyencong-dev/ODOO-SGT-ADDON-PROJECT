@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Kế thừa List View Opportunities: Thêm cột và màu cảnh báo -->
+    <record id="view_crm_lead_list_inherit_aging" model="ir.ui.view">
+        <field name="name">crm.lead.list.inherit.pipeline.aging</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_oppor"/>
+        <field name="arch" type="xml">
+            <!-- Thêm màu sắc cảnh báo cho dòng -->
+            <xpath expr="//list" position="attributes">
+                <attribute name="decoration-danger">is_stage_exceeded == True</attribute>
+                <attribute name="decoration-warning">aging_status == 'warning'</attribute>
+            </xpath>
+
+            <!-- Bổ sung các cột thông tin Aging sau Stage -->
+            <xpath expr="//field[@name='stage_id']" position="after">
+                <field name="entered_stage_date" optional="show"/>
+                <field name="age_days" string="Aging (Ngày)" optional="show"/>
+                <field name="is_stage_exceeded" column_invisible="True"/>
+                <field name="aging_status" widget="badge"
+                       decoration-success="aging_status == 'normal'"
+                       decoration-warning="aging_status == 'warning'"
+                       decoration-danger="aging_status == 'danger'"
+                       optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- 2. Kế thừa Form View Lead/Opportunity: Hiển thị thông tin Aging -->
+    <record id="view_crm_lead_form_inherit_aging" model="ir.ui.view">
+        <field name="name">crm.lead.form.inherit.pipeline.aging</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='tag_ids']" position="after">
+                <field name="entered_stage_date" readonly="1" invisible="type == 'lead'"/>
+                <label for="age_days" string="Thời gian lưu Stage" invisible="type == 'lead'"/>
+                <div class="d-flex gap-2 align-items-center" invisible="type == 'lead'">
+                    <field name="age_days" class="oe_inline"/> ngày
+                    <field name="aging_status" widget="badge"
+                           decoration-success="aging_status == 'normal'"
+                           decoration-warning="aging_status == 'warning'"
+                           decoration-danger="aging_status == 'danger'"/>
+                    <field name="is_stage_exceeded" invisible="1"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- 3. Kế thừa Search View: Thêm bộ lọc và nhóm theo Aging -->
+    <record id="view_crm_lead_search_inherit_aging" model="ir.ui.view">
+        <field name="name">crm.lead.search.inherit.pipeline.aging</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.view_crm_case_opportunities_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='assigned_to_me']" position="before">
+                <filter string="⚠️ Deal quá hạn Stage" name="filter_stage_exceeded" domain="[('is_stage_exceeded', '=', True)]"/>
+                <filter string="⚡ Deal sắp quá hạn" name="filter_stage_warning" domain="[('aging_status', '=', 'warning')]"/>
+                <separator/>
+            </xpath>
+            <xpath expr="//group" position="inside">
+                <filter string="Trạng thái Aging" name="group_by_aging_status" context="{'group_by': 'aging_status'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- 4. Kế thừa Kanban View: Hiển thị Badge cảnh báo trên card Deal -->
+    <record id="view_crm_lead_kanban_inherit_aging" model="ir.ui.view">
+        <field name="name">crm.lead.kanban.inherit.pipeline.aging</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_kanban_view_leads"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="inside">
+                <field name="is_stage_exceeded"/>
+                <field name="aging_status"/>
+                <field name="age_days"/>
+            </xpath>
+            <xpath expr="//footer//div[hasclass('ms-auto')]" position="before">
+                <div class="d-flex align-items-center">
+                    <span t-if="record.is_stage_exceeded.raw_value" class="badge text-bg-danger me-1" title="Deal quá hạn tại Stage">
+                        ⚠️ <t t-esc="record.age_days.raw_value"/> ngày
+                    </span>
+                    <span t-elif="record.aging_status.raw_value == 'warning'" class="badge text-bg-warning me-1" title="Deal sắp quá hạn">
+                        ⚡ <t t-esc="record.age_days.raw_value"/> ngày
+                    </span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+

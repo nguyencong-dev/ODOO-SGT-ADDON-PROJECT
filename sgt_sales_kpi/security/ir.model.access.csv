@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sales_kpi_user,sales.kpi.user,model_sales_kpi,group_sales_kpi_user,1,0,0,0
+access_sales_kpi_manager,sales.kpi.manager,model_sales_kpi,group_sales_kpi_manager,1,1,1,1
+access_sales_kpi_period_user,sales.kpi.period.user,model_sales_kpi_period,group_sales_kpi_user,1,0,0,0
+access_sales_kpi_period_manager,sales.kpi.period.manager,model_sales_kpi_period,group_sales_kpi_manager,1,1,1,1
+

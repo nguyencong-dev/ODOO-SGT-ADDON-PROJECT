@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sgt_hr_analytics.Dashboard">
+        <div class="o_sgt_hr_dashboard o_action">
+            <div class="hr-dashboard-container">
+                <div class="hr-dashboard-header">
+                    <div>
+                        <div class="hr-eyebrow">PEOPLE ANALYTICS</div>
+                        <h1>HR Attendance Dashboard</h1>
+                        <p>Employee attendance, working hours and workforce performance</p>
+                    </div>
+                    <button
+                        type="button"
+                        class="hr-btn hr-btn-outline"
+                        t-att-disabled="state.loading"
+                        t-on-click="refreshDashboard"
+                    >
+                        <i class="fa fa-refresh"/>
+                        Refresh
+                    </button>
+                </div>
+
+                <div class="hr-panel hr-filter-panel">
+                    <div class="hr-panel-heading">
+                        <h3><i class="fa fa-filter"/> Dashboard Filters</h3>
+                    </div>
+                    <div class="hr-filter-grid">
+                        <div class="hr-form-field">
+                            <label>Period</label>
+                            <select class="form-select" t-on-change="onPeriodChange">
+                                <option value="today" t-att-selected="state.filters.period === 'today'">Today</option>
+                                <option value="week" t-att-selected="state.filters.period === 'week'">This Week</option>
+                                <option value="month" t-att-selected="state.filters.period === 'month'">This Month</option>
+                                <option value="custom" t-att-selected="state.filters.period === 'custom'">Custom Range</option>
+                            </select>
+                        </div>
+                        <div class="hr-form-field">
+                            <label>From Date</label>
+                            <input type="date" class="form-control" t-att-value="state.filters.date_from" t-on-change="onDateFromChange"/>
+                        </div>
+                        <div class="hr-form-field">
+                            <label>To Date</label>
+                            <input type="date" class="form-control" t-att-value="state.filters.date_to" t-on-change="onDateToChange"/>
+                        </div>
+                        <div class="hr-form-field">
+                            <label>Department</label>
+                            <select class="form-select" t-on-change="onDepartmentChange">
+                                <option value="" t-att-selected="!state.filters.department_id">All Departments</option>
+                                <t t-foreach="state.options.departments" t-as="dept" t-key="dept.id">
+                                    <option t-att-value="dept.id" t-att-selected="state.filters.department_id === dept.id">
+                                        <t t-esc="dept.name"/>
+                                    </option>
+                                </t>
+                            </select>
+                        </div>
+                        <div class="hr-form-field">
+                            <label>Employee</label>
+                            <select class="form-select" t-on-change="onEmployeeChange">
+                                <option value="" t-att-selected="!state.filters.employee_id">All Employees</option>
+                                <t t-foreach="filteredEmployees" t-as="employee" t-key="employee.id">
+                                    <option t-att-value="employee.id" t-att-selected="state.filters.employee_id === employee.id">
+                                        <t t-esc="employee.name"/>
+                                    </option>
+                                </t>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="hr-filter-actions">
+                        <button type="button" class="hr-btn hr-btn-primary" t-att-disabled="state.loading" t-on-click="applyFilters">
+                            <i class="fa fa-search"/> Apply Filters
+                        </button>
+                        <button type="button" class="hr-btn hr-btn-outline" t-att-disabled="state.loading" t-on-click="resetFilters">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <t t-if="state.error">
+                    <div class="hr-error">
+                        <i class="fa fa-exclamation-circle"/>
+                        <t t-esc="state.error"/>
+                    </div>
+                </t>
+                <t t-if="state.loading">
+                    <div class="hr-loading">
+                        <i class="fa fa-spinner fa-spin"/>
+                        Loading attendance data...
+                    </div>
+                </t>
+
+                <t t-if="state.data">
+                    <div class="hr-section-header">
+                        <div>
+                            <h2>Attendance Overview</h2>
+                            <p>Reporting period: <strong t-esc="appliedPeriodLabel"/></p>
+                        </div>
+                    </div>
+
+                    <div class="hr-kpi-grid">
+                        <t t-foreach="kpiCards" t-as="card" t-key="card.key">
+                            <div t-att-class="'hr-kpi-card hr-kpi--' + card.tone">
+                                <div class="hr-kpi-top">
+                                    <div class="hr-kpi-icon">
+                                        <i t-att-class="'fa ' + card.icon"/>
+                                    </div>
+                                </div>
+                                <div class="hr-kpi-value" t-esc="card.value"/>
+                                <div class="hr-kpi-label" t-esc="card.label"/>
+                            </div>
+                        </t>
+                    </div>
+
+                    <div class="hr-section-header">
+                        <div>
+                            <h2>Attendance Analytics</h2>
+                            <p>Daily trends and workforce distribution</p>
+                        </div>
+                    </div>
+
+                    <div class="hr-panel">
+                        <div class="hr-panel-heading">
+                            <h3>Attendance Trend</h3>
+                            <div class="hr-chart-legend">
+                                <span><i class="hr-dot hr-dot-green"/> Present</span>
+                                <span><i class="hr-dot hr-dot-red"/> Absent</span>
+                                <span><i class="hr-dot hr-dot-orange"/> Late</span>
+                            </div>
+                        </div>
+                        <div class="hr-chart-body">
+                            <t t-foreach="trendRows" t-as="row" t-key="row.label">
+                                <div class="hr-trend-row">
+                                    <div class="hr-chart-label" t-esc="row.label"/>
+                                    <div class="hr-trend-bars">
+                                        <div class="hr-track">
+                                            <div class="hr-bar hr-bar-green" t-att-style="'width: ' + barWidth(row.present, trendMax)"/>
+                                        </div>
+                                        <div class="hr-track">
+                                            <div class="hr-bar hr-bar-red" t-att-style="'width: ' + barWidth(row.absent, trendMax)"/>
+                                        </div>
+                                        <div class="hr-track">
+                                            <div class="hr-bar hr-bar-orange" t-att-style="'width: ' + barWidth(row.late, trendMax)"/>
+                                        </div>
+                                    </div>
+                                    <div class="hr-trend-values">
+                                        <span t-esc="row.present"/>
+                                        <span t-esc="row.absent"/>
+                                        <span t-esc="row.late"/>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+
+                    <div class="hr-chart-grid">
+                        <div class="hr-panel">
+                            <div class="hr-panel-heading">
+                                <h3>Status Distribution</h3>
+                            </div>
+                            <div class="hr-chart-body">
+                                <t t-foreach="distributionRows" t-as="row" t-key="row.label">
+                                    <div class="hr-distribution-item">
+                                        <div class="hr-distribution-info">
+                                            <span t-esc="row.label"/>
+                                            <strong t-esc="row.count"/>
+                                        </div>
+                                        <div class="hr-track">
+                                            <div class="hr-bar hr-bar-purple" t-att-style="'width: ' + barWidth(row.count, distributionTotal)"/>
+                                        </div>
+                                    </div>
+                                </t>
+                                <t t-if="!distributionTotal">
+                                    <div class="hr-empty">No attendance status data.</div>
+                                </t>
+                            </div>
+                        </div>
+
+                        <div class="hr-panel">
+                            <div class="hr-panel-heading">
+                                <h3>Department Performance</h3>
+                            </div>
+                            <div class="hr-chart-body">
+                                <t t-foreach="departmentRows" t-as="row" t-key="row.label">
+                                    <div class="hr-distribution-item">
+                                        <div class="hr-distribution-info">
+                                            <span t-esc="row.label"/>
+                                            <strong><t t-esc="row.present"/> present days</strong>
+                                        </div>
+                                        <div class="hr-track">
+                                            <div class="hr-bar hr-bar-blue" t-att-style="'width: ' + barWidth(row.present, departmentMax)"/>
+                                        </div>
+                                        <div class="hr-department-meta">
+                                            <span>Employees: <t t-esc="row.employees"/></span>
+                                            <span>Absent: <t t-esc="row.absent"/></span>
+                                            <span>Late: <t t-esc="row.late"/></span>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hr-panel">
+                        <div class="hr-panel-heading">
+                            <h3><i class="fa fa-exclamation-triangle"/> Employee Watch List</h3>
+                            <span class="hr-count"><t t-esc="watchList.length"/> employees</span>
+                        </div>
+                        <div class="hr-table-wrapper">
+                            <table class="hr-table">
+                                <thead>
+                                    <tr>
+                                        <th>Employee</th>
+                                        <th>Department</th>
+                                        <th>Late</th>
+                                        <th>Early Leave</th>
+                                        <th>Absent</th>
+                                        <th>Missing Checkout</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="watchList" t-as="row" t-key="row.employee_id">
+                                        <tr>
+                                            <td><strong t-esc="row.employee"/></td>
+                                            <td t-esc="row.department"/>
+                                            <td t-esc="row.late"/>
+                                            <td t-esc="row.early_leave"/>
+                                            <td t-esc="row.absent"/>
+                                            <td t-esc="row.missing_checkout"/>
+                                        </tr>
+                                    </t>
+                                    <t t-if="!watchList.length">
+                                        <tr>
+                                            <td colspan="6" class="hr-empty">No employees require attention.</td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="hr-panel">
+                        <div class="hr-panel-heading">
+                            <h3><i class="fa fa-history"/> Recent Attendance Logs</h3>
+                            <span class="hr-count">Latest 20 records</span>
+                        </div>
+                        <div class="hr-table-wrapper">
+                            <table class="hr-table">
+                                <thead>
+                                    <tr>
+                                        <th>Employee</th>
+                                        <th>Department</th>
+                                        <th>Check In</th>
+                                        <th>Check Out</th>
+                                        <th>Worked Hours</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="recentLogs" t-as="log" t-key="log.id">
+                                        <tr>
+                                            <td><strong t-esc="log.employee"/></td>
+                                            <td t-esc="log.department"/>
+                                            <td t-esc="log.check_in"/>
+                                            <td t-esc="log.check_out"/>
+                                            <td><t t-esc="formatHours(log.worked_hours)"/></td>
+                                            <td>
+                                                <span t-att-class="'hr-status ' + logStatusClass(log)">
+                                                    <t t-esc="log.status"/>
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                    <t t-if="!recentLogs.length">
+                                        <tr>
+                                            <td colspan="6" class="hr-empty">No attendance logs found for this period.</td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="hr-dashboard-footer">
+                        Late and Early Leave use a 15-minute tolerance.
+                        Attendance Rate is based on expected working days.
+                        Missing Checkout indicates an open attendance record.
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

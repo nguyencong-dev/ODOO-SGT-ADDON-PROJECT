@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mm_recommendation_wizard_user,mm.recommendation.wizard.user,model_mm_recommendation_wizard,base.group_user,1,1,1,1
+access_mm_recommendation_line_user,mm.recommendation.line.user,model_mm_recommendation_line,base.group_user,1,1,1,1

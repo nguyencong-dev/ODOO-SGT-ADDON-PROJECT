@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Menu Điểm vào chính: Kho Thư mục (Drive) dạng thẻ Folder như Desktop -->
+    <menuitem id="menu_discuss_channel_folders"
+              name="📁 Kho Thư mục (Drive)"
+              parent="mail.menu_root_discuss"
+              action="action_discuss_channel_folder"
+              sequence="3"
+              active="False"
+              groups="base.group_user"/>
+
+    <!-- 2. Menu Danh sách Tất cả Tài liệu / Files -->
+    <menuitem id="menu_discuss_channel_files"
+              name="📄 Tất cả Tài liệu &amp; Files"
+              parent="mail.menu_root_discuss"
+              action="action_discuss_folder_item"
+              sequence="4"
+              active="False"
+              groups="base.group_user"/>
+
+    <!-- 3. Menu Cấu hình trong Configuration cho Admin -->
+    <menuitem id="menu_discuss_channel_folder_config"
+              name="Cấu trúc thư mục kênh"
+              parent="mail.menu_configuration"
+              action="action_discuss_channel_folder"
+              sequence="10"
+              groups="base.group_system"/>
+</odoo>

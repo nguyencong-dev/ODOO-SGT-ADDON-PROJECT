@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_crm_competitor_user,crm.competitor.user,model_crm_competitor,sales_team.group_sale_salesman,1,1,1,0
+access_crm_competitor_manager,crm.competitor.manager,model_crm_competitor,sales_team.group_sale_manager,1,1,1,1
+access_crm_lost_category_user,crm.lost.category.user,model_crm_lost_category,base.group_user,1,0,0,0
+access_crm_lost_category_manager,crm.lost.category.manager,model_crm_lost_category,sales_team.group_sale_manager,1,1,1,1
